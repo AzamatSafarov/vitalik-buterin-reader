@@ -60,6 +60,12 @@ Optional environment variables:
   mirror `.upstream/`, else the original `C:/Users/akuta/vbuterin-blog-source` clone);
 - `VB_UPSTREAM_IMAGES` — the images directory, if not `$VB_UPSTREAM/images`.
 
+A local rebuild reuses the `.upstream/` mirror, which goes stale on its own. Refresh it first:
+
+```bash
+git -C .upstream fetch --depth 1 && git -C .upstream reset --hard FETCH_HEAD
+```
+
 The social card, favicons and page screenshots are only regenerated where the Windows fonts used
 by `product_finish.py` exist; elsewhere the committed assets are kept as they are.
 
