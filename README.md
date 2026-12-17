@@ -37,6 +37,12 @@ post and to its GitHub source file, and the texts are unmodified copies.
 
 A new post on GitHub therefore reaches the live site without manual work, within a day. To sync
 immediately after a post you care about: `gh workflow run sync-upstream.yml` (or the Actions tab).
+Add `-f force=true` to rebuild even when the recorded snapshot already matches upstream — useful
+after changing the build code.
+
+Dependencies are pinned in `requirements.txt`: generated HTML is committed, so a floating
+`beautifulsoup4` upgrade must not change the output. BeautifulSoup 4.15 ships soupsieve 4, which
+stops matching CSS selectors inside `<template>` elements; the build now tolerates both.
 
 ## Local build
 

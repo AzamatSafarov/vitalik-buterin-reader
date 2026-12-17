@@ -2,6 +2,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from PIL import Image,ImageDraw,ImageFont
 import json,html,re
+from dataset_meta import snapshot, missing_illustrations
 ROOT=Path(__file__).resolve().parent
 BASE='https://vitalik-buterin-reader.vercel.app'
 CONTACTS=[('Telegram','https://t.me/Kelebrimbor'),('Email','mailto:akutagavasora777@gmail.com'),('GitHub','https://github.com/AzamatSafarov'),('LinkedIn','https://www.linkedin.com/in/azamat-safarov'),('X','https://x.com/Azamat__Safarov'),('Habr','https://habr.com/ru/users/Azamat_Safarov/')]
@@ -43,9 +44,11 @@ def finish(posts):
  bar=BeautifulSoup('<header class="mobile-bar"><a class="logo" href="/" aria-label="Vitalik Reader — главная"><span class="logo-icon">'+LOGO+'</span><span class="logo-title">Vitalik Reader</span></a><button id="menuToggle" aria-controls="sidebar" aria-expanded="false">Каталог</button></header>','html.parser');index.body.insert(1,bar)
  index.select_one('.sidebar')['id']='sidebar'
  index.select_one('.sidebar').append(BeautifulSoup('<div class="sidebar-bottom"><a href="/about.html">О проекте</a><a href="/rights.html">Права</a><a href="/privacy.html">Приватность</a></div>','html.parser'))
+ _missing=missing_illustrations()
+ missing_ru=(f'Внешних иллюстраций, недоступных у источника: {_missing}.' if _missing else 'Все иллюстрации сохранены локально.')
  tpl=index.select_one('#homeTemplate')
  hero=(tpl.find('section',class_='hero') if tpl else None) or index.find('section',class_='hero')
- hero.clear();hero.append(BeautifulSoup('<div class="eyebrow">Независимая библиотека · Original texts</div><h1>Виталик Бутерин.<br>Сборник статей.</h1><p class="lead">Статьи о криптографии, Ethereum, управлении и обществе — в одном читательском интерфейсе. Оригинальные тексты, тематическая навигация и ссылки на первоисточники.</p><div class="hero-actions"><a class="primary" href="#balance_of_power" data-open="balance_of_power">Начать с Balance of power</a><a href="/catalog.html">Открыть полный каталог</a><a href="/about.html">О проекте и источниках</a></div><div class="coverage">'+f'{len(posts)} файлов из <a href="https://github.com/vbuterin/blog/tree/main/posts">posts/ официального репозитория</a>. Снимок <code>26c517a</code>. Это не библиография всех работ Бутерина. Девять внешних иллюстраций недоступны и отмечены в статьях. Темы и избранное — навигационная разметка проекта, не авторская классификация.'+'</div>','html.parser'))
+ hero.clear();hero.append(BeautifulSoup('<div class="eyebrow">Независимая библиотека · Original texts</div><h1>Виталик Бутерин.<br>Сборник статей.</h1><p class="lead">Статьи о криптографии, Ethereum, управлении и обществе — в одном читательском интерфейсе. Оригинальные тексты, тематическая навигация и ссылки на первоисточники.</p><div class="hero-actions"><a class="primary" href="#balance_of_power" data-open="balance_of_power">Начать с Balance of power</a><a href="/catalog.html">Открыть полный каталог</a><a href="/about.html">О проекте и источниках</a></div><div class="coverage">'+f'{len(posts)} файлов из <a href="https://github.com/vbuterin/blog/tree/main/posts">posts/ официального репозитория</a>. Снимок <code>{snapshot()}</code>. Это не библиография всех работ Бутерина. '+missing_ru+' Темы и избранное — навигационная разметка проекта, не авторская классификация.'+'</div>','html.parser'))
  index.select_one('#homeTemplate').append(BeautifulSoup(FOOTER,'html.parser'))
  index.head.append(index.new_tag('script',src='/product.js',defer=True))
  (ROOT/'index.html').write_text(str(index),encoding='utf-8')

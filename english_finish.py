@@ -1,6 +1,7 @@
 from pathlib import Path
 from bs4 import BeautifulSoup
 import re,html
+from dataset_meta import snapshot, missing_illustrations
 ROOT=Path(__file__).resolve().parent
 CATEGORIES=['Blockchains','Cryptography','Economics','Fun','General','Gitcoin','Math','Philosophy','Translations']
 TEXT={
@@ -33,7 +34,13 @@ def finish_english(posts):
     for li,post in zip(soup.select('.source-catalog li'),posts):
      li.append(BeautifulSoup('<div class="meta-row">'+''.join('<span class="tag">'+html.escape(c)+'</span>' for c in post['categories'])+'</div>','html.parser'))
    elif f.stem=='index':
-    coverage=soup.select_one('.coverage');coverage.clear();coverage.append(BeautifulSoup(f'{len(posts)} source files from <a href="https://github.com/vbuterin/blog/tree/main/posts">posts/ in the official repository</a>. Snapshot <code>26c517a</code>. Not a bibliography of all work by Buterin. Nine external illustrations remain unavailable. Categories follow upstream metadata; selected reading is curated by this project. Original article languages are preserved.','html.parser'))
+    coverage=soup.select_one('.coverage') or soup.find('div',class_='coverage')
+    if coverage is None:
+     print('COVERAGE_BLOCK_MISSING')
+    else:
+     missing=missing_illustrations()
+     note=('All illustrations are bundled locally.' if not missing else f'{missing} external illustrations remain unavailable and are marked in the articles.')
+     coverage.clear();coverage.append(BeautifulSoup(f'{len(posts)} source files from <a href="https://github.com/vbuterin/blog/tree/main/posts">posts/ in the official repository</a>. Snapshot <code>{snapshot()}</code>. Not a bibliography of all work by Buterin. '+note+' Categories follow upstream metadata; selected reading is curated by this project. Original article languages are preserved.','html.parser'))
     for t in soup.select('.filter-title'):
      if t.get_text()=='Categories':t['title']='Categories from the original article metadata'
   f.write_text(str(soup),encoding='utf-8')
