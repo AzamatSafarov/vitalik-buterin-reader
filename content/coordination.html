@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coordination, Good and Bad — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Coordination, Good and Bad</h1><div class="meta-row"><span class="pill">2020-09-11</span><span class="pill">3266 words</span><a class="pill" href="https://vitalik.eth.limo/general/2020/09/11/coordination.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/coordination.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Economics and public goods</span><span class="tag">General</span><span class="tag">Economics</span><span class="tag">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch and Jinglan Wang for feedback and review</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coordination, Good and Bad — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Coordination, Good and Bad</h1><div class="meta-row"><span class="pill">2020-09-11</span><span class="pill">3266 words</span><a class="pill" href="https://vitalik.eth.limo/general/2020/09/11/coordination.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/coordination.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Economics</span><span class="tag theme">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch and Jinglan Wang for feedback and review</em></p>
 <p>See also:</p>
 <ul>
 <li><a href="../index.html#collusion">On Collusion</a></li>
@@ -10,10 +10,10 @@
 <p>Coordination can be improved in many ways: faster spread of information, better norms that identify what behaviors are classified as cheating along with more effective punishments, stronger and more powerful organizations, tools like smart contracts that allow interactions with reduced levels of trust, governance technologies (voting, shares, decision markets...), and much more. And indeed, we as a species are getting better at all of these things with each passing decade.</p>
 <p>But there is also a very philosophically counterintuitive dark side to coordination. <strong>While it is emphatically true that "everyone coordinating with everyone" leads to much better outcomes than "every man for himself", what that does NOT imply is that each individual step toward more coordination is necessarily beneficial</strong>. If coordination is improved in an unbalanced way, the results can easily be harmful.</p>
 <p>We can think about this visually as a map, though in reality the map has many billions of "dimensions" rather than two:</p>
-<center>
-<img src="../images/coordination/map.jpg" />
-</center>
-<p><br></p>
+<div class="source-center">
+<p><img src="/images/coordination/map.jpg"/></p>
+</div>
+<p><br/></p>
 <p>The bottom-left corner, "every man for himself", is where we don't want to be. The top-right corner, total coordination, is ideal, but likely unachievable. But the landscape in the middle is far from an even slope up, with many reasonably safe and productive places that it might be best to settle down in and many deep dark caves to avoid.</p>
 <p>Now what are these dangerous forms of partial coordination, where someone coordinating with <em>some</em> fellow humans but not <em>others</em> leads to a deep dark hole? It's best to describe them by giving examples:</p>
 <ul>
@@ -32,25 +32,50 @@
 <h3>Understanding the Game Theory</h3>
 <p>We can zoom further out and look at this from the perspective of game theory. In the version of game theory that focuses on individual choice - that is, the version that assumes that each participant makes decisions independently and that does not allow for the possibility of groups of agents working as one for their mutual benefit, there are <a href="https://en.wikipedia.org/wiki/Nash_equilibrium#Proof_of_existence">mathematical proofs</a> that at least one stable Nash equilibrium must exist in any game. In fact, mechanism designers have a very wide latitude to <a href="https://en.wikipedia.org/wiki/Mechanism_design">"engineer" games</a> to achieve specific outcomes. But in the version of game theory that allows for the possibility of coalitions working together (ie. "colluding"), called <em>cooperative game theory</em>, <a href="https://en.wikipedia.org/wiki/Bondareva%E2%80%93Shapley_theorem">we can prove that</a> there are large classes of games that do not have any stable outcome (called a "<a href="https://en.wikipedia.org/wiki/Core_(game_theory)">core</a>"). In such games, whatever the current state of affairs is, there is always some coalition that can profitably deviate from it.</p>
 <p>One important part of that set of inherently unstable games is <em>majority games</em>. A majority game <a href="https://web.archive.org/web/20180329012328/https://www.math.mcgill.ca/vetta/CS764.dir/Core.pdf">is formally described</a> as a game of agents where any subset of more than half of them can capture a fixed reward and split it among themselves - a setup eerily similar to many situations in corporate governance, politics and many other situations in human life. That is to say, if there is a situation with some fixed pool of resources and some currently established mechanism for distributing those resources, and it's unavoidably possible for 51% of the participants can conspire to seize control of the resources, no matter what the current configuration is there is always some conspiracy that can emerge that would be profitable for the participants. However, that conspiracy would then in turn be vulnerable to potential new conspiracies, possibly including a combination of previous conspirators and victims... and so on and so forth.</p>
-<center>
+<div class="source-center">
 <table>
-<tr><td>Round</td><td>A</td><td>B</td><td>C</td></tr>
-<tr><td>1</td><td>1/3</td><td>1/3</td><td>1/3</td></tr>
-<tr><td>2</td><td style="background-color:grey">1/2</td><td style="background-color:grey">1/2</td><td>0</td></tr>
-<tr><td>3</td><td style="background-color:grey">2/3</td><td>0</td><td style="background-color:grey">1/3</td></tr>
-<tr><td>4</td><td>0</td><td style="background-color:grey">1/3</td><td style="background-color:grey">2/3</td></tr>
+<tr>
+<td>Round</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1/3</td>
+<td>1/3</td>
+<td>1/3</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="background-color:grey">1/2</td>
+<td style="background-color:grey">1/2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="background-color:grey">2/3</td>
+<td>0</td>
+<td style="background-color:grey">1/3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td style="background-color:grey">1/3</td>
+<td style="background-color:grey">2/3</td>
+</tr>
 </table>
-</center>
-<p><br></p>
+</div>
+<p><br/></p>
 <p><strong>This fact, the instability of majority games under cooperative game theory, is arguably highly underrated as a simplified general mathematical model of why there may well be no "end of history" in politics and no system that proves fully satisfactory; I personally believe it's much more useful than the more famous <a href="https://en.wikipedia.org/wiki/Arrow%27s_impossibility_theorem">Arrow's theorem</a>, for example.</strong></p>
 <p>Note once again that the core dichotomy here is not "individual versus group"; for a mechanism designer, "individual versus group" is surprisingly easy to handle. It's "group versus broader group" that presents the challenge.</p>
 <h3>Decentralization as Anti-Collusion</h3>
 <p>But there is another, brighter and more actionable, conclusion from this line of thinking: if we want to create mechanisms that are stable, then we know that one important ingredient in doing so is finding ways to make it more difficult for collusions, especially large-scale collusions, to happen and to maintain themselves. In the case of voting, we have the <a href="https://en.wikipedia.org/wiki/Secret_ballot">secret ballot</a> - a mechanism that ensures that voters have no way to prove to third parties how they voted, even if they want to prove it (<a href="https://github.com/appliedzkp/maci">MACI</a> is one project trying to use cryptography to extend secret-ballot principles to an online context). This disrupts trust between voters and bribers, heavily restricting undesired collusions that can happen. In that case of antitrust and other corporate malfeasance, we often rely on whistleblowers and even <a href="https://www.mahanyertl.com/2019/antitrust-whistleblower-reward/">give them rewards</a>, explicitly incentivizing participants in a harmful collusion to defect. And in the case of public infrastructure more broadly, we have that oh-so-important concept: <strong>decentralization</strong>.</p>
 <p>One naive view of why decentralization is valuable is that it's about reducing risk from single points of technical failure. In traditional "enterprise" distributed systems, this is often actually true, but in many other cases we know that this is not sufficient to explain what's going on. It's instructive here to look at blockchains. A large mining pool publicly showing how they have internally distributed their nodes and network dependencies doesn't do much to calm community members scared of mining centralization. And pictures like these, showing 90% of Bitcoin hashpower at the time being capable of showing up to the same conference panel, do quite a bit to scare people:</p>
-<center>
-<img src="../images/coordination/mining_centralization.png" />
-</center>
-<p><br><br></p>
+<div class="source-center">
+<p><img src="/images/coordination/mining_centralization.png"/></p>
+</div>
+<p><br/><br/></p>
 <p>But why is this image scary? From a "decentralization as fault tolerance" view, large miners being able to talk to each other causes no harm. But if we look at "decentralization" as being the presence of barriers to harmful collusion, then the picture becomes quite scary, because it shows that those barriers are not nearly as strong as we thought. Now, in reality, the barriers are still far from zero; the fact that those miners can easily perform technical coordination and likely are all in the same Wechat groups does <em>not</em>, in fact, mean that Bitcoin is "in practice little better than a centralized company".</p>
 <p>So what are the remaining barriers to collusion? Some major ones include:</p>
 <ul>
@@ -65,10 +90,10 @@
 <p>But we cannot always effectively prevent harmful collusions from taking place. And to handle those cases where a harmful collusion does take place, it would be nice to make systems that are more robust against them - more expensive for those colluding, and easier to recover for the system.</p>
 <p>There are two core operating principles that we can use to achieve this end: (1) <strong>supporting counter-coordination</strong> and (2) <strong>skin-in-the-game</strong>. The idea behind counter-coordination is this: we know that we cannot design systems to be <em>passively</em> robust to collusions, in large part because there is an extremely large number of ways to organize a collusion and there is no passive mechanism that can detect them, but what we can do is <em>actively</em> respond to collusions and strike back.</p>
 <p>In digital systems such as blockchains (this could also be applied to more mainstream systems, eg. DNS), a major and crucially important form of counter-coordination is <strong>forking</strong>.</p>
-<center>
-<img src="../images/coordination/forkwars.png" />
-</center>
-<p><br><br></p>
+<div class="source-center">
+<p><img src="/images/coordination/forkwars.png"/></p>
+</div>
+<p><br/><br/></p>
 <p>If a system gets taken over by a harmful coalition, the dissidents can come together and create an alternative version of the system, which has (mostly) the same rules except that it removes the power of the attacking coalition to control the system. Forking is very easy in an open-source software context; the main challenge in creating a successful fork is usually gathering the <strong>legitimacy</strong> (game-theoretically viewed as a form of "<a href="https://en.wikipedia.org/wiki/Common_knowledge_(logic)">common knowledge</a>") needed to get all those who disagree with the main coalition's direction to follow along with you.</p>
 <p>This is not just theory; it has been accomplished successfully, most notably in the <a href="https://decrypt.co/38050/steem-steemit-tron-justin-sun-cryptocurrency-war">Steem community's rebellion</a> against a hostile takeover attempt, leading to a new blockchain called Hive in which the original antagonists have no power.</p>
 <h3>Markets and Skin in the Game</h3>
@@ -77,14 +102,13 @@
 <p><strong>Markets</strong> are in general very powerful tools precisely because they maximize skin in the game. <strong>Decision markets</strong> (<a href="https://en.wikipedia.org/wiki/Prediction_market">prediction markets</a> used to guide decisions; also called <a href="https://blog.ethereum.org/2014/08/21/introduction-futarchy/">futarchy</a>) are an attempt to extend this benefit of markets to organizational decision-making. That said, decision markets can only solve some problems; in particular, they cannot tell us what variables we should be optimizing for in the first place.</p>
 <h3>Structuring Coordination</h3>
 <p>This all leads us to an interesting view of what it is that people building social systems <em>do</em>. One of the goals of building an effective social system is, in large part, determining <em>the structure of coordination</em>: which groups of people and in what configurations can come together to further their group goals, and which groups cannot?</p>
-<center>
-<img src="../images/coordination/structure.png" style="width:650px" class="padded" />
-<br>
-<br>
+<div class="source-center">
+<p><img class="padded" src="/images/coordination/structure.png" style="width:650px"/>
+<br/>
+<br/>
 <i><small>Different coordination structures, different outcomes</small></i>
-<br><br>
-</center>
-
+<br/><br/></p>
+</div>
 <p>Sometimes, more coordination is good: it's better when people can work together to collectively solve their problems. At other times, more coordination is dangerous: a subset of participants could coordinate to disenfranchise everyone else. And at still other times, more coordination is necessary for another reason: to enable the broader community to "strike back" against a collusion attacking the system.</p>
 <p>In all three of those cases, there are different mechanisms that can be used to achieve these ends. Of course, it is very difficult to prevent communication outright, and it is very difficult to make coordination perfect. But there are many options in between that can nevertheless have powerful effects.</p>
 <p>Here are a few possible coordination structuring techniques:</p>

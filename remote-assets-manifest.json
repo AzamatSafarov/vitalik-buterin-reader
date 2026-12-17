@@ -1,0 +1,413 @@
+[
+  {
+    "url": "http://upyun-assets.ethfans.org/uploads/photo/image/97e569c5676248db835c1a01eaf0e790.png",
+    "errors": [
+      "HTTP Error 522: <none>",
+      "HTTP Error 522: <none>"
+    ]
+  },
+  {
+    "url": "https://blog.ethereum.org/wp-content/uploads/2014/07/liquidity.png",
+    "errors": [
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*2PxXNwMceh1XC_waAP9NiA.jpeg",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*2PxXNwMceh1XC_waAP9NiA.jpeg",
+    "local": "images/_remote/0e56975d29825dcecfd8253e.jpg",
+    "bytes": 11651,
+    "sha256": "b2a153f59c3340ef8d39b414980ff9da4bad6724e20e827432b2c68f2e9820a6"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*4ByVTuO_nU-lKZo7NHDBWA.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*4ByVTuO_nU-lKZo7NHDBWA.png",
+    "local": "images/_remote/48a4c62b5caf3bceac2769c0.png",
+    "bytes": 148108,
+    "sha256": "253ec94b6caaa63ac098dc5574c3d87955506251448b59c115e768b68e243455"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*8agIwBEX5YJ1HyZ4K5r5Gw.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*8agIwBEX5YJ1HyZ4K5r5Gw.png",
+    "local": "images/_remote/03dcd35e53843e404e06439f.png",
+    "bytes": 12149,
+    "sha256": "9b461f98d2306de3fda9483a7f3c8e5286f5667b2f2ee1b406fd07da7859068d"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*QD2EfVsbNguEXrjKJwNVMg.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*QD2EfVsbNguEXrjKJwNVMg.png",
+    "local": "images/_remote/24e20976c310aa0ad3d3b7fd.png",
+    "bytes": 32641,
+    "sha256": "0d8bbe50593a90014c1c58fa876dd27ad38877fe30093aa01cb22df30f8f96f1"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*YD-ckgBfmmmRBCyVlhp8YQ.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*YD-ckgBfmmmRBCyVlhp8YQ.png",
+    "local": "images/_remote/8955a544772e1b0524c4b66e.png",
+    "bytes": 39976,
+    "sha256": "0ca838fbcb4ec30974a217bfeedb0ed9666229bef43d2e131aa402d494fc9df8"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*alHa7VxwcLoJk4C_YU9Iog.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*alHa7VxwcLoJk4C_YU9Iog.png",
+    "local": "images/_remote/22b2f9d609b6352632033b39.png",
+    "bytes": 20314,
+    "sha256": "867f64c7fbaeeae3c784cf90d307945352a295c3c07c7da735253ba70139bd26"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*gOI0njM1tPSvmvZuIUe0MA.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*gOI0njM1tPSvmvZuIUe0MA.png",
+    "local": "images/_remote/c25e4685e4745e1e4b8f2d03.png",
+    "bytes": 129698,
+    "sha256": "bd2d075f9a0b6bec5304efc9e4989dc77a738d6ebf244a90bd591b4931a6b124"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*kAn6O2BcDOsMgSwRPvRfZA.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*kAn6O2BcDOsMgSwRPvRfZA.png",
+    "local": "images/_remote/ee469abb9729c1d388d50755.png",
+    "bytes": 9410,
+    "sha256": "078101bfd5917bb38e03ba022f2ce37771f6e7df81f39e554f12ca728513456b"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*qDOPI299SKvZuzeNnik4JA.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*qDOPI299SKvZuzeNnik4JA.png",
+    "local": "images/_remote/db4421a9d35b04b4f4b7c265.png",
+    "bytes": 6325,
+    "sha256": "20714c427d4b24239100e641a947df2994c83582e3c27e9ddca456a97a1ed743"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*wp6bmXoPEU_zZHzJFRq6IQ.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*wp6bmXoPEU_zZHzJFRq6IQ.png",
+    "local": "images/_remote/f19293be23c121bce0a411f2.png",
+    "bytes": 26892,
+    "sha256": "ebd0403f43aa1ff3af6cf69b898bf6fa41711f52c537a9486f18c2372ecfd867"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*wsBN9VA71EXm2L4EV-hwcw.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*wsBN9VA71EXm2L4EV-hwcw.png",
+    "local": "images/_remote/af1dddcf0ef6edde71c2bcf5.png",
+    "bytes": 11625,
+    "sha256": "e4e668905da2adba7ba6220662d1d660676042357dd7a28d4e8226bb6e4c7122"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/2000/1*xX1YSBNSFjmkNKR2kP-TFA.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/2000/1*xX1YSBNSFjmkNKR2kP-TFA.png",
+    "local": "images/_remote/d3599e6fc8b8091673c2f5c8.png",
+    "bytes": 9419,
+    "sha256": "044e941979daa612430b8466c1d5ae725c0fb14def5d34781aa7a00e1c24cc34"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/800/1*WHr0X7TZL6Rzn0sg3_R-Aw.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/800/1*WHr0X7TZL6Rzn0sg3_R-Aw.png",
+    "local": "images/_remote/2d2e64c8b6e306d15b3261d5.png",
+    "bytes": 106398,
+    "sha256": "74881817a17f6c0b8d4e835f98b8ce485b3f4974cb270aeb2815a669641a6b5b"
+  },
+  {
+    "url": "https://cdn-images-1.medium.com/max/800/1*zl1MuV2-RoVzs8X1HOleJA.png",
+    "retrieved": "https://cdn-images-1.medium.com/max/800/1*zl1MuV2-RoVzs8X1HOleJA.png",
+    "local": "images/_remote/fbf5640f3c6d1dc1e9263b95.png",
+    "bytes": 67675,
+    "sha256": "2422a88ed7c54dc7d66920f50285520d2ffb5ccfd863d703f653a25996932c63"
+  },
+  {
+    "url": "https://cryptobriefing.com/wp-content/uploads/2018/02/Buterin-Copycat-Poster-1.png",
+    "errors": [
+      "HTTP Error 403: Forbidden"
+    ]
+  },
+  {
+    "url": "https://i0.wp.com/elaineou.com/wp-content/uploads/2016/07/Screen-Shot-2016-07-18-at-1.28.08-PM.png",
+    "retrieved": "https://i0.wp.com/elaineou.com/wp-content/uploads/2016/07/Screen-Shot-2016-07-18-at-1.28.08-PM.png",
+    "local": "images/_remote/86bac4f0efef3b8a718ceb58.png",
+    "bytes": 35377,
+    "sha256": "cacc8b5c2e30ebe21a759bfb9c2002a94a1ced251d210f37bfbfb8bbe10fc5d5"
+  },
+  {
+    "url": "https://nationalpostcom.files.wordpress.com/2012/11/highway-built-around-house03.jpg",
+    "errors": [
+      "HTTP Error 410: Gone"
+    ]
+  },
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Shiba_inu_taiki.jpg/220px-Shiba_inu_taiki.jpg",
+    "errors": [
+      "HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Clock_group.svg/560px-Clock_group.svg.png",
+    "errors": [
+      "HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai",
+      "HTTP Error 404: Not Found"
+    ]
+  },
+  {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Deadweight-loss-price-ceiling.svg/350px-Deadweight-loss-price-ceiling.svg.png",
+    "errors": [
+      "HTTP Error 400: Use thumbnail sizes listed on https://w.wiki/GHai",
+      "HTTP Error 429: Too many requests (f061ab2)"
+    ]
+  },
+  {
+    "url": "https://ethresear.ch/uploads/default/original/2X/4/4236db5226633dcc00bb4924f55db33488707488.png",
+    "local": "images/_remote/4236db5226633dcc00bb4924f55db33488707488_ffa48e917331d58a.png",
+    "bytes": 73617,
+    "sha256": "9343562f76cec403f9921a380852f5b25856340819a327db9da35e722510514c",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://i.imgur.com/SOnzQr7.png",
+    "local": "images/_remote/SOnzQr7_b5391dfa39cc3d3a.png",
+    "bytes": 62136,
+    "sha256": "5c29bc9e516e9d0cf3e11b5c1ee28aeb8dd7c8e2e8630b79638ff691c95e2c22",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://i.imgur.com/VWUMXSM.png",
+    "local": "images/_remote/VWUMXSM_e8cd07c916407318.png",
+    "bytes": 15009,
+    "sha256": "2097135d8a6c4408564cb03c8d8c240f523164689b4c62e45021287dd9469ff6",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://i.imgur.com/DDXKsu3.png",
+    "local": "images/_remote/DDXKsu3_03d3d9ec6fb7a476.png",
+    "bytes": 20346,
+    "sha256": "5abda2007ff0da2eb65ed7772f447bc98c5a8fc3caad9e03cc05785e7021c75a",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://i.imgur.com/66VNN4m.png",
+    "local": "images/_remote/66VNN4m_3d7db8ccf3446be5.png",
+    "bytes": 12283,
+    "sha256": "19a4a57357f65cc931f5a00921e9428a42133656a1316471abe4ea84ca1e0534",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://i.imgur.com/Uel7WLY.png",
+    "local": "images/_remote/Uel7WLY_97af5daf173e12e2.png",
+    "bytes": 10711,
+    "sha256": "e96916c88ee64f182896266fc64e5b25823e21a92ac74825bddbcc095bcadfb8",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://i.imgur.com/YuqbYtM.png",
+    "local": "images/_remote/YuqbYtM_a3f777255e0b5861.png",
+    "bytes": 991071,
+    "sha256": "df6a5d9beeb15a67ac7d1574e52382b539ff81d745207dd7ae0a0d083b2c7787",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://i.imgur.com/VFWHnnl.png",
+    "local": "images/_remote/VFWHnnl_d2b752086d1cbc47.png",
+    "bytes": 20692,
+    "sha256": "00ce4cc55fcf881969eddc42460ae350d8929234dce133e877567910ee940bc2",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/vbuterin/diagrams/master/fisherman_dilemma_1.png",
+    "local": "images/_remote/fisherman_dilemma_1_03b6304a5a57f147.png",
+    "bytes": 67957,
+    "sha256": "4398c1949570676f5ebb753885f12726a5de354a4bef22c493f5d8ed07cea2fb",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F1b7ab13d-2733-4de9-a9f0-50e2ecfdcfed_1024x924.png",
+    "local": "images/_remote/https_3A_2F_2Fbucketeer-e05bbc84-baa3-437e-9518-ad_4d34b183d2cedfa7.png",
+    "bytes": 119199,
+    "sha256": "b72d35f2c22d753af31d32609235033e7651f95dd15108e607bbb67deb4a8879",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/legitimacy-files/chart.png",
+    "local": "images/legitimacy-files/chart.png",
+    "bytes": 7368,
+    "sha256": "425382837e966116443a67002bc23203ae4e082af932d9d4a2d5d9940061fe1b",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/legitimacy-files/hive.png",
+    "local": "images/legitimacy-files/hive.png",
+    "bytes": 34027,
+    "sha256": "8df16dccbbde94cd5ba884ac12b8b5741f50daae8393069554a08e341be17bd5",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/voting-files/coordinationgame.png",
+    "local": "images/voting-files/coordinationgame.png",
+    "bytes": 3324,
+    "sha256": "610aea593648b116709276f716a12537517128bd3bf38137f58da9491bf0a7b5",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/voting-files/byzantinegeneral.jpg",
+    "local": "images/voting-files/byzantinegeneral.jpg",
+    "bytes": 83895,
+    "sha256": "1bf949b66d468104eac7d6fdcf224ff72dc927aa3f4d3ea1da63c713072a5baf",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/legitimacy-files/bitcoin1.png",
+    "local": "images/legitimacy-files/bitcoin1.png",
+    "bytes": 21938,
+    "sha256": "7833af5a79eb090da1eac469b5db37fe376d3670096b96b7508fcb9d57087586",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/legitimacy-files/bitcoin2.png",
+    "local": "images/legitimacy-files/bitcoin2.png",
+    "bytes": 34823,
+    "sha256": "2fb6e24eede09e141c4b261cdc5d0d9979ce6c849ab298e2a30125199f2794a3",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/legitimacy-files/cccp.png",
+    "local": "images/legitimacy-files/cccp.png",
+    "bytes": 29379,
+    "sha256": "ffacbc35815d75059abc08af96fad8372b4462f06d705db3720e185c58a6d669",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/round_7_files/matching.jpg",
+    "local": "images/round_7_files/matching.jpg",
+    "bytes": 47205,
+    "sha256": "685ecf3bdf5b00b0c8f7b05f0d08ada7c62427346e5c23769dd51c4918c412af",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/legitimacy-files/jack.jpg",
+    "local": "images/legitimacy-files/jack.jpg",
+    "bytes": 79087,
+    "sha256": "16d205a5c14b7fb9a7666efa962849f635ff8e1e971f67443471abe6b366af39",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/networkstates/communes.png",
+    "local": "images/networkstates/communes.png",
+    "bytes": 6860,
+    "sha256": "328a3e3a0f3aff16c5850e4bac0d4b5253b28f2584169103dee0dca810a75586",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/networkstates/nytccpbtc.png",
+    "local": "images/networkstates/nytccpbtc.png",
+    "bytes": 9158,
+    "sha256": "6b5595893f8a38ed7126683fce0ce5c09f6efa685ed00ab2cf04f32c6679cf65",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/networkstates/helical.png",
+    "local": "images/networkstates/helical.png",
+    "bytes": 10571,
+    "sha256": "db379ee2e4c56ba1765608ec574ea97f495c9a2e026ca71bb07060cd2be8bba1",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://pic4.zhimg.com/v2-a4b7403626be584f21d47837190e99e0_1200x500.jpg",
+    "local": "images/_remote/v2-a4b7403626be584f21d47837190e99e0_1200x500_663dc6ccfab167ab.jpg",
+    "bytes": 81818,
+    "sha256": "fd9a8e51e5d4a5bc81baa18d422a9036db365a074dc8c979d20f82c062472ac2",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/vbuterin/diagrams/master/possec.png",
+    "local": "images/_remote/possec_734eb8845e5f42a1.png",
+    "bytes": 44699,
+    "sha256": "cf71cf398aa61a4194d3dbe9e5851f6d2754ffb888071e80e06d297f69304fc7",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://github.com/vbuterin/diagrams/blob/master/powsec.png?raw=true",
+    "local": "images/_remote/powsec_b1a3d7e26d4485ef.png",
+    "bytes": 46479,
+    "sha256": "d91ef667c4cd810aaf0db3eb50894061f519bb3baa29cb74f70c70d53dc4342d",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://github.com/vbuterin/diagrams/blob/master/slasher1sec.png?raw=true",
+    "local": "images/_remote/slasher1sec_038fa26d79d5b810.png",
+    "bytes": 43834,
+    "sha256": "2a9fd5663f3ec85a5b3a8c2e782edd8dbbca6e74d4c41400b3cf896ecd6e5dea",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://github.com/vbuterin/diagrams/blob/master/slasher2sec.png?raw=true",
+    "local": "images/_remote/slasher2sec_7b7d0cb7cf890b70.png",
+    "bytes": 44955,
+    "sha256": "d9122634d7cf6450706935d81546dea894b25f5b241d49bbe26cf68241464475",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/rollup-files/diag1.png",
+    "local": "images/rollup-files/diag1.png",
+    "bytes": 8401,
+    "sha256": "ad7d189512793821745b41811679ac3a079e137c716fce48b4d4647930fd062c",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/rollup-files/diag2.png",
+    "local": "images/rollup-files/diag2.png",
+    "bytes": 16707,
+    "sha256": "a846f71648f01aa62fa50fc91533d0ee47c3303d0964b31e8a6903f6f380b1b7",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://vitalik.ca/images/rollup-files/tree.png",
+    "local": "images/rollup-files/tree.png",
+    "bytes": 9847,
+    "sha256": "b2f5dedbf9726f790404adf49baac1c8e930087515d6726f9ea657d538810a61",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://github.com/vbuterin/diagrams/raw/master/scalability_faq/image02.png",
+    "local": "images/_remote/image02_f9070fe9cb6bc05e.png",
+    "bytes": 106104,
+    "sha256": "26b15f11d9b6676c0925b6b413e5e14de44e812a4ecb1294d5f80328c34af70c",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://github.com/vbuterin/diagrams/raw/master/scalability_faq/image00.gif",
+    "local": "images/_remote/image00_095ef186576366fb.gif",
+    "bytes": 1196,
+    "sha256": "472394421e73ee03ad36aa3e10a1934df6a31336fc5d20cc795d0bf80bd253be",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://github.com/vbuterin/diagrams/raw/master/scalability_faq/image03.png",
+    "local": "images/_remote/image03_984e675db400d03c.png",
+    "bytes": 123746,
+    "sha256": "07a3381fd090d4057b1533c330a082cb2f5546ea7daf515ad456985969b6fd3f",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://github.com/vbuterin/diagrams/raw/master/scalability_faq/image01.png",
+    "local": "images/_remote/image01_edebf674c8ed5f3d.png",
+    "bytes": 97886,
+    "sha256": "5c3020f146c537aef358f921d6c3aed7663f7fa9a0746c786783a8831665e397",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://i.imgur.com/evqfsMj.png",
+    "local": "images/_remote/evqfsMj_f0d9a17d103dc403.png",
+    "bytes": 235613,
+    "sha256": "3ce5966e7189a01853172eb07cb05740f3f7ebcf284b48280db0cd767f7fc215",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://philoofalexandria.files.wordpress.com/2011/10/top_marginal_income_tax_rate_1913-2003.jpg",
+    "local": "images/_remote/top_marginal_income_tax_rate_1913-2003_b9ea4d5fb343ae6d.jpg",
+    "bytes": 61534,
+    "sha256": "7bbb802dd2446d9538cc7c797ed42f10c755841c511147c560233a0af3488b5c",
+    "provenance": "previously downloaded local asset"
+  },
+  {
+    "url": "https://user-images.githubusercontent.com/85469891/186605516-b6e9a19a-895d-4e36-b7b9-729bb2b198d0.png",
+    "local": "images/_remote/186605516-b6e9a19a-895d-4e36-b7b9-729bb2b198d0_7d0d7fa792dccf4b.png",
+    "bytes": 621377,
+    "sha256": "c1037bc989499e2ed9c2a29d0e60faab2992c371b6084b5f8d1cb3f12f4e54e1",
+    "provenance": "previously downloaded local asset"
+  }
+]

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>STARKs, Part 3: Into the Weeds — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>STARKs, Part 3: Into the Weeds</h1><div class="meta-row"><span class="pill">2018-07-21</span><span class="pill">4967 words</span><a class="pill" href="https://vitalik.eth.limo/general/2018/07/21/starks_part_3.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/starks_part_3.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag">General</span><span class="tag">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Eli ben Sasson for his kind assistance, as usual. Special thanks to Chih-Cheng Liang and Justin Drake for review, and to Ben Fisch for suggesting the reverse MIMC technique for a VDF (paper <a href="https://eprint.iacr.org/2018/601.pdf">here</a>)</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>STARKs, Part 3: Into the Weeds — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>STARKs, Part 3: Into the Weeds</h1><div class="meta-row"><span class="pill">2018-07-21</span><span class="pill">4967 words</span><a class="pill" href="https://vitalik.eth.limo/general/2018/07/21/starks_part_3.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/starks_part_3.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Eli ben Sasson for his kind assistance, as usual. Special thanks to Chih-Cheng Liang and Justin Drake for review, and to Ben Fisch for suggesting the reverse MIMC technique for a VDF (paper <a href="https://eprint.iacr.org/2018/601.pdf">here</a>)</em></p>
 <p><em>Trigger warning: math and lots of python</em></p>
 <style>
 div.foo {
@@ -8,7 +8,6 @@ div.foo:hover {
     color: black;
 }
 </style>
-
 <p>As a followup to <a href="../index.html#starks_part_1">Part 1</a> and <a href="../index.html#starks_part_2">Part 2</a> of this series, this post will cover what it looks like to actually implement a STARK, complete with an implementation in python. STARKs ("Scalable Transparent ARgument of Knowledge" are a technique for creating a proof that $f(x)=y$ where $f$ may potentially take a very long time to calculate, but where the proof can be verified very quickly. A STARK is "doubly scalable": for a computation with $t$ steps, it takes roughly $O(t \cdot \log{t})$ steps to produce a proof, which is likely optimal, and it takes ~$O(\log^2{t})$ steps to verify, which for even moderately large values of $t$ is much faster than the original computation. STARKs can also have a privacy-preserving "zero knowledge" property, though the use case we will apply them to here, making verifiable delay functions, does not require this property, so we do not need to worry about it.</p>
 <p>First, some disclaimers:</p>
 <ul>
@@ -25,24 +24,24 @@ div.foo:hover {
     start_time = time.time()
     for i in range(steps-1):
         inp = (inp**3 + round_constants[i % len(round_constants)]) % modulus
-    print(&quot;MIMC computed in %.4f sec&quot; % (time.time() - start_time))
+    print("MIMC computed in %.4f sec" % (time.time() - start_time))
     return inp
 </code></pre>
 <p>We choose MIMC (see <a href="https://eprint.iacr.org/2016/492.pdf">paper</a>) as the example because it is both (i) simple to understand and (ii) interesting enough to be useful in real life. The function can be viewed visually as follows:</p>
-<center>
-<img src="../images/starks-part-3-files/MIMC.png" class="padded" /><br>
-<br>
-<small><i>Note: in many discussions of MIMC, you will typically see XOR used instead of +; this is because MIMC is typically done over binary fields, where addition _is_ XOR; here we are doing it over prime fields.</i></small>
-</center>
-<p><br></p>
+<div class="source-center">
+<p><img class="padded" src="/images/starks-part-3-files/MIMC.png"/><br/>
+<br/>
+<small><i>Note: in many discussions of MIMC, you will typically see XOR used instead of +; this is because MIMC is typically done over binary fields, where addition <em>is</em> XOR; here we are doing it over prime fields.</i></small></p>
+</div>
+<p><br/></p>
 <p>In our example, the round constants will be a relatively small list (eg. 64 items) that gets cycled through over and over again (that is, after <code>k[64]</code> it loops back to using <code>k[1]</code>).</p>
 <p>MIMC with a very large number of rounds, as we're doing here, is useful as a <em>verifiable delay function</em> - a function which is difficult to compute, and particularly non-parallelizable to compute, but relatively easy to verify. MIMC by itself achieves this property to some extent because MIMC <em>can</em> be computed "backward" (recovering the "input" from its corresponding "output"), but computing it backward takes about 100 times longer to compute than the forward direction (and neither direction can be significantly sped up by parallelization). So you can think of computing the function in the backward direction as being the act of "computing" the non-parallelizable proof of work, and computing the function in the forward direction as being the process of "verifying" it.</p>
-<center>
-<img src="../images/starks-part-3-files/MIMC2.png" class="padded" /><br>
-<br>
-<small><i>$x \rightarrow x^{(2p-1)/3}$ gives the inverse of $x \rightarrow x^3$; this is true because of <a href="https://en.wikipedia.org/wiki/Fermat%27s_little_theorem">Fermat's Little Theorem</a>, a theorem that despite its supposed littleness is arguably much more important to mathematics than Fermat's more famous "Last Theorem".</i></small>
-</center>
-<p><br></p>
+<div class="source-center">
+<p><img class="padded" src="/images/starks-part-3-files/MIMC2.png"/><br/>
+<br/>
+<small><i>$x \rightarrow x^{(2p-1)/3}$ gives the inverse of $x \rightarrow x^3$; this is true because of <a href="https://en.wikipedia.org/wiki/Fermat%27s_little_theorem">Fermat's Little Theorem</a>, a theorem that despite its supposed littleness is arguably much more important to mathematics than Fermat's more famous "Last Theorem".</i></small></p>
+</div>
+<p><br/></p>
 <p>What we will try to achieve here is to make verification much more efficient by using a STARK - instead of the verifier having to run MIMC in the forward direction themselves, the prover, after completing the computation in the "backward direction", would compute a STARK of the computation in the "forward direction", and the verifier would simply verify the STARK. The hope is that the overhead of computing a STARK can be less than the difference in speed running MIMC forwards relative to backwards, so a prover's time would still be dominated by the initial "backward" computation, and not the (highly parallelizable) STARK computation. Verification of a STARK can be relatively fast (in our python implementation, ~0.05-0.3 seconds), no matter how long the original computation is.</p>
 <p>All calculations are done modulo $2^{256} - 351 \cdot 2^{32} + 1$; we are using this prime field modulus because it is the largest prime below $2^{256}$ whose multiplicative group contains an order $2^{32}$ subgroup (that is, there's a number $g$ such that successive powers of $g$ modulo this prime loop around back to $1$ after exactly $2^{32}$ cycles), and which is of the form $6k+5$. The first property is necessary to make sure that our efficient versions of the FFT and FRI algorithms can work, and the second ensures that MIMC actually can be computed "backwards" (see the use of $x \rightarrow x^{(2p-1)/3}$ above).</p>
 <h3>Prime field operations</h3>
@@ -76,12 +75,12 @@ def inv(self, a):
     return lm % self.modulus
 </code></pre>
 <p>The above algorithm is relatively expensive; fortunately, for the special case where we need to do many modular inverses, there's a simple mathematical trick that allows us to compute many inverses, called <a href="https://books.google.com/books?id=kGu4lTznRdgC&amp;pg=PA54&amp;lpg=PA54&amp;dq=montgomery+batch+inversion&amp;source=bl&amp;ots=tPJcPPOrCe&amp;sig=Z3p_6YYwYloRU-f1K-nnv2D8lGw&amp;hl=en&amp;sa=X&amp;ved=0ahUKEwjO8sumgJjcAhUDd6wKHWGNA9cQ6AEIRDAE#v=onepage&amp;q=montgomery%20batch%20inversion&amp;f=false">Montgomery batch inversion</a>:</p>
-<center>
-<img src="../images/starks-part-3-files/MultiInv.png" class="padded" /><br>
-<br>
-<small><i>Using Montgomery batch inversion to compute modular inverses. Inputs purple, outputs green, multiplication gates black; the red square is the <b>only</b> modular inversion.</i></small>
-</center>
-<p><br></p>
+<div class="source-center">
+<p><img class="padded" src="/images/starks-part-3-files/MultiInv.png"/><br/>
+<br/>
+<small><i>Using Montgomery batch inversion to compute modular inverses. Inputs purple, outputs green, multiplication gates black; the red square is the <b>only</b> modular inversion.</i></small></p>
+</div>
+<p><br/></p>
 <p>The code below implements this algorithm, with some slightly ugly special case logic so that if there are zeroes in the set of what we are inverting, it sets their inverse to 0 and moves along.</p>
 <pre><code class="language-python">def multi_inv(self, values):
     partials = [1]
@@ -105,17 +104,17 @@ def eval_poly_at(self, p, x):
         power_of_x = (power_of_x * x) % self.modulus
     return y % self.modulus
 </code></pre>
-<p><br></p>
-<blockquote><b>Challenge</b><br>
-What is the output of <code>f.eval_poly_at([4, 5, 6], 2)</code> if the modulus is 31?<br>
-<br>
+<p><br/></p>
+<blockquote>
+<p><b>Challenge</b><br/>
+What is the output of <code>f.eval_poly_at([4, 5, 6], 2)</code> if the modulus is 31?<br/>
+<br/>
 <b>Mouseover below for answer</b>
-<br>
+<br/></p>
 <div class="foo">
-$6 \cdot 2^{2} + 5 \cdot 2 + 4 = 38, 38 \bmod 31 = 7$.
+<p>$6 \cdot 2^{2} + 5 \cdot 2 + 4 = 38, 38 \bmod 31 = 7$.</p>
 </div>
 </blockquote>
-
 <p>There is also code for adding, subtracting, multiplying and dividing polynomials; this is textbook long addition/subtraction/multiplication/division. The one non-trivial thing is Lagrange interpolation, which takes as input a set of x and y coordinates, and returns the minimal polynomial that passes through all of those points (you can think of it as being the inverse of polynomial evaluation):</p>
 <pre><code class="language-python"># Build a polynomial that returns 0 at all specified xs
 def zpoly(self, xs):
@@ -153,19 +152,19 @@ def lagrange_interp(self, xs, ys):
 <h3>Fast Fourier Transforms</h3>
 <p>If you read the above algorithms carefully, you might notice that Lagrange interpolation and multi-point evaluation (that is, evaluating a degree $&lt; N$ polynomial at $N$ points) both take quadratic time to execute, so for example doing a Lagrange interpolation of one thousand points takes a few million steps to execute, and a Lagrange interpolation of one million points takes a few trillion. This is an unacceptably high level of inefficiency, so we will use a more efficient algorithm, the Fast Fourier Transform.</p>
 <p>The FFT only takes $O(n \cdot log(n))$ time (ie. ~10,000 steps for 1,000 points, ~20 million steps for 1 million points), though it is more restricted in scope; the x coordinates must be a complete set of <strong><a href="https://en.wikipedia.org/wiki/Root_of_unity">roots of unity</a></strong> of some <strong><a href="https://en.wikipedia.org/wiki/Order_(group_theory)">order</a></strong> $N = 2^{k}$. That is, if there are $N$ points, the x coordinates must be successive powers $1, p, p^{2}, p^{3}$... of some $p$ where $p^{N} = 1$. The algorithm can, surprisingly enough, be used for multi-point evaluation <em>or</em> interpolation, with one small parameter tweak.</p>
-<p><br></p>
-<blockquote><b>Challenge</b>
-Find a 16th root of unity mod 337 that is not an 8th root of unity.<br>
-<br>
+<p><br/></p>
+<blockquote>
+<p><b>Challenge</b>
+Find a 16th root of unity mod 337 that is not an 8th root of unity.<br/>
+<br/>
 <b>Mouseover below for answer</b>
-<br>
+<br/></p>
 <div class="foo">
-<code style="background-color:white">59, 146, 30, 297, 278, 191, 307, 40</code><br>
-<br>
-You could have gotten this list by doing something like <code style="background-color:white">[print(x) for x in range(337) if pow(x, 16, 337) == 1 and pow(x, 8, 337) != 1]</code>, though there is a smarter way that works for much larger moduluses: first, identify a single <i>primitive root</i> mod 337 (that is, not a perfect square), by looking for a value <code style="background-color:white">x</code> such that <code style="background-color:white">pow(x, 336 // 2, 337) != 1</code> (these are easy to find; one answer is 5), and then taking the (336 / 16)'th power of it.
+<p><code style="background-color:white">59, 146, 30, 297, 278, 191, 307, 40</code><br/>
+<br/>
+You could have gotten this list by doing something like <code style="background-color:white">[print(x) for x in range(337) if pow(x, 16, 337) == 1 and pow(x, 8, 337) != 1]</code>, though there is a smarter way that works for much larger moduluses: first, identify a single <i>primitive root</i> mod 337 (that is, not a perfect square), by looking for a value <code style="background-color:white">x</code> such that <code style="background-color:white">pow(x, 336 // 2, 337) != 1</code> (these are easy to find; one answer is 5), and then taking the (336 / 16)'th power of it.</p>
 </div>
 </blockquote>
-
 <p>Here's the algorithm (in a slightly simplified form; see <a href="https://github.com/ethereum/research/blob/master/mimc_stark/fft.py">code here</a> for something slightly more optimized):</p>
 <pre><code class="language-python">def fft(vals, modulus, root_of_unity):
     if len(vals) == 1:
@@ -194,11 +193,11 @@ def inv_fft(vals, modulus, root_of_unity):
 [3, 1, 4, 1, 5, 9, 2, 6]
 </code></pre>
 <p>A Fourier transform takes as input <code>[x[0] .... x[n-1]]</code>, and its goal is to output <code>x[0] + x[1] + ... + x[n-1]</code> as the first element, <code>x[0] + x[1] * 2 + ... + x[n-1] * w**(n-1)</code> as the second element, etc etc; a fast Fourier transform accomplishes this by splitting the data in half, doing an FFT on both halves, and then gluing the result back together.</p>
-<center>
-<img src="../images/starks-part-3-files/radix2fft.png" class="padded" /><br><br>
-<small><i>A diagram of how information flows through the FFT computation. Notice how the FFT consists of a "gluing" step followed by two copies of the FFT on two halves of the data, and so on recursively until you're down to one element.</i></small>
-</center>
-<p><br></p>
+<div class="source-center">
+<p><img class="padded" src="/images/starks-part-3-files/radix2fft.png"/><br/><br/>
+<small><i>A diagram of how information flows through the FFT computation. Notice how the FFT consists of a "gluing" step followed by two copies of the FFT on two halves of the data, and so on recursively until you're down to one element.</i></small></p>
+</div>
+<p><br/></p>
 <p>I recommend <a href="http://web.cecs.pdx.edu/~maier/cs584/Lectures/lect07b-11-MG.pdf">this</a> for more intuition on how or why the FFT works and polynomial math in general, and <a href="https://dsp.stackexchange.com/questions/41558/what-are-some-of-the-differences-between-dft-and-fft-that-make-fft-so-fast?rq=1">this thread</a> for some more specifics on DFT vs FFT, though be warned that most literature on Fourier transforms talks about Fourier transforms over <em>real and complex numbers</em>, not <em>prime fields</em>. If you find this too hard and don't want to understand it, just treat it as weird spooky voodoo that just works because you ran the code a few times and verified that it works, and you'll be fine too.</p>
 <h3>Thank Goodness It's FRI-day (that's "Fast Reed-Solomon Interactive Oracle Proofs of Proximity")</h3>
 <p><em><strong>Reminder</strong>: now may be a good time to review and re-read <a href="../index.html#starks_part_2">Part 2</a></em></p>
@@ -223,11 +222,11 @@ for i in range(len(xs)//4):
     column.append(f.eval_poly_at(x_poly, special_x))
 </code></pre>
 <p>This packs a lot into a few lines of code. The broad idea is to re-interpret the polynomial $P(x)$ as a polynomial $Q(x, y)$, where $P(x) = Q(x, x^4)$. If $P$ has degree $&lt; N$, then $P'(y) = Q(special_x, y)$ will have degree $&lt; \frac{N}{4}$. Since we don't want to take the effort to actually compute $Q$ in coefficient form (that would take a still-relatively-nasty-and-expensive FFT!), we instead use another trick. For any given value of $x^{4}$, there are 4 corresponding values of $x$: $x$, $modulus - x$, and $x$ multiplied by the two modular square roots of $-1$. So we already have four values of $Q(?, x^4)$, which we can use to interpolate the polynomial $R(x) = Q(x, x^4)$, and from there calculate $R(special_x) = Q(special_x, x^4) = P'(x^4)$. There are $\frac{N}{4}$ possible values of $x^{4}$, and this lets us easily calculate all of them.</p>
-<center>
-<img src="../images/starks-part-3-files/fri7.png" style="width:550px" class="padded" /><br><br>
-<small><i>A diagram from part 2; it helps to keep this in mind when understanding what's going on here</i></small>
-</center>
-<p><br></p>
+<div class="source-center">
+<p><img class="padded" src="/images/starks-part-3-files/fri7.png" style="width:550px"/><br/><br/>
+<small><i>A diagram from part 2; it helps to keep this in mind when understanding what's going on here</i></small></p>
+</div>
+<p><br/></p>
 <p>Our proof consists of some number (eg. 40) of random queries from the list of values of $x^{4}$ (using the Merkle root of the column as a seed), and for each query we provide Merkle branches of the five values of $Q(?, x^4)$:</p>
 <pre><code class="language-python">m2 = merkelize(column)
 
@@ -262,11 +261,11 @@ output = computational_trace[-1]
 <pre><code class="language-python">computational_trace_polynomial = inv_fft(computational_trace, modulus, subroot)
 p_evaluations = fft(computational_trace_polynomial, modulus, root_of_unity)
 </code></pre>
-<center>
-<img src="../images/starks-part-3-files/RootsOfUnity.png" /><br><br>
-<small><i>Black: powers of $g_1$. Purple: powers of $g_2$. Orange: 1. You can look at successive roots of unity as being arranged in a circle in this way. We are "laying" the computational trace along powers of $g_1$, and then extending it compute the values of the same polynomial at the intermediate values (ie. the powers of $g_2$).</i></small>
-</center>
-<p><br></p>
+<div class="source-center">
+<p><img src="/images/starks-part-3-files/RootsOfUnity.png"/><br/><br/>
+<small><i>Black: powers of $g_1$. Purple: powers of $g_2$. Orange: 1. You can look at successive roots of unity as being arranged in a circle in this way. We are "laying" the computational trace along powers of $g_1$, and then extending it compute the values of the same polynomial at the intermediate values (ie. the powers of $g_2$).</i></small></p>
+</div>
+<p><br/></p>
 <p>We can convert the round constants of MIMC into a polynomial. Because these round constants loop around very frequently (in our tests, every 64 steps), it turns out that they form a degree-64 polynomial, and we can fairly easily compute its expression, and its extension:</p>
 <pre><code class="language-python">skips2 = steps // len(round_constants)
 constants_mini_polynomial = fft(round_constants, modulus, f.exp(subroot, skips2), inv=True)
@@ -310,23 +309,23 @@ b_evaluations = [((p - i) * invq) % modulus for p, i, invq in zip(p_evaluations,
 print('Computed B polynomial')
 </code></pre>
 <p>The argument is as follows. The prover wants to prove $P(1) = input$ and $P(last_step) = output$. If we take $I(x)$ as the <em>interpolant</em> - the line that crosses the two points $(1, input)$ and $(last_step, output)$, then $P(x) - I(x)$ would be equal to zero at those two points. Thus, it suffices to prove that $P(x) - I(x)$ is a multiple of $(x - 1) \cdot (x - last_step)$, and we do that by... providing the quotient!</p>
-<center>
-<img src="../images/starks-part-3-files/P_I_and_B.png" /><img src="../images/starks-part-3-files/P_I_and_B_2.png" /><br><br>
-<small><i>Purple: computational trace polynomial (P). Green: interpolant (I) (notice how the interpolant is constructed to equal the input (which should be the first step of the computational trace) at x=1 and the output (which should be the last step of the computational trace) at $x=g^{steps-1}$. Red: $P - I$. Yellow: the minimal polynomial that equals $0$ at $x=1$ and $x=g^{steps-1}$ (that is, $Z_2$). Pink: $\frac{P - I}{Z_2}$.</i></small>
-</center>
-<p><br></p>
-<p><br></p>
-<blockquote><b>Challenge</b>
+<div class="source-center">
+<p><img src="/images/starks-part-3-files/P_I_and_B.png"/><img src="/images/starks-part-3-files/P_I_and_B_2.png"/><br/><br/>
+<small><i>Purple: computational trace polynomial (P). Green: interpolant (I) (notice how the interpolant is constructed to equal the input (which should be the first step of the computational trace) at x=1 and the output (which should be the last step of the computational trace) at $x=g^{steps-1}$. Red: $P - I$. Yellow: the minimal polynomial that equals $0$ at $x=1$ and $x=g^{steps-1}$ (that is, $Z_2$). Pink: $\frac{P - I}{Z_2}$.</i></small></p>
+</div>
+<p><br/></p>
+<p><br/></p>
+<blockquote>
+<p><b>Challenge</b>
 Suppose you wanted to <i>also</i> prove that the value in the computational trace after the 703rd computational step is equal to 8018284612598740. How would you modify the above algorithm to do that?
-<br>
+<br/>
 <b>Mouseover below for answer</b>
-<br>
+<br/></p>
 <div class="foo">
-Set $I(x)$ to be the interpolant of $(1, input), (g^{703}, 8018284612598740), (last\_step, output)$, and make a proof by providing the quotient $B(x) = \frac{P(x) - I(x)}{(x - 1) \cdot (x - g^{703}) \cdot (x - last\_step)}$
-<br>
+<p>Set $I(x)$ to be the interpolant of $(1, input), (g^{703}, 8018284612598740), (last_step, output)$, and make a proof by providing the quotient $B(x) = \frac{P(x) - I(x)}{(x - 1) \cdot (x - g^{703}) \cdot (x - last_step)}$
+<br/></p>
 </div>
 </blockquote>
-
 <p>Now, we commit to the Merkle root of $P$, $D$ and $B$ combined together.</p>
 <pre><code class="language-python"># Compute their Merkle roots
 mtree = merkelize([pval.to_bytes(32, 'big') +

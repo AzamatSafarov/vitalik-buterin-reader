@@ -1,0 +1,20 @@
+{
+  "base": "http://127.0.0.1:65392",
+  "articles": 176,
+  "source_categories_verified": true,
+  "category_counts": {
+    "General": 160,
+    "Blockchains": 84,
+    "Cryptography": 29,
+    "Math": 10,
+    "Philosophy": 48,
+    "Economics": 27,
+    "Fun": 7,
+    "Translations": 16,
+    "Gitcoin": 6
+  },
+  "nine_filters_verified": true,
+  "english_ui_verified": true,
+  "all_published_article_bytes_match": true,
+  "page_errors": []
+}

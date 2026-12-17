@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vitalik-buterin-reader.vercel.app/sitemap.xml

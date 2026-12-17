@@ -1,0 +1,129 @@
+{
+  "base": "http://127.0.0.1:56851",
+  "layout_checks": [
+    {
+      "width": 320,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/about.html",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/rights.html",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/privacy.html",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/catalog.html",
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "route": "/content/balance_of_power.html",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/about.html",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/rights.html",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/privacy.html",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/catalog.html",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "route": "/content/balance_of_power.html",
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "route": "/about.html",
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "route": "/rights.html",
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "route": "/privacy.html",
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "route": "/catalog.html",
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "route": "/content/balance_of_power.html",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/about.html",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/rights.html",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/privacy.html",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/catalog.html",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "route": "/content/balance_of_power.html",
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "icons_social_assets_hashes_match": true,
+  "deep_links_share_mobile_menu": true,
+  "catalog_count": 176
+}

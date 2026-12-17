@@ -1,3 +1,14 @@
 source_posts
 .git
+.github
 *.log
+__pycache__
+*.py
+requirements.txt
+README.md
+audit-*.json
+text-diff-debug.json
+remote-assets-manifest.json
+product-*.png
+product-audit-*.json
+english-categories-*.json

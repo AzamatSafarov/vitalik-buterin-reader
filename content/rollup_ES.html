@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Guía Incompleta de los Rollups — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>La Guía Incompleta de los Rollups</h1><div class="meta-row"><span class="pill">2021-01-05</span><span class="pill">5083 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/01/05/rollup_ES.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/rollup_ES.md">GitHub source</a></div><div><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag">Translations</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Gracias a <a href="https://github.com/j4c0b0bl4nd0n">j4c0b0bl4nd0n</a> por la traducción</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La Guía Incompleta de los Rollups — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>La Guía Incompleta de los Rollups</h1><div class="meta-row"><span class="pill">2021-01-05</span><span class="pill">5083 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/01/05/rollup_ES.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/rollup_ES.md">GitHub source</a></div><div><span class="tag theme">Translations</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Gracias a <a href="https://github.com/j4c0b0bl4nd0n">j4c0b0bl4nd0n</a> por la traducción</em></p>
 <p>Los Rollups están de moda en la comunidad de Ethereum y están <a href="https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698">destinados a ser la solución de escalabilidad clave</a>  para Ethereum en el futuro previsible. Pero, ¿qué es exactamente esta tecnología, qué podemos esperar de ella y cómo podremos usarla? Este post intentará responder algunas de esas preguntas clave.</p>
 <h2>Antecedentes: ¿Qué es el escalado de capa-1 y capa-2?</h2>
 <p><strong>Hay dos formas de escalar un ecosistema blockchain. Primero, puede hacer que la propia cadena de bloques tenga una mayor capacidad de transacción</strong>. El principal desafío con esta técnica es que las cadenas de bloques con "bloques más grandes" son inherentemente más difíciles de verificar y es probable que se vuelvan más centralizadas. Para evitar tales riesgos, los desarrolladores pueden aumentar la eficiencia del software del cliente o, de manera más sostenible, utilizar técnicas <a href="https://eth.wiki/sharding/Sharding-FAQs">como la fragmentación</a>  para permitir que el trabajo de construcción y verificación de la cadena se divida en muchos nodos; el <a href="https://ethereum.org/en/eth2">esfuerzo conocido como "eth2"</a> actualmente está construyendo esta actualización en Ethereum.</p>
@@ -21,17 +21,17 @@
 <p>El hecho de que los datos estén en la cadena es clave (nota: poner los datos "en IPFS" <em>no funciona</em>, porque IPFS no brinda <em>consenso</em> sobre si un dato determinado está disponible o no; los datos <em>deben</em> ir en una cadena de bloques). Poner datos en la cadena y tener consenso sobre ese hecho permite que cualquier persona procese localmente todas las operaciones en el Rollup si así lo desea, lo que les permite detectar fraudes, iniciar retiros o comenzar personalmente a producir batch de transacciones. La falta de problemas de disponibilidad de datos significa que un operador malintencionado o fuera de línea puede causar incluso menos daño (por ejemplo: no puede causar un retraso de 1 semana), lo que abre un espacio de diseño mucho más grande para quién tiene derecho a publicar batch y hace que los Rollups sean mucho más sencillos. Y lo que es más importante, la falta de problemas de disponibilidad de datos significa que ya no es necesario asignar activos a los propietarios, lo que lleva a la razón clave por la cual la comunidad de Ethereum está mucho más entusiasmada con los Rollups que con las formas anteriores de escalado de capa-2: <strong>Los Rollups son totalmente de multi-propósito, e incluso se puede ejecutar un EVM dentro de un Rollup, lo que permite que las aplicaciones Ethereum existentes migren a Rollups casi sin necesidad de escribir ningún código nuevo</strong>.</p>
 <h2>OK, entonces, ¿cómo funciona exactamente un Rollup?</h2>
 <p>Hay un contrato inteligente dentro de la cadena que mantiene una <strong>estado root</strong>: el Merkle root del estado del Rollup (es decir, los saldos de cuenta, el código del contrato, etc., lo que está "dentro" del Rollup).</p>
-<p><br></p>
-<center>
-<img src="../images/rollup-files/diag1.png" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img data-original-src="https://vitalik.ca/images/rollup-files/diag1.png" src="/images/rollup-files/diag1.png"/></p>
+</div>
+<p><br/></p>
 <p>Cualquiera puede publicar un <strong>batch</strong>, una colección de transacciones en un formato altamente comprimido junto con el root del estado anterior y el root del nuevo estado (el Merkle root <em>después</em> de procesar las transacciones). El contrato verifica que el root de estado anterior en el batch coincida con su root de estado actual; si lo hace, cambia el root del estado a el nuevo root del estado.</p>
-<p><br></p>
-<center>
-<img src="../images/rollup-files/diag2.png" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img data-original-src="https://vitalik.ca/images/rollup-files/diag2.png" src="/images/rollup-files/diag2.png"/></p>
+</div>
+<p><br/></p>
 <p>Para admitir depósitos y retiros, agregamos la capacidad de tener transacciones cuya entrada o salida está "fuera" del estado del Rollup. Si un batch tiene entradas desde el exterior, la transacción que envía el batch también debe transferir estos activos al contrato de Rollup. Si un batch tiene salidas al exterior, luego de procesar el batch, el contrato inteligente inicia esos retiros.</p>
 <p>¡Y eso es! Excepto por un detalle importante: <strong>¿cómo saber si los roots posteriores al estado en el batch son correctas?</strong> Si alguien puede enviar un batch con cualquier root posterior al estado sin consecuencias, podría simplemente transferir todas las monedas que contiene el Rollup a sí mismos. Esta pregunta es clave porque hay dos familias de soluciones muy diferentes para el problema, y estas dos familias de soluciones conducen a los dos tipos de Rollups.</p>
 <h3>Optimistic Rollups vs ZK Rollups</h3>
@@ -85,11 +85,11 @@
 <p>En general, mi opinión es que, a corto plazo, es probable que los Optimist Rollups ganen para el cómputo de EVM de propósito general y que los ZK Rollups probablemente ganen para pagos simples, intercambios y otros casos de uso específicos de la aplicación, pero en Los Rollups de ZK a mediano y largo plazo ganarán en todos los casos de uso a medida que mejore la tecnología ZK-SNARK.</p>
 <h3>Anatomía de prueba de fraude</h3>
 <p>La seguridad de un Rollup de Optimistic depende de la idea de que si alguien publica un batch inválido en el Rollup, <em>cualquier otra persona</em> que se mantuvo al día con la cadena y detectó el fraude puede publicar una prueba de fraude, demostrando al contrato que ese batch no es válido y debe revertirse.</p>
-<p><br></p>
-<center>
-<img src="../images/rollup-files/tree.png" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img data-original-src="https://vitalik.ca/images/rollup-files/tree.png" src="/images/rollup-files/tree.png"/></p>
+</div>
+<p><br/></p>
 <p>Una prueba de fraude que afirme que un batch no es válido contendría los datos en verde: el batch en sí (que podría verificarse con un hash almacenado en cadena) y las partes del árbol Merkle necesarias para probar solo las cuentas específicas que se leyeron y/o modificado por el batch. Los nodos del árbol en amarillo se pueden reconstruir a partir de los nodos en verde, por lo que no es necesario proporcionarlos. Estos datos son suficientes para ejecutar el batch y calcular el root posterior al estado (tenga en cuenta que esto es exactamente igual a cómo los <a href="https://ethresear.ch/t/the-stateless-client-concept/172">clientes sin estado</a> verifican bloques individuales). Si el root posterior al estado calculado y el root posterior al estado proporcionado en el batch no son iguales, entonces el batch es fraudulento.</p>
 <p>Se garantiza que si un batch se construyó incorrectamente, <em>y todos los batches anteriores se construyeron correctamente</em>, entonces es posible crear una prueba de fraude que muestre que el batch se construyó incorrectamente. Tenga en cuenta la afirmación sobre los batches anteriores: si hubo más de un batch no válido publicado en el Rollup, entonces es mejor intentar probar que el primero no es válido. Por supuesto, también se garantiza que si un batch se construyó correctamente, nunca será posible crear una prueba de fraude que demuestre que el batch no es válido.</p>
 <h3>¿Cómo funciona la compresión?</h3>

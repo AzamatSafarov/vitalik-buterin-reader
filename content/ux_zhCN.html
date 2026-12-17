@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我在加密世界的一些个人体验 — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>我在加密世界的一些个人体验</h1><div class="meta-row"><span class="pill">2022-10-28</span><span class="pill">153 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/10/28/ux_zhCN.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/ux_zhCN.md">GitHub source</a></div><div><span class="tag theme">Ethereum protocol</span><span class="tag theme">Economics and public goods</span><span class="tag">Translations</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>译者：wonder @ <a href="https://twitter.com/GreenpillCN">GreenPill CN</a></em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>我在加密世界的一些个人体验 — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>我在加密世界的一些个人体验</h1><div class="meta-row"><span class="pill">2022-10-28</span><span class="pill">153 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/10/28/ux_zhCN.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/ux_zhCN.md">GitHub source</a></div><div><span class="tag theme">Translations</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>译者：wonder @ <a href="https://twitter.com/GreenpillCN">GreenPill CN</a></em></p>
 <p><em>原文：<a href="../index.html#ux">Some personal user experiences</a></em></p>
 <h1>我在加密世界的一些个人体验</h1>
 <p><strong>2013 年</strong>，我去了<a href="https://archive.org/about/contact.php">旧金山互联网档案馆</a>旁边的一家寿司店，因为我听说它接受比特币支付，我想去试试。在结账的时候，我要求用 BTC 进行支付，我扫描了二维码，然后点击了「发送」。令我惊讶的是，交易并没有成功；看起来交易已经发送出去，但餐厅并没有收到这笔交易。我又试了一次，还是没有成功。我很快就发现了问题所在，原因在于当时我的网络信号不好。我不得不向附近的互联网档案馆走 50 多米，接入了它的 WiFi，才终于将这笔交易发送出去。</p>
@@ -8,16 +8,13 @@
 <p><strong>经验教训</strong>：简单实用的用户界面要优于花哨华丽的用户界面。但是，大多数用户甚至不知道「gas 限制」是什么，所以我们的确需要优化默认值。</p>
 <p><strong>有很多次</strong>，我的交易被链上接收和系统确认交易之间的延迟出乎意料地久，甚至出现了「未确认」的状态。有时，我的确会担心链上的支付系统是否出现了一些故障。</p>
 <p><strong>还有很多次</strong>，发送交易和区块接收交易之间存在延迟，并且这种延迟是不可预测的。有时，一笔交易会在几秒钟内被接收，但更多时候一笔交易需要几分钟甚至几小时才被接收。最近，<a href="https://notes.ethereum.org/@vbuterin/eip-1559-faq">EIP-1559</a> 大大优化了这一点，确保大多数交易被接收到下一个区块中，最近的合并通过稳定区块时间进一步改善了这种情况。</p>
-<center>
-
-![](https://vitalik.ca/images/ux/diagram.png)
-
-<small>
-
-_[Yinhong (William) Zhao 和 Kartik Nayak 制作的报告](https://decentralizedthoughts.github.io/2022-03-10-eip1559/)_
-
-</small></center>
-<p><br></p>
+<div class="source-center">
+<p><img alt="" src="/images/ux/diagram.png"/></p>
+<p><small></small></p>
+<p><em><a href="https://decentralizedthoughts.github.io/2022-03-10-eip1559/">Yinhong (William) Zhao 和 Kartik Nayak 制作的报告</a></em></p>
+<p></p>
+</div>
+<p><br/></p>
 <p><strong>但是</strong>，异常值仍然存在。如果同时有许多人正在发送交易，那么基础 gas 费就会飙升，你就会面临基础 gas 费过高和交易不被接收的风险。更糟糕的是，钱包的用户界面对这种情况的提示也不够到位，既没有显眼的红色闪烁警报，也没有清晰的提醒告知用户应该做什么来解决这个问题。即使你是专家，知道在这种情况下，可以通过提高 gas 费并发布一个数据相同的新交易来「加速」交易，但往往找不到可操作的按钮在哪里。</p>
 <p><strong>经验教训</strong>：交易相关的用户体验仍需改进，改善方法其实相当简单。感谢 <a href="https://brave.com/wallet/">Brave 钱包</a>团队认真对待了我在这个问题上的建议，首先将<a href="https://github.com/brave/brave-browser/issues/28527">最大基本费用的限制从 12.5% 提高到了 33%</a>；近期，他们还在<a href="https://github.com/brave/brave-browser/issues/28527">探索如何在用户界面清晰地展示「交易被卡住了」这一状态的方法</a>。</p>
 <p><strong>2019 年</strong>，我测试了一款早期的钱包，它提供<a href="../index.html#recovery">社交恢复</a>方案。与我偏爱的智能合约方案不同的是，社交恢复采取了<a href="https://blog.ethereum.org/2014/08/16/secret-sharing-erasure-coding-guide-aspiring-dropbox-decentralizer">沙米尔的秘密分享</a>理念，即将账户的私钥分成五部分，集齐其中任何三个部分都可以恢复私钥。用户需要选择五个朋友（或者是当代术语「<strong>守护人（guardians）</strong>」），说服他们下载一个单独的移动应用程序，并提供一个确认码，通过 <a href="https://firebase.google.com/">Firebase</a> 创建一个从用户钱包到应用程序的加密连接，并将他们拥有的密钥发送给用户。</p>

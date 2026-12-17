@@ -1,15 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Some ways to use ZK-SNARKs for privacy — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Some ways to use ZK-SNARKs for privacy</h1><div class="meta-row"><span class="pill">2022-06-15</span><span class="pill">3398 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/06/15/using_snarks.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/using_snarks.md">GitHub source</a></div><div><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag">General</span><span class="tag">Blockchains</span><span class="tag">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Barry Whitehat and Gubsheep for feedback and review.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Some ways to use ZK-SNARKs for privacy — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Some ways to use ZK-SNARKs for privacy</h1><div class="meta-row"><span class="pill">2022-06-15</span><span class="pill">3398 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/06/15/using_snarks.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/using_snarks.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Barry Whitehat and Gubsheep for feedback and review.</em></p>
 <p>ZK-SNARKs are a powerful cryptographic tool, and an increasingly important part of the applications that people are building both in the blockchain space and beyond. But they are complicated, both in terms of <em>how they work</em>, and in terms of <em>how you can use them</em>.</p>
 <p>My <a href="../index.html#snarks">previous post explaining ZK-SNARKs</a> focused on the first question, attempting to explain the math behind ZK-SNARKs in a way that's reasonably understandable but still theoretically complete. This post will focus on the second question: how do ZK-SNARKs fit into existing applications, what are some examples of what they can do, what can't they do, and what are some general guidelines for figuring out whether or not ZK-SNARKing some particular application is possible?</p>
 <p><strong>In particular, this post focuses on applications of ZK-SNARKs for preserving privacy</strong>.</p>
 <h2>What does a ZK-SNARK do?</h2>
 <p>Suppose that you have a public input $x$, a private input $w$, and a (public) function $f(x, w) \rightarrow {True, False}$ that performs some kind of verification on the inputs. With a ZK-SNARK, you can prove that you know an $w$ such that $f(x, w) = True$ for some given $f$ and $x$, without revealing what $w$ is. Additionally, the verifier can verify the proof much faster than it would take for them to compute $f(x, w)$ themselves, even if they know $w$.</p>
-<center><br>
-
-![](../images/using_snarks/definition.png){.padded}
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/using_snarks/definition.png"/></p>
+</div>
+<p><br/></p>
 <p>This gives the ZK-SNARK its two properties: <strong>privacy</strong> and <strong>scalability</strong>. As mentioned above, in this post our examples will focus on privacy.</p>
 <h2>Proof of membership</h2>
 <p>Suppose that you have an Ethereum wallet, and you want to prove that this wallet has a proof-of-humanity registration, without revealing <em>which</em> registered human you are. We can mathematically describe the function as follows:</p>
@@ -28,22 +27,20 @@
 <h2>Making the proof-of-membership more efficient</h2>
 <p>One weakness in the above proof system is that the verifier needs to know the whole set of profiles ${H_1 ... H_n}$, and they need to spend $O(n)$ time "inputting" this set into the ZK-SNARK mechanism.</p>
 <p>We can solve this by instead passing in as a public input an on-chain Merkle root containing <em>all</em> profiles (this could just be the state root). We add another private input, a Merkle proof $M$ proving that the prover's account $A$ is in the relevant part of the tree.</p>
-<center><br>
-
-![](../images/using_snarks/merkle_tree.png){.padded}
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/using_snarks/merkle_tree.png"/></p>
+</div>
+<p><br/></p>
 <p><em>Advanced readers: A very new and more efficient alternative to Merkle proofs for ZK-proving membership is <a href="https://eprint.iacr.org/2022/621">Caulk</a>. In the future, some of these use cases may migrate to Caulk-like schemes.</em></p>
 <h2>ZK-SNARKs for coins</h2>
 <p>Projects like <a href="https://z.cash/">Zcash</a> and <a href="https://tornado.cash">Tornado.cash</a> allow you to have privacy-preserving <em>currency</em>. Now, you might think that you can take the "ZK proof-of-humanity" above, but instead of proving access of a proof-of-humanity profile, use it to prove access to a <em>coin</em>. But we have a problem: we have to <em>simultaneously solve privacy and the double spending problem</em>. That is, it should not be possible to spend the coin twice.</p>
 <p>Here's how we solve this. Anyone who has a coin has a private secret $s$. They locally compute the "leaf" $L = hash(s, 1)$, which gets published on-chain and becomes part of the state, and $N = hash(s, 2)$, which we call the <em>nullifier</em>. The state gets stored in a Merkle tree.</p>
-<center><br>
-
-![](../images/using_snarks/coin.png){.padded}
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/using_snarks/coin.png"/></p>
+</div>
+<p><br/></p>
 <p>To spend a coin, the sender must make a ZK-SNARK where:</p>
 <ul>
 <li>The <strong>public input</strong> contains a nullifier $N$, the current or recent Merkle root $R$, and a new leaf $L'$ (the intent is that recipient has a secret $s'$, and passes to the sender $L' = hash(s', 1)$)</li>
@@ -68,12 +65,11 @@
 <p>We'll start with a simple version: we use nullifiers. A user generates a nullifier with $N = hash(k, e)$, where $k$ is their key and $e$ is the epoch number, and publishes it along with the message $m$. The ZK-SNARK once again mixes in $hash(m)$ without verifying anything about $m$, so that the proof is bound to a single message. If a user makes two proofs bound to two different messages with the same nullifier, they can get caught.</p>
 <p>Now, we'll move on to the more complex version. Instead of just making it easy to prove if someone used the same epoch twice, this next protocol will actually <em>reveal their private key</em> in that case. Our core technique will rely on the "two points make a line" trick: if you reveal one point on a line, you've revealed little, but if you reveal two points on a line, you've revealed the whole line.</p>
 <p>For each epoch $e$, we take the line $L_e(x) = hash(k, e) * x + k$. The slope of the line is $hash(k, e)$, and the y-intercept is $k$; neither is known to the public. To make a <em>certificate</em> for a message $m$, the sender provides $y = L_e(hash(m)) =$ $hash(k, e) * hash(m) + k$, along with a ZK-SNARK proving that $y$ was computed correctly.</p>
-<center><br>
-
-![](../images/using_snarks/line.png){.padded}
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/using_snarks/line.png"/></p>
+</div>
+<p><br/></p>
 <p>To recap, the ZK-SNARK here is as follows:</p>
 <ul>
 <li><strong>Public input</strong>:</li>
@@ -88,12 +84,11 @@
 <li>Check that $y = hash(k, e) * hash(m) + k$</li>
 </ul>
 <p>But what if someone uses a single epoch twice? That means they published two values $m_1$ and $m_2$ and the corresponding certificate values $y_1 = hash(k, e) * hash(m_1) + k$ and $y_2 = hash(k, e) * hash(m_2) + k$. We can use the two points to recover the line, and hence the y-intercept (which is the private key):</p>
-<center><br>
-
-$k = y_1 - hash(m_1) * \frac{y_2 - y_1}{hash(m_2) - hash(m_1)}$
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p>$k = y_1 - hash(m_1) * \frac{y_2 - y_1}{hash(m_2) - hash(m_1)}$</p>
+</div>
+<p><br/></p>
 <p>So if someone reuses an epoch, they leak out their private key for everyone to see. Depending on the circumstance, this could imply stolen funds, a slashed validator, or simply the private key getting broadcasted and included into a smart contract, at which point the corresponding address would get removed from the set.</p>
 <p>What have we accomplished here? A viable off-chain, anonymous anti-denial-of-service system useful for systems like blockchain peer-to-peer networks, chat applications, etc, without requiring any proof of work. The <a href="https://medium.com/privacy-scaling-explorations/rate-limiting-nullifier-a-spam-protection-mechanism-for-anonymous-environments-bbe4006a57d">RLN (rate limiting nullifier)</a> project is currently building essentially this idea, though with minor modifications (namely, they do <em>both</em> the nullifier and the two-points-on-a-line technique, using the nullifier to make it easier to catch double-use of an epoch).</p>
 <h2>ZK negative reputation</h2>
@@ -126,13 +121,12 @@ $k = y_1 - hash(m_1) * \frac{y_2 - y_1}{hash(m_2) - hash(m_1)}$
 <li>$\bar{u} = hash(u, r)$ where $u$ is the account's reputation score (0 for a fresh account)</li>
 </ul>
 <p>$r$ here is simply a random value, added to prevent $h$ and $u$ from being uncovered by brute-force search (in cryptography jargon, adding $r$ makes the hash a <em>hiding commitment</em>).</p>
-<p>Suppose that a post uses a root $R$ and stores ${N, \bar{h}, \bar{u}}$. In the proof, it links to a previous post, with stored data ${N_{prev}, \bar{h}<em prev="prev">{prev}, \bar{u}</em> + \delta$.}}$. The post's proof is also required to walk over all the reputation entries that have been published between $h_{prev}$ and $h$. For each nullifier $N$, the verification function would decrypt $N$ using the user's key $k$, and if the decryption outputs a valid index it would apply the reputation update. If the sum of all reputation updates is $\delta$, the proof would finally check $u = u_{prev</p>
-<center><br>
-
-![](../images/using_snarks/0chan.png){.padded}
-
-</center>
-<p><br></p>
+<p>Suppose that a post uses a root $R$ and stores ${N, \bar{h}, \bar{u}}$. In the proof, it links to a previous post, with stored data ${N_{prev}, \bar{h}<em prev="">{prev}, \bar{u}</em> + \delta$.}}$. The post's proof is also required to walk over all the reputation entries that have been published between $h_{prev}$ and $h$. For each nullifier $N$, the verification function would decrypt $N$ using the user's key $k$, and if the decryption outputs a valid index it would apply the reputation update. If the sum of all reputation updates is $\delta$, the proof would finally check $u = u_{prev</p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/using_snarks/0chan.png"/></p>
+</div>
+<p><br/></p>
 <p>If we want a "three strikes and you're out" rule, the ZK-SNARK would also check $u &gt; -3$. If we want a rule where a post can get a special "high-reputation poster" flag if the poster has $\ge 100$ rep, we can accommodate that by adding "is $u \ge 100$?" as a public input. Many kinds of such rules can be accommodated.</p>
 <p>To increase the scalability of the scheme, we could split it up into two kinds of messages: <em>posts</em> and <em>reputation update acknowledgements</em> (RCAs). A post would be off-chain, though it would be required to point to an RCA made in the past week. RCAs would be on-chain, and an RCA would walk through all the reputation updates since that poster's previous RCA. This way, the on-chain load is reduced to one transaction per poster per week plus one transaction per reputation message (a very low level if reputation updates are rare, eg. they're only used for moderation actions or perhaps "post of the day" style prizes).</p>
 <h2>Holding centralized parties accountable</h2>

@@ -1,29 +1,72 @@
 # Vitalik Buterin Reader
 
-Local static reader generated from the official `vbuterin/blog` GitHub repository.
+An independent reading and navigation layer over Vitalik Buterin's public blog, generated from the
+official `vbuterin/blog` GitHub repository: https://github.com/vbuterin/blog
 
-- Posts downloaded: 175
-- Generated: 2026-09-15_223757 RTZ
-- Entry point: `index.html`
-- Generated article pages: `content/`
-- Working source corpus: `C:\Obsidian Vault\Статьи\blockchain-voting-resilience-2026-09-15\vitalik_sources\github_posts`
+This is **not** Vitalik Buterin's site, not `vitalik.ca`, and not an Ethereum Foundation product.
+It is a static reading interface built by Azamat Safarov: every page keeps a link to the original
+post and to its GitHub source file, and the texts are unmodified copies.
 
-## Citation discipline
+## Corpus
 
-Use the original URL or GitHub source link on each page for citation verification. This reader is a local navigation and reading aid, not a canonical publication source.
+- Source: `posts/` of `vbuterin/blog`. The exact upstream commit of the last sync is recorded in
+  `data/upstream-commit.txt`; post metadata (titles, dates, categories, word counts) is in
+  `data/posts.json`.
+- Scope: every Markdown article in upstream `posts/`. This is not all material in upstream
+  `site/`, and not everything Buterin published elsewhere.
+- Generated pages: `content/`, plus `index.html`, `catalog.html`, `about.html`, `rights.html`,
+  `privacy.html`.
+- Images: copied from upstream `images/`; images embedded as base64 in upstream Markdown are
+  extracted to `images/_embedded/`; external images that cannot be localized are downloaded to
+  `images/_remote/`.
+- Entry point: `index.html`.
 
+## How updates work
 
-## Provenance
+`.github/workflows/sync-upstream.yml` runs daily (and on manual dispatch):
 
-The source texts are copied from Vitalik Buterin's official public blog repository:
-https://github.com/vbuterin/blog
+1. shallow-clones `vbuterin/blog` and records its head commit;
+2. replaces `source_posts/` with upstream `posts/*.md` and copies upstream `images/`;
+3. rebuilds the reader (`build_reader.py`, then `fix_images.py`);
+4. fails if any page references a local image that does not exist (`check_images.py`);
+5. commits and pushes when something changed, which triggers the Vercel production deploy.
 
-Vitalik's repository states that blog posts, including text and images made by him, are released under WTFPL. This project is a reading/navigation layer with attribution and canonical source links preserved.
+A new post on GitHub therefore reaches the live site without manual work, within a day. To sync
+immediately after a post you care about: `gh workflow run sync-upstream.yml` (or the Actions tab).
 
 ## Local build
 
 ```bash
-python build_reader.py
+pip install -r requirements.txt
+python build_reader.py        # rebuilds pages from source_posts/
+python fix_images.py          # resolves remaining external images
+python check_images.py        # verifies no local image reference is broken
 ```
 
-The site is static. `index.html` is the entry point.
+Optional environment variables:
+
+- `VB_SRC` — directory with upstream `posts/*.md` (default: `source_posts/`);
+- `VB_UPSTREAM` — checkout of `vbuterin/blog` whose `images/` tree is copied in;
+- `VB_UPSTREAM_IMAGES` — the images directory, if not `$VB_UPSTREAM/images`.
+
+The social card, favicons and page screenshots are only regenerated where the Windows fonts used
+by `product_finish.py` exist; elsewhere the committed assets are kept as they are.
+
+## Verification
+
+- `check_images.py` — every local `<img src>` resolves to a real file.
+- `verify_reader.py` — optional browser audit of a built or live site (needs `playwright` and
+  `html5lib`); compares pages against upstream bytes and writes `audit-local.json` or
+  `audit-production.json`.
+
+## Citation discipline
+
+Use the original URL (`vitalik.ca` / `vitalik.eth.limo`) or the GitHub source link shown on each
+page for citation verification. This reader is a navigation and reading aid, not a canonical
+publication source.
+
+## Licence
+
+Upstream states that blog posts, including text and images made by Vitalik Buterin, are released
+under WTFPL. Interface, selection and build pipeline of this reader are by Azamat Safarov.
+Attribution and canonical source links are preserved on every page.

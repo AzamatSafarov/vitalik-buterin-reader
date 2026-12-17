@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moving beyond coin voting governance — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Moving beyond coin voting governance</h1><div class="meta-row"><span class="pill">2021-08-16</span><span class="pill">4905 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/08/16/voting3.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/voting3.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Ethereum protocol</span><span class="tag theme">Economics and public goods</span><span class="tag">General</span><span class="tag">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch, Dan Robinson and Tina Zhen for feedback and review. See also <a href="../index.html#voting">Notes on Blockchain Governance</a>, <a href="../index.html#plutocracy">Governance, Part 2: Plutocracy Is Still Bad</a>, <a href="../index.html#collusion">On Collusion</a> and <a href="../index.html#coordination">Coordination, Good and Bad</a> for earlier thinking on similar topics.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Moving beyond coin voting governance — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Moving beyond coin voting governance</h1><div class="meta-row"><span class="pill">2021-08-16</span><span class="pill">4905 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/08/16/voting3.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/voting3.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch, Dan Robinson and Tina Zhen for feedback and review. See also <a href="../index.html#voting">Notes on Blockchain Governance</a>, <a href="../index.html#plutocracy">Governance, Part 2: Plutocracy Is Still Bad</a>, <a href="../index.html#collusion">On Collusion</a> and <a href="../index.html#coordination">Coordination, Good and Bad</a> for earlier thinking on similar topics.</em></p>
 <p>One of the important trends in the blockchain space over the past year is the transition from focusing on <strong>decentralized finance (DeFi)</strong> to also thinking about <strong>decentralized governance (DeGov)</strong>. While the 2020 is <a href="https://consensys.net/blog/news/2019-was-the-year-of-defi-and-why-2020-will-be-too/">often</a> widely, and with much justification, <a href="https://harrisonglobal.capital/2020/08/21/2020-has-been-the-year-of-defi-heres-how-it-has-given-cryptocurrencies-a-new-lease-of-life/">hailed</a> as <a href="https://bravenewcoin.com/insights/2020-the-year-of-defi">a year of DeFi</a>, over the year since then the growing complexity and capability of DeFi projects that make up this trend has led to growing interest in decentralized governance to handle that complexity. There are examples inside of Ethereum: <a href="https://gov.yearn.finance/">YFI</a>, <a href="https://medium.com/compound-finance/compound-governance-5531f524cf68">Compound</a>, <a href="https://blog.synthetix.io/transition-to-decentralised-governance/">Synthetix</a>, <a href="https://www.coindesk.com/uniswap-token">UNI</a>, <a href="https://gitcoin.co/blog/introducing-gtc-gitcoins-governance-token/">Gitcoin</a> and others have all launched, or even <em>started with</em>, some kind of DAO. But it's also true outside of Ethereum, with arguments over <a href="https://medium.com/@jiangzhuoer/infrastructure-funding-plan-for-bitcoin-cash-131fdcd2412e">infrastructure</a> <a href="https://medium.com/bitcoin-abc/ifp-questions-and-answers-94b76dae2503">funding</a> <a href="https://www.bitcoinabc.org/2020-02-15-miner-fund/">proposals</a> in Bitcoin Cash, <a href="https://news.bitcoin.com/zcash-to-distribute-20-of-mining-rewards/">infrastructure funding votes in Zcash</a>, and much more.</p>
 <p>The rising popularity of formalized decentralized governance of some form is undeniable, and there are important reasons why people are interested in it. But it is also important to keep in mind the risks of such schemes, as the recent <a href="https://decrypt.co/38050/steem-steemit-tron-justin-sun-cryptocurrency-war">hostile takeover of Steem</a> and subsequent mass exodus to Hive makes clear. I would further argue that these trends are unavoidable. <strong>Decentralized governance in some contexts is both necessary and dangerous</strong>, for reasons that I will get into in this post. How can we get the benefits of DeGov while minimizing the risks? I will argue for one key part of the answer: <strong>we need to move beyond coin voting as it exists in its present form</strong>.</p>
 <h2>DeGov is necessary</h2>
@@ -13,12 +13,12 @@
 <h3>The need for DeGov for funding public goods</h3>
 <p>It is worth stepping back and seeing the absurdity of the present situation. Daily mining issuance rewards from Ethereum are about 13500 ETH, or about $40m, <a href="https://etherscan.io/chart/blockreward">per day</a>. <a href="https://etherscan.io/chart/transactionfee">Transaction fees</a> are similarly high; the <a href="https://etherscan.io/chart/transactionfee">non-EIP-1559-burned portion</a> continues to be around 1,500 ETH (~$4.5m) per day. So there are many billions of dollars per year going to fund network security. Now, what is the budget of the Ethereum Foundation? About $30-60 million per year. There are non-EF actors (eg. Consensys) contributing to development, but they are not much larger. The situation in Bitcoin is similar, with perhaps even less funding going into non-security public goods.</p>
 <p>Here is the situation in a chart:</p>
-<p><img alt="" class="padded" src="../images/legitimacy-files/chart.png" /></p>
+<p><img alt="" class="padded" src="/images/legitimacy-files/chart.png"/></p>
 <p>Within the Ethereum ecosystem, one can make a case that this disparity does not matter too much; tens of millions of dollars per year is "enough" to do the needed R&amp;D and adding more funds <a href="https://en.wikipedia.org/wiki/The_Mythical_Man-Month">does not necessarily improve things</a>, and so the risks to the platform's <a href="https://nakamoto.com/credible-neutrality/">credible neutrality</a> from instituting in-protocol developer funding exceed the benefits. But in many smaller ecosystems, both ecosystems within Ethereum and entirely separate blockchains like BCH and Zcash, the same debate is brewing, and at those smaller scales the imbalance makes a big difference.</p>
 <p>Enter DAOs. A project that launches as a "pure" DAO from day 1 can achieve a combination of two properties that were previously impossible to combine: (i) sufficiency of developer funding, and (ii) credible neutrality of funding (the much-coveted "fair launch"). Instead of developer funding coming from a hardcoded list of receiving addresses, the decisions can be made by the DAO itself.</p>
-<p><br></p>
-<p><img alt="" class="padded" src="../images/voting3-files/issuance_types.png" /></p>
-<p><br></p>
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/voting3-files/issuance_types.png"/></p>
+<p><br/></p>
 <p>Of course, it's difficult to make a launch perfectly fair, and unfairness from information asymmetry can often be worse than unfairness from explicit premines (was Bitcoin <em>really</em> a fair launch considering how few people had a chance to even hear about it by the time 1/4 of the supply had already been handed out by the end of 2010?). But even still, in-protocol compensation for non-security public goods from day one seems like a potentially significant step forward toward getting sufficient and more credibly neutral developer funding.</p>
 <h3>The need for DeGov for protocol maintenance and upgrades</h3>
 <p>In addition to public goods funding, the other equally important problem requiring governance is protocol maintenance and upgrades. While I advocate trying to minimize all non-automated parameter adjustment (see the <a href="#solution-1-limited-governance">"limited governance" section below</a>) and I am a fan of <a href="https://docs.reflexer.finance/ungovernance/governance-minimization-guide">RAI's "un-governance" strategy</a>, there are times where governance is unavoidable. Price oracle inputs must come from somewhere, and occasionally that somewhere needs to change. Until a protocol "ossifies" into its final form, improvements have to be coordinated somehow. Sometimes, a protocol's community might <em>think</em> that they are ready to ossify, but then the world throws a curveball that requires a complete and controversial restructuring. What happens if the US dollar collapses, and RAI has to scramble to create and maintain their own decentralized CPI index for their stablecoin to remain stable and relevant? Here too, DeGov is necessary, and so avoiding it outright is not a viable solution.</p>
@@ -33,16 +33,13 @@
 <li><strong>Conflict of interest issues</strong>: giving voting power to one constituency (coin holders), and especially over-empowering wealthy actors in that constituency, risks over-exposure to the conflicts-of-interest within that particular elite (eg. investment funds or holders that <em>also</em> hold tokens of other DeFi platforms that interact with the platform in question)</li>
 </ul>
 <p>There is one major type of strategy being attempted for solving the first problem (and therefore also mitigating the third problem): <a href="https://en.wikipedia.org/wiki/Liquid_democracy">delegation</a>. Smallholders don't have to personally judge each decision; instead, they can delegate to community members that they trust. This is an honorable and worthy experiment; we shall see how well delegation can mitigate the problem.</p>
-<center><br>
-
-<img src="../images/voting3-files/gitcoin_page.png" style="width:550px" />
-
-<small>
-
-_My voting delegation page in the Gitcoin DAO_
-
-</small><br></center>
-
+<div class="source-center">
+<p><br/></p>
+<p><img src="/images/voting3-files/gitcoin_page.png" style="width:550px"/></p>
+<p><small></small></p>
+<p><em>My voting delegation page in the Gitcoin DAO</em></p>
+<p><br/></p>
+</div>
 <p>The problem of coin holder centrism, on the other hand, is significantly more challenging: coin holder centrism is inherently baked into a system where coin holder votes are the only input. The mis-perception that coin holder centrism is an intended goal, and not a bug, is already causing confusion and harm; one (broadly excellent) <a href="https://otherinter.net/research/positive-sum-worlds/">article discussing blockchain public goods</a> complains:</p>
 <blockquote>
 <p>Can crypto protocols be considered public goods if ownership is concentrated in the hands of a few whales? Colloquially, these market primitives are sometimes described as "public infrastructure," but if blockchains serve a "public" today, it is primarily one of decentralized finance. Fundamentally, these tokenholders share only one common object of concern: price.</p>
@@ -50,42 +47,55 @@ _My voting delegation page in the Gitcoin DAO_
 <p>The complaint is false; blockchains serve a public much richer and broader than DeFi token holders. But our coin-voting-driven governance systems are completely failing to capture that, and it seems difficult to make a governance system that captures that richness without a more fundamental change to the paradigm.</p>
 <h3>Coin voting's deep fundamental vulnerability to attackers: vote buying</h3>
 <p>The problems get much worse once determined attackers trying to subvert the system enter the picture. The fundamental vulnerability of coin voting is simple to understand. <strong>A token in a protocol with coin voting is a bundle of two rights that are combined into a single asset: (i) some kind of economic interest in the protocol's revenue and (ii) the right to participate in governance. This combination is deliberate: the goal is to align power and responsibility. But in fact, these two rights are very easy to unbundle from each other</strong>. Imagine a simple wrapper contract that has these rules: if you deposit 1 XYZ into the contract, you get back 1 WXYZ. That WXYZ can be converted back into an XYZ at any time, plus in addition it accrues dividends. Where do the dividends come from? Well, while the XYZ coins are inside the wrapper contract, it's the wrapper contract that has the ability to use them however it wants in governance (making proposals, voting on proposals, etc). The wrapper contract simply auctions off this right every day, and distributes the profits among the original depositors.</p>
-<center><br>
-
-![](../images/voting3-files/wrapper1.png){.padded}
-
-<br></center>
-
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/voting3-files/wrapper1.png"/></p>
+<p><br/></p>
+</div>
 <p>As an XYZ holder, is it in your interest to deposit your coins into the contract? If you are a very large holder, it might not be; you like the dividends, but you are scared of what a misaligned actor might do with the governance power you are selling them. But if you are a smaller holder, then it very much is. If the governance power auctioned by the wrapper contract gets bought up by an attacker, you personally only suffer a small fraction of the cost of the bad governance decisions that your token is contributing to, but you personally gain the full benefit of the dividend from the governance rights auction. This situation is a classic tragedy of the commons.</p>
 <p>Suppose that an attacker makes a decision that corrupts the DAO to the attacker's benefit. The harm per participant from the decision succeeding is $D$, and the chance that a single vote tilts the outcome is $p$. Suppose an attacker makes a bribe of $B$. The game chart looks like this:</p>
-<center><br>
-
-| Decision | Benefit to you | Benefit to others |
-| - | - | - |
-| Accept attacker's bribe | $B - D * p$ | $-999 * D * p$ |
-| Reject bribe, vote your conscience | $0$ | $0$ |
-
-<br></center>
-
+<div class="source-center">
+<p><br/></p>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Benefit to you</th>
+<th>Benefit to others</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accept attacker's bribe</td>
+<td>$B - D * p$</td>
+<td>$-999 * D * p$</td>
+</tr>
+<tr>
+<td>Reject bribe, vote your conscience</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table>
+<p><br/></p>
+</div>
 <p>If $B &gt; D * p$, you are inclined to accept the bribe, but as long as $B &lt; 1000 * D * p$, accepting the bribe is <em>collectively</em> harmful. So if $p &lt; 1$ (usually, $p$ is far below $1$), there is an opportunity for an attacker to bribe users to adopt a net-negative decision, compensating each user far less than the harm they suffer.</p>
 <p>One natural critique of voter bribing fears is: are voters <em>really</em> going to be so immoral as to accept such obvious bribes? The average DAO token holder is an enthusiast, and it would be hard for them to feel good about so selfishly and blatantly selling out the project. But what this misses is that there are much more obfuscated ways to separate out profit sharing rights from governance rights, that don't require anything remotely as explicit as a wrapper contract.</p>
 <p>The simplest example is borrowing from a defi lending platform (eg. <a href="https://compound.finance/">Compound</a>). Someone who already holds ETH can lock up their ETH in a CDP ("collateralized debt position") in one of these platforms, and once they do that the CDP contract allows them to borrow an amount of XYZ up to eg. half the value of the ETH that they put in. They can then do whatever they want with this XYZ. To recover their ETH, they would eventually need to pay back the XYZ that they borrowed, plus interest.</p>
-<center><br>
-
-![](../images/voting3-files/wrapper2.png){.padded}
-
-<br></center>
-
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/voting3-files/wrapper2.png"/></p>
+<p><br/></p>
+</div>
 <p>Note that throughout this process, <em>the borrower has no financial exposure to XYZ</em>. That is, if they use their XYZ to vote for a governance decision that destroys the value of XYZ, they do not lose a penny as a result. The XYZ they are holding is XYZ that they have to eventually pay back into the CDP regardless, so they do not care if its value goes up or down. <strong>And so we have achieved unbundling: the borrower has governance power without economic interest, and the lender has economic interest without governance power</strong>.</p>
 <p>There are also centralized mechanisms for separating profit sharing rights from governance rights. Most notably, when users deposit their coins on a (centralized) exchange, the exchange holds full custody of those coins, and the exchange has the ability to use those coins to vote. This is not mere theory; there is evidence of exchanges using their users' coins in several DPoS systems. The most notable recent example is the <a href="https://decrypt.co/38050/steem-steemit-tron-justin-sun-cryptocurrency-war">attempted hostile takeover of Steem</a>, where exchanges used their customers' coins to vote for some proposals that helped to cement a takeover of the Steem network that the bulk of the community strongly opposed. The situation was only resolved through an outright mass exodus, where a large portion of the community moved to a different chain called <a href="https://hive.io/">Hive</a>.</p>
 <p>Some DAO protocols are using timelock techniques to limit these attacks, requiring users to lock their coins and make them immovable for some period of time in order to vote. These techniques can limit buy-then-vote-then-sell attacks in the short term, but ultimately <a href="https://blog.openzeppelin.com/bypassing-smart-contract-timelocks/">timelock mechanisms can be bypassed</a> by users holding and voting with their coins through a contract that issues a wrapped version of the token (or, more trivially, a centralized exchange). <strong>As far as security mechanisms go, timelocks are more like a paywall on a newspaper website than they are like a lock and key.</strong></p>
 <p>At present, many blockchains and DAOs with coin voting have so far managed to avoid these attacks in their most severe forms. There are occasional signs of attempted bribes:</p>
-<center><br>
-
-<a href="https://twitter.com/MonetSupply/status/1415526055348031489?s=19"><img src="../images/voting3-files/bribeattempt.jpg" style="width:600px"/></a>
-
-</br></center>
-
+<div class="source-center">
+<p><br/></p>
+<p><a href="https://twitter.com/MonetSupply/status/1415526055348031489?s=19"><img src="/images/voting3-files/bribeattempt.jpg" style="width:600px"/></a></p>
+<p></p>
+</div>
 <p>But despite all of these important issues, there have been much fewer examples of outright voter bribing, including obfuscated forms such as using financial markets, that simple economic reasoning would suggest. The natural question to ask is: why haven't more outright attacks happened yet?</p>
 <p>My answer is that the "why not yet" relies on three contingent factors that are true today, but are likely to get less true over time:</p>
 <ol>
@@ -116,23 +126,21 @@ _My voting delegation page in the Gitcoin DAO_
 <h2>Solution 3: skin in the game</h2>
 <p>The third approach is to break the tragedy of the commons, by changing the rules of the vote itself. <strong>Coin voting fails because while voters are <em>collectively</em> accountable for their decisions (if everyone votes for a terrible decision, everyone's coins drop to zero), each voter is not <em>individually</em> accountable (if a terrible decision happens, those who supported it suffer no more than those who opposed it). Can we make a voting system that changes this dynamic, and makes voters individually, and not just collectively, responsible for their decisions?</strong></p>
 <p>Fork-friendliness is arguably a skin-in-the-game strategy, if forks are done in the way that Hive forked from Steem. In the case that a ruinous governance decision succeeds and can no longer be opposed inside the protocol, users can take it upon themselves to make a fork. Furthermore, in that fork, the coins that voted for the bad decision can be destroyed.</p>
-<center><br>
-
-![](../images/coordination/forkwars.png)
-
-</br></center>
-
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/coordination/forkwars.png"/></p>
+<p></p>
+</div>
 <p>This sounds harsh, and perhaps it even feels like a violation of an implicit norm that the "immutability of the ledger" should remain sacrosanct when forking a coin. But the idea seems much more reasonable when seen from a different perspective. We keep the idea of a strong firewall where individual coin balances are expected to be inviolate, <em>but only apply that protection to coins that do not participate in governance</em>. If you participate in governance, even indirectly by putting your coins into a wrapper mechanism, then you may be held liable for the costs of your actions.</p>
 <p><strong>This creates individual responsibility: if an attack happens, and your coins vote for the attack, then your coins are destroyed</strong>. If your coins do not vote for the attack, your coins are safe. The responsibility propagates upward: if you put your coins into a wrapper contract and the wrapper contract votes for an attack, the wrapper contract's balance is wiped and so you lose your coins. If an attacker borrows XYZ from a defi lending platform, when the platform forks anyone who lent XYZ loses out (note that this makes lending the governance token in general very risky; this is an intended consequence).</p>
 <h3>Skin-in-the-game in day-to-day voting</h3>
 <p>But the above only works for guarding against decisions that are truly extreme. What about smaller-scale heists, which unfairly favor attackers manipulating the economics of the governance but not severely enough to be ruinous? And what about, in the absence of any attackers at all, simple laziness, and the fact that coin-voting governance has no selection pressure in favor of higher-quality opinions?</p>
 <p>The most popular solution to these kinds of issues is <a href="https://blog.ethereum.org/2014/08/21/introduction-futarchy/">futarchy</a>, introduced by Robin Hanson in the early 2000s. Votes become bets: to vote in favor of a proposal, you make a bet that the proposal will lead to a good outcome, and to vote against the proposal, you make a bet that the proposal will lead to a poor outcome. Futarchy introduces individual responsibility for obvious reasons: if you make good bets, you get more coins, and if you make bad bets you lose your coins.</p>
-<center><br>
-
-![](../images/election-files/chartovertime.png){.padded}
-
-<br></center>
-
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/election-files/chartovertime.png"/></p>
+<p><br/></p>
+</div>
 <p>"Pure" futarchy has proven difficult to introduce, because in practice objective functions are very difficult to define (it's not just coin price that people want!), but various hybrid forms of futarchy may well work. Examples of hybrid futarchy include:</p>
 <ul>
 <li><strong>Votes as buy orders</strong>: see <a href="https://ethresear.ch/t/votes-as-buy-orders-a-new-type-of-hybrid-coin-voting-futarchy/10305">ethresear.ch post</a>. Voting in favor of a proposal requires making an enforceable buy order to buy additional tokens at a price somewhat lower than the token's current price. This ensures that if a terrible decision succeeds, those who support it may be forced to buy their opponents out, but it also ensures that in more "normal" decisions coin holders have more slack to decide according to non-price criteria if they so wish.</li>

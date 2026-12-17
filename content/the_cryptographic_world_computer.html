@@ -1,0 +1,328 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The cryptographic world computer — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>The cryptographic world computer</h1><div class="meta-row"><span class="pill">2026-09-27</span><span class="pill">1763 words</span><a class="pill" href="https://vitalik.eth.limo/general/2026/09/27/the_cryptographic_world_computer.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/the_cryptographic_world_computer.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>We talk about Ethereum as “a blockchain”, as though it is fundamentally the same technology as the Bitcoin that Satoshi Nakomoto created back in 2009. In many ways it is, and in some ways even the “lean Ethereum” of the future that is <a href="https://leanroadmap.org/">being built</a> along the lines of the <a href="https://strawmap.org/">Strawmap</a> retains the core trappings of a blockchain. But at the same time, the technology has evolved greatly over the last fifteen years, and is poised to evolve even more over the next three - to the point where it becomes fair to call the thing that Ethereum is moving towards a qualitatively different kind of system.</p>
+<p>The Ethereum of today has general-purpose computation, proof of stake, onchain applications using zero-knowledge proofs and L2s that provide scaling and privacy. The Ethereum of tomorrow will have computation with a tunable dial between extreme scale and full generality, multiple forms of multi-participant block construction, a highly optimized form of proof of stake, and zero-knowledge proofs baked in playing key roles at the base layer.</p>
+<p>This post will walk through some of the most important fundamental differences between blockchains in 2010 and blockchains in 2030, both from the point of view of the technology and from the point of view of what properties you can expect to have as a user.</p>
+<p>To start off, let’s go through the original Bitcoin whitepaper, section by section, and see how this compares to Ethereum - in 2015 (<mark style="background-color: rgb(255, 255, 0)">yellow</mark>), 2025 (<mark style="background-color: rgb(0, 255, 0)">green</mark>) and 2030 (<mark style="background-color: rgb(159, 197, 232)">blue</mark>).</p>
+<figure data-align="center" data-type="resizable-media">
+<img authtag="EittZDwy9aW6APoKmtMRHg==" data-block-id="7f4c3248-76f2-43fc-aec9-8ed3b72d11a7" encryptionkey="H1Z3QOA/nNExSKGRiuI2ygv1vUSMYDmG+5AKiPJ5GTA=" ipfshash="QmahCTSELQX7wA5Cei1fEFF72BM7fsGzBRNM2nMoz8E585" ipfsurl="https://images.fileverse.io/ipfs/QmahCTSELQX7wA5Cei1fEFF72BM7fsGzBRNM2nMoz8E585" media-type="secure-img" mimetype="image/png" nonce="k70PnvXhWSklaRFB" src="/images/_embedded/2d9ff1a02a2fb70b25221eecb64e9064a4b8dcdd5b1a26111bda4d545df5bf83.png" version="2"/>
+</figure>
+<figure data-align="center" data-type="resizable-media">
+<img authtag="apYqHKXpC1qYvl04H2k1AA==" data-block-id="c14aa9d5-7e0b-4977-b55c-82bf6c88ebf6" encryptionkey="YyYXiyDcY3+hZAp3N7XVLbKxeY1NgRa6RljNDtOrJCU=" ipfshash="QmagNNQFcst3o2bBNB7isuDUPRHY5HmvgQNkGLQPwj9c3f" ipfsurl="https://images.fileverse.io/ipfs/QmagNNQFcst3o2bBNB7isuDUPRHY5HmvgQNkGLQPwj9c3f" media-type="secure-img" mimetype="image/png" nonce="XlW7+mS4fSrzwjvS" src="/images/_embedded/ac9c20f70bb04044686f210da09b79e0f97b49a6182f59202f7c9ce56be267f0.png" version="2"/>
+</figure>
+<figure data-align="center" data-type="resizable-media">
+<img authtag="WKOKDQIVWDGAo8T8niqqqw==" data-block-id="3218735c-0f61-43e0-af6c-16b429fc48ac" encryptionkey="4S12wTQZoZ7sgjp706FUQ3+5RcCWNPuAayATg31n+98=" ipfshash="QmaFVQTg11MUCev2YcUUtf5n7VD46okuDKnxy97s4SBqHC" ipfsurl="https://images.fileverse.io/ipfs/QmaFVQTg11MUCev2YcUUtf5n7VD46okuDKnxy97s4SBqHC" media-type="secure-img" mimetype="image/png" nonce="zgNUyhTp2WP0jPe7" src="/images/_embedded/de55b8e895092f2875f0576f59dd83eed905c1ac4128d194abed2d4cf5aa58cb.png" version="2"/>
+</figure>
+<figure data-align="center" data-type="resizable-media">
+<img authtag="CbTF/0+i91GXkDpjUUXJ5g==" data-block-id="40fe7d60-1dcb-4177-bb0a-a495f917c71e" encryptionkey="RmfQT4NdgFw+Jqov2sSR8iLyUqpHl03JAfC3bO4zvyE=" ipfshash="QmSMT1stVYxmKwmAFk4JX2khDqWZPqMBD8EVjbYihLJDAB" ipfsurl="https://images.fileverse.io/ipfs/QmSMT1stVYxmKwmAFk4JX2khDqWZPqMBD8EVjbYihLJDAB" media-type="secure-img" mimetype="image/png" nonce="bvp2DQucG1Bg/DHL" src="/images/_embedded/52739caf93c226030d26aff01388d94c9504776ae441b358076a98b9b421112c.png" version="2"/>
+</figure>
+<figure data-align="center" data-type="resizable-media">
+<img authtag="6AM2kWGZQg3RqEs9Qw/sEQ==" data-block-id="9994a6a8-1c38-4f81-b4d3-f1c1b037afb5" encryptionkey="z2T6crUgA5SSXlgShoU7AVIJfi1VTezBW5xWlSd1J/4=" ipfshash="QmS7WxkQdCA9nai5m2yj6EfATtJYtgS2bRrS2aeoT1xnTU" ipfsurl="https://images.fileverse.io/ipfs/QmS7WxkQdCA9nai5m2yj6EfATtJYtgS2bRrS2aeoT1xnTU" media-type="secure-img" mimetype="image/png" nonce="xN4GKo9XAMMYGLxL" src="/images/_embedded/79efd63f5bbeb435118dc62ea70c3aac7bc98a1328b861d310c091d0f541de60.png" version="2"/>
+</figure>
+<p>There are large changes to basically every section. To make things more compact, let’s make it a table:</p>
+<figure data-align="center" data-type="resizable-media">
+<svg class="svg-scope-1qzhbm" font-family="Helvetica, Arial, sans-serif" height="753" viewbox="0 0 600 753" width="600" xmlns="http://www.w3.org/2000/svg">
+<style>.svg-scope-1qzhbm text { font-size:10px; fill:#1a1a1a }
+.svg-scope-1qzhbm .cat { font-weight:bold }
+.svg-scope-1qzhbm .hdr { font-size:11px; font-weight:bold }
+.svg-scope-1qzhbm .dim { fill:#444 }
+.svg-scope-1qzhbm line { stroke:#999; stroke-width:1 }</style>
+<rect fill="#fff" height="753" width="600"></rect>
+<rect fill="#e8e8ee" height="24" width="600" x="0" y="0"></rect>
+<text class="hdr" x="10" y="16">Topic</text>
+<text class="hdr" x="100" y="16">2010 strategy</text>
+<text class="hdr" x="354" y="16">2030 strategy</text>
+<line x1="0" x2="600" y1="0" y2="0"></line>
+<line x1="0" x2="600" y1="24" y2="24"></line>
+<line x1="0" x2="600" y1="98" y2="98"></line>
+<line x1="0" x2="600" y1="172" y2="172"></line>
+<line x1="0" x2="600" y1="220" y2="220"></line>
+<line x1="0" x2="600" y1="310" y2="310"></line>
+<line x1="0" x2="600" y1="397" y2="397"></line>
+<line x1="0" x2="600" y1="484" y2="484"></line>
+<line x1="0" x2="600" y1="532" y2="532"></line>
+<line x1="0" x2="600" y1="580" y2="580"></line>
+<line x1="0" x2="600" y1="628" y2="628"></line>
+<line x1="0" x2="600" y1="705" y2="705"></line>
+<line x1="0" x2="600" y1="753" y2="753"></line>
+<line x1="0" x2="0" y1="0" y2="753"></line>
+<line x1="92" x2="92" y1="0" y2="753"></line>
+<line x1="346" x2="346" y1="0" y2="753"></line>
+<line x1="600" x2="599" y1="0" y2="753"></line>
+<text class="cat" x="10" y="39">How do you</text>
+<text class="cat" x="10" y="52">know if a</text>
+<text class="cat" x="10" y="65">transaction was</text>
+<text class="cat" x="10" y="78">authorized?</text>
+<text x="100" y="39">Signature</text>
+<text x="354" y="39">Sometimes quantum-safe signature (or several),</text>
+<text x="354" y="52">sometimes zero-knowledge proof</text>
+<text class="cat" x="10" y="113">How do you</text>
+<text class="cat" x="10" y="126">identify the</text>
+<text class="cat" x="10" y="139">canonical</text>
+<text class="cat" x="10" y="152">chain?</text>
+<text x="100" y="113">PoW</text>
+<text x="354" y="113">PoS with few-slot finality and available chain</text>
+<text class="cat" x="10" y="187">How do you</text>
+<text class="cat" x="10" y="200">verify blocks?</text>
+<text x="100" y="187">Full re-download and recompute</text>
+<text x="354" y="187">SNARK verification + PeerDAS for data availability</text>
+<text class="cat" x="10" y="235">What does the</text>
+<text class="cat" x="10" y="248">transaction</text>
+<text class="cat" x="10" y="261">inclusion</text>
+<text class="cat" x="10" y="274">journey look</text>
+<text class="cat" x="10" y="287">like?</text>
+<text x="100" y="235">User → mempool → miner → block</text>
+<text x="354" y="235">User → mempool with strong privacy properties →</text>
+<text x="354" y="248">FOCILer or builder → block</text>
+<text x="354" y="277"></text>
+<text class="dim" x="362" y="290">Signatures/proofs get stripped off early and</text>
+<text class="dim" x="362" y="303">aggregated by mempool nodes and then the builder</text>
+<text class="cat" x="10" y="325">What does the</text>
+<text class="cat" x="10" y="338">structure of</text>
+<text class="cat" x="10" y="351">computation</text>
+<text class="cat" x="10" y="364">look like?</text>
+<text x="100" y="325">Linear / serial</text>
+<text x="354" y="325">Parallel:</text>
+<text class="dim" x="362" y="338">Signatures/proofs parallel-processed inside the</text>
+<text class="dim" x="362" y="351">mempool</text>
+<text class="dim" x="362" y="364">Gas rules incentivize parallelization-friendly</text>
+<text class="dim" x="362" y="377">workflows</text>
+<text class="cat" x="10" y="412">How do</text>
+<text class="cat" x="10" y="425">client-side</text>
+<text class="cat" x="10" y="438">nodes save</text>
+<text class="cat" x="10" y="451">space</text>
+<text x="100" y="412">Prune old history</text>
+<text x="354" y="412">Store only a small fraction of history</text>
+<text x="354" y="425">Distributed history and state storage</text>
+<text x="354" y="438">Often don't need to store inner tree nodes</text>
+<text x="354" y="451">Store different objects in different formats (DB, flat</text>
+<text x="354" y="464">files…)</text>
+<text class="cat" x="10" y="499">What can light</text>
+<text class="cat" x="10" y="512">clients verify?</text>
+<text x="100" y="499">Consensus; need to trust honest majority for validity</text>
+<text x="354" y="499">Consensus and validity (both data availability and</text>
+<text x="354" y="512">compute)</text>
+<text class="cat" x="10" y="547">Privacy of</text>
+<text class="cat" x="10" y="560">writes</text>
+<text x="100" y="547">Assume UTXO graph cannot be effectively analyzed</text>
+<text x="354" y="547">ZK-SNARKs</text>
+<text class="cat" x="10" y="595">Privacy of</text>
+<text class="cat" x="10" y="608">account policy</text>
+<text x="100" y="595">None</text>
+<text x="354" y="595">ZK-SNARKs + private account abstraction</text>
+<text class="cat" x="10" y="643">Privacy of reads</text>
+<text x="100" y="643">Run a full node yourself or you have none</text>
+<text x="354" y="643">Option 1: running a full node (easier because</text>
+<text x="354" y="656">SNARKs remove computation reqs)</text>
+<text x="354" y="685"></text>
+<text x="354" y="698">Option 2: TEE+ORAM, PIR and similar techniques</text>
+<text class="cat" x="10" y="720">Network-layer</text>
+<text class="cat" x="10" y="733">privacy</text>
+<text x="100" y="720">Assume most mempool nodes are honest and not</text>
+<text x="100" y="733">tracking you</text>
+<text x="354" y="720">Onion routing, mixnets etc available</text>
+</svg>
+</figure>
+<p>Pretty much every core property of what it means to be a blockchain either has fundamentally changed or soon will fundamentally change:</p>
+<ul>
+<li><strong>Verification</strong>: download and re-execute → PeerDAS sample and verify a SNARK</li>
+<li><strong>Consensus</strong>: PoW → PoS → much better optimized PoS</li>
+<li><strong>Block construction authority</strong>: single miner makes block → multi-party block construction</li>
+</ul>
+<p>As an AI might say, the only <em>honest</em> conclusion (ok fine, the <em>honest punchline</em>) is that a modern cryptographic network like the post-Lean-upgrade Ethereum is called a “blockchain” to a large extent for historical reasons. In reality it’s a hybrid construction that merges together two strands:</p>
+<ol>
+<li>Core Satoshian ideas</li>
+<li>New powerful cryptographic machinery that emerged out of 50 years of academia and did not even exist (or was not mature) in 2009</li>
+</ol>
+<figure data-align="center" data-type="resizable-media">
+<img authtag="4OVDobG9957lud0c8PwrEA==" data-block-id="ab3c1718-f668-469f-b93b-3690e1abf396" encryptionkey="RutGLo7wWiLkHncqkso9asl0aN1kbA28v9dObM3M/Ik=" ipfshash="QmNYF41UbBUfrEyVx7oCzvnPKgdGbpDWFscQhXQajGqEsn" ipfsurl="https://images.fileverse.io/ipfs/QmNYF41UbBUfrEyVx7oCzvnPKgdGbpDWFscQhXQajGqEsn" media-type="secure-img" mimetype="image/png" nonce="Y7Z4JvD+CtmDDWyg" src="/images/_embedded/51633e3350ea3200fa79a2d0137a027fbfe47420f14a1ed3873d60259ada16d8.png" version="2"/>
+</figure>
+<p style="text-align: center"><em class="select-text pointer-events-auto">How much crypto is in crypto? 2009 vs 2020 vs 2030</em></p>
+<p>Cryptography is not the only science that matters. Also important are: <a href="https://vitalik.eth.limo/general/2026/05/18/fv.html">formal verification</a>, database theory, peer-to-peer networking theory, information theory, economics and much more. But all of those things are compatible with the fundamental core of “everyone tries to make the next block with valid PoW, one guy succeeds, broadcasts it, everyone else downloads it and re-executes, repeat”. The cryptographic changes are not.</p>
+<p>Now, what does this mean for users?</p>
+<p>The most important conclusion is that the set of tradeoffs for users is radically changing:</p>
+<figure data-align="center" data-type="resizable-media">
+<svg class="svg-scope-16p8nd0" font-family="Helvetica, Arial, sans-serif" height="391" viewbox="0 0 600 391" width="600" xmlns="http://www.w3.org/2000/svg">
+<style>.svg-scope-16p8nd0 text { font-size:10px; fill:#1a1a1a }
+.svg-scope-16p8nd0 .hdr { font-size:11px; font-weight:bold }
+.svg-scope-16p8nd0 .seclab { font-weight:bold }
+.svg-scope-16p8nd0 line { stroke:#999; stroke-width:1 }</style>
+<rect fill="#fff" height="391" width="600"></rect>
+<rect fill="#eef8f0" height="188" width="600" x="0" y="24"></rect>
+<rect fill="#fdf0f0" height="179" width="600" x="0" y="212"></rect>
+<rect fill="#e8e8ee" height="24" width="600" x="0" y="0"></rect>
+<text class="hdr" x="34" y="16">Ethereum in 2015</text>
+<text class="hdr" x="321" y="16">Ethereum in 2030</text>
+<line x1="0" x2="600" y1="0" y2="0"></line>
+<line x1="0" x2="600" y1="24" y2="24"></line>
+<line x1="26" x2="600" y1="59" y2="59"></line>
+<line x1="26" x2="600" y1="107" y2="107"></line>
+<line x1="26" x2="600" y1="142" y2="142"></line>
+<line x1="26" x2="600" y1="177" y2="177"></line>
+<line x1="0" x2="600" y1="212" y2="212"></line>
+<line x1="26" x2="600" y1="260" y2="260"></line>
+<line x1="26" x2="600" y1="308" y2="308"></line>
+<line x1="26" x2="600" y1="343" y2="343"></line>
+<line x1="0" x2="600" y1="391" y2="391"></line>
+<line x1="0" x2="0" y1="0" y2="391"></line>
+<line x1="26" x2="26" y1="0" y2="391"></line>
+<line x1="313" x2="313" y1="0" y2="391"></line>
+<line x1="600" x2="599" y1="0" y2="391"></line>
+<text class="seclab" fill="#1a7f37" font-size="18" text-anchor="middle" x="13.0" y="125.0">+</text>
+<text class="seclab" fill="#b91c1c" font-size="18" text-anchor="middle" x="13.0" y="308.5">−</text>
+<text x="34" y="39">100% uptime</text>
+<text x="321" y="39">100% uptime</text>
+<text x="34" y="74">Censorship resistance (aka. guaranteed transaction</text>
+<text x="34" y="87">inclusion)</text>
+<text x="321" y="74">Strong censorship resistance: guaranteed real-time</text>
+<text x="321" y="87">transaction inclusion (via FOCIL)</text>
+<text x="34" y="122">Guaranteed execution according to the rules as programmed</text>
+<text x="321" y="122">Guaranteed execution according to the rules as programmed</text>
+<text x="34" y="157">Irreversibility</text>
+<text x="321" y="157">Irreversibility</text>
+<text x="321" y="192">Often stronger privacy than servers</text>
+<text x="34" y="227">Very high cost</text>
+<text x="321" y="227">High cost of general-purpose computation (many forms of</text>
+<text x="321" y="240">specialized computation have much lower overhead)</text>
+<text x="34" y="275">Privacy</text>
+<text x="321" y="275">Privacy of general-purpose computation (many</text>
+<text x="321" y="288">special-purpose applications have very strong privacy)</text>
+<text x="34" y="323">Latency (~17s for a block, ~200s for 12 confirmations)</text>
+<text x="321" y="323">Some latency (~4-8s for a slot, ~8-32s for finality)</text>
+<text x="34" y="358">Have to either run a big beefy node or trust someone</text>
+<text x="321" y="358">Have to run a node to get optimal guarantees, but</text>
+<text x="321" y="371">requirements are much lighter</text>
+</svg>
+</figure>
+<p>When building applications, <strong>structure of computation</strong> is starting to matter a lot. In a simple blockchain, 1 byte = 1 byte and 1 gas = 1 gas. In the architectures of the future, the same amount of computation will cost you much more if you shove it all into one inscrutable serially-executed transaction, and much less if you put it into well-encapsulated dependencies that can be parallelized or pruned, ideally before the transaction even enters the final block. This affects the incentives of developers, and will over time affect the structure of all applications using Ethereum: <strong>perhaps in the long run, we will converge toward programming patterns where information directly related to describing non-commutative state changes and ordering is posted onchain, and everything else is aggregated before it even gets included into a block</strong>.</p>
+<figure data-align="center" data-type="resizable-media">
+<svg font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" height="592" viewbox="0 -8 866 592" width="866" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrGray" markerheight="18" markerunits="userSpaceOnUse" markerwidth="18" orient="auto" refx="14" refy="9">
+<path d="M2,2 L16,9 L2,16 Z" fill="#475569"></path>
+</marker>
+</defs>
+<rect fill="#ffffff" height="592" width="866" x="0" y="-8"></rect>
+<g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+<rect height="52" rx="6" width="88" x="20" y="20"></rect>
+<rect height="52" rx="6" width="88" x="20" y="106"></rect>
+<rect height="52" rx="6" width="88" x="20" y="192"></rect>
+<rect height="52" rx="6" width="88" x="20" y="278"></rect>
+<rect height="52" rx="6" width="88" x="20" y="364"></rect>
+</g>
+<g fill="#1e3a8a" font-size="16" font-weight="bold" text-anchor="middle">
+<text letter-spacing="-1.1" x="64" y="51">A → B</text>
+<text letter-spacing="-1.1" x="64" y="137">B → C</text>
+<text letter-spacing="-1.1" x="64" y="223">C → D</text>
+<text letter-spacing="-1.1" x="64" y="309">D → E</text>
+<text letter-spacing="-1.1" x="64" y="395">E → F</text>
+</g>
+<g fill="none" marker-end="url(#arrGray)" stroke="#475569" stroke-width="2">
+<path d="M 64,75 V 103"></path>
+<path d="M 64,161 V 189"></path>
+<path d="M 64,247 V 275"></path>
+<path d="M 64,333 V 361"></path>
+<path d="M 64,419 V 500"></path>
+</g>
+<g fill="#ffedd5" stroke="#ea580c" stroke-width="2">
+<path d="M 632,24 L 632,24 A 4 4 0 0 1 636,20 L 672,20 A 4 4 0 0 1 676,24 L 676,68 A 4 4 0 0 1 672,72 L 592,72 A 4 4 0 0 1 588,68 L 588,50.5 A 4 4 0 0 1 592,46.5 L 628,46.5 A 4 4 0 0 0 632,42.5 Z"></path>
+<path d="M 632,110 L 632,110 A 4 4 0 0 1 636,106 L 672,106 A 4 4 0 0 1 676,110 L 676,154 A 4 4 0 0 1 672,158 L 592,158 A 4 4 0 0 1 588,154 L 588,136.5 A 4 4 0 0 1 592,132.5 L 628,132.5 A 4 4 0 0 0 632,128.5 Z"></path>
+<path d="M 632,196 L 632,196 A 4 4 0 0 1 636,192 L 672,192 A 4 4 0 0 1 676,196 L 676,240 A 4 4 0 0 1 672,244 L 592,244 A 4 4 0 0 1 588,240 L 588,222.5 A 4 4 0 0 1 592,218.5 L 628,218.5 A 4 4 0 0 0 632,214.5 Z"></path>
+<path d="M 632,282 L 632,282 A 4 4 0 0 1 636,278 L 672,278 A 4 4 0 0 1 676,282 L 676,326 A 4 4 0 0 1 672,330 L 592,330 A 4 4 0 0 1 588,326 L 588,308.5 A 4 4 0 0 1 592,304.5 L 628,304.5 A 4 4 0 0 0 632,300.5 Z"></path>
+<path d="M 632,368 L 632,368 A 4 4 0 0 1 636,364 L 672,364 A 4 4 0 0 1 676,368 L 676,412 A 4 4 0 0 1 672,416 L 592,416 A 4 4 0 0 1 588,412 L 588,394.5 A 4 4 0 0 1 592,390.5 L 628,390.5 A 4 4 0 0 0 632,386.5 Z"></path>
+</g>
+<g fill="#9a3412" font-size="16" text-anchor="middle">
+<text font-size="13" x="654" y="34">Here's</text>
+<text font-size="13" x="654" y="49.4">why</text>
+<text font-size="13" x="632" y="64.8">that's allowed</text>
+<text font-size="13" x="654" y="120">Here's</text>
+<text font-size="13" x="654" y="135.4">why</text>
+<text font-size="13" x="632" y="150.8">that's allowed</text>
+<text font-size="13" x="654" y="206">Here's</text>
+<text font-size="13" x="654" y="221.4">why</text>
+<text font-size="13" x="632" y="236.8">that's allowed</text>
+<text font-size="13" x="654" y="292">Here's</text>
+<text font-size="13" x="654" y="307.4">why</text>
+<text font-size="13" x="632" y="322.8">that's allowed</text>
+<text font-size="13" x="654" y="378">Here's</text>
+<text font-size="13" x="654" y="393.4">why</text>
+<text font-size="13" x="632" y="408.8">that's allowed</text>
+</g>
+<g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+<rect height="25.5" rx="4" width="46.2" x="570" y="2"></rect>
+<rect height="25.5" rx="4" width="46.2" x="570" y="88"></rect>
+<rect height="25.5" rx="4" width="46.2" x="570" y="174"></rect>
+<rect height="25.5" rx="4" width="46.2" x="570" y="260"></rect>
+<rect height="25.5" rx="4" width="46.2" x="570" y="346"></rect>
+</g>
+<g fill="#1e3a8a" font-size="16" font-weight="bold" text-anchor="middle">
+<text letter-spacing="-1.1" x="592" y="20.25">A → B</text>
+<text letter-spacing="-1.1" x="592" y="106.25">B → C</text>
+<text letter-spacing="-1.1" x="592" y="192.25">C → D</text>
+<text letter-spacing="-1.1" x="592" y="278.25">D → E</text>
+<text letter-spacing="-1.1" x="592" y="364.25">E → F</text>
+</g>
+<path d="M 570,14.75 H 560 V 500" fill="none" marker-end="url(#arrGray)" stroke="#475569" stroke-width="2"></path>
+<g stroke="#475569" stroke-width="2">
+<path d="M 570,100.75 H 560"></path>
+<path d="M 570,186.75 H 560"></path>
+<path d="M 570,272.75 H 560"></path>
+<path d="M 570,358.75 H 560"></path>
+</g>
+<g fill="#e5e7eb" stroke="#6b7280" stroke-width="2">
+<rect height="52" rx="6" width="52" x="720" y="63"></rect>
+<rect height="52" rx="6" width="52" x="794" y="192"></rect>
+<rect height="52" rx="6" width="52" x="720" y="321"></rect>
+<rect height="52" rx="6" width="52" x="794" y="321"></rect>
+</g>
+<g fill="none" stroke="#6b7280" stroke-width="1.6">
+<path d="M 676,46 H 701 V 89 H 720"></path>
+<path d="M 676,132 H 701 V 89 H 720"></path>
+<path d="M 772,89 H 820 V 192"></path>
+<path d="M 676,218 H 794"></path>
+<path d="M 820,244 V 321"></path>
+<path d="M 676,304 H 701 V 347 H 720"></path>
+<path d="M 676,390 H 701 V 347 H 720"></path>
+<path d="M 772,347 H 794"></path>
+</g>
+<path d="M 820,373 V 509" fill="none" marker-end="url(#arrGray)" stroke="#475569" stroke-width="2"></path>
+<rect fill="#eef2ff" height="72" rx="8" stroke="#4338ca" stroke-width="2" width="476" x="10" y="502"></rect>
+<g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+<rect height="52" rx="6" width="88" x="20" y="512"></rect>
+<rect height="52" rx="6" width="88" x="112" y="512"></rect>
+<rect height="52" rx="6" width="88" x="204" y="512"></rect>
+<rect height="52" rx="6" width="88" x="296" y="512"></rect>
+<rect height="52" rx="6" width="88" x="388" y="512"></rect>
+</g>
+<g fill="#1e3a8a" font-size="16" font-weight="bold" text-anchor="middle">
+<text letter-spacing="-1.1" x="64" y="544">A → B</text>
+<text letter-spacing="-1.1" x="156" y="544">B → C</text>
+<text letter-spacing="-1.1" x="248" y="544">C → D</text>
+<text letter-spacing="-1.1" x="340" y="544">D → E</text>
+<text letter-spacing="-1.1" x="432" y="544">E → F</text>
+</g>
+<rect fill="#eef2ff" height="72" rx="8" stroke="#4338ca" stroke-width="2" width="334" x="522" y="502"></rect>
+<g fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+<rect height="25.5" rx="4" width="46.2" x="532" y="525.25"></rect>
+<rect height="25.5" rx="4" width="46.2" x="582" y="525.25"></rect>
+<rect height="25.5" rx="4" width="46.2" x="632" y="525.25"></rect>
+<rect height="25.5" rx="4" width="46.2" x="682" y="525.25"></rect>
+<rect height="25.5" rx="4" width="46.2" x="732" y="525.25"></rect>
+</g>
+<g fill="#1e3a8a" font-size="16" font-weight="bold" text-anchor="middle">
+<text letter-spacing="-1.1" x="554" y="543">A → B</text>
+<text letter-spacing="-1.1" x="604" y="543">B → C</text>
+<text letter-spacing="-1.1" x="654" y="543">C → D</text>
+<text letter-spacing="-1.1" x="704" y="543">D → E</text>
+<text letter-spacing="-1.1" x="754" y="543">E → F</text>
+</g>
+<rect fill="#e5e7eb" height="52" rx="6" stroke="#6b7280" stroke-width="2" width="52" x="794" y="512"></rect>
+</svg>
+</figure>
+<p style="text-align: center"><em class="select-text pointer-events-auto">Structuring computation lets the blockchain more effectively focus on its job.</em></p>
+<p>Perhaps the most important shift is that <strong>the decentralized nature of the network is shifting from being purely a burden incurred in the name of safety and robustness to at least sometimes, in a few limited cases, being a strength even from a performance perspective</strong>. The decentralized network allows larger volumes of data to be stored in parallel. It allows a high volume of computation to happen in parallel, in many cases inside the mempool. In a few cases, it <em>increases</em> privacy, because only decentralized networks can effectively hide metadata (eg. <em>where data and requests are coming from</em>).</p>
+<p>Back in the mid-2010s, this was an early dream of Ethereum: that we could decentralize not just for robustness but also to <em>increase</em> scale. If centralized systems can split up work between different participants to increase their performance, so should we. Back then, this was not viable for one primary reason: the missing ingredient was <em>verification</em>. If you split up work, you have to verify that each unit of work was done correctly. Early designs attempted to patch this with randomly sampled committees, but they all ran into the same bottleneck: first, committees are complicated to set up and expensive and greatly increase latency, second, there is no recourse if the committee fails. Now, with modern cryptography, this problem is solved, and the overhead factor of that solution is decreasing month by month.</p>
+<p>Another area to watch for where decentralization can potentially improve performance properties is latency. Ethereum itself will never have latency that competes with servers, but infrastructure built around it could.</p>
+<p>In general, creating a stronger decentralized layer in the middle between users and a chain, that is not itself a chain, could make Ethereum very powerful without compromising any of the chain’s fundamental properties.</p>
+<p>Later in the future, there is the possibility that Ethereum will go through one further shift - <a href="https://vitalik.eth.limo/general/2026/06/29/obfuscation1.html">the</a> possible <a href="https://vitalik.eth.limo/general/2026/07/28/obfuscation_part_ii_diamond_io.html">rise</a> of <a href="https://vitalik.eth.limo/general/2026/08/21/obfuscation_part_iii_local_mixing.html">obfuscation</a> (iO). The holy grail here is that viable obfuscation can eliminate the tradeoff between privacy and generalization: you can have fully generalized computation involving an unbounded number of (asynchronous) participants in a fully secure and encrypted form. Even weak versions of obfuscation have many applications in eg. encrypted mempools. But all of the conclusions in this post will apply long before any of that becomes available.</p>
+<p>This is the "cryptographic world computer”: a shift from Ethereum as solely a ledger onto which you can indiscriminately dump computation and data that gets executed, to an architecture that combines blockchains with cryptographic privacy and verification, and powerful decentralized off-chain components.</p>
+<p>There are still many challenges in fully building out this design. Making zero knowledge proofs efficient enough and safe enough is difficult, but it is <a href="https://vitalik.eth.limo/general/2022/02/28/complexity.html">encapsulated complexity</a> and is already being heavily optimized with AI tools. The more difficult, and systemically complex, piece will likely be managing and parallelizing access to very large amounts of state. There are already many ideas on the horizon for how to handle this, though they need to be refined especially as we learn more about what applications will be running in the future.</p>
+<p>If you look at <a href="https://strawmap.org/">the Strawmap</a>, Hegota - the fork planned for next year - is likely to be Ethereum’s last “normal” fork, with features and technology that would be recognizable to someone in 2015. Everything after that involves recursive STARKs, automated formal verification, highly optimized consensus algorithms, and making it all quantum-safe. With PeerDAS, Ethereum began its transition from being just a blockchain to being something much more powerful. Starting after Hegota, this transformation becomes Ethereum’s <em>primary story</em>. The final outcome of this: much more cheap, scalable and private high-security computation than anything that could be done with the previous era’s technology alone. The cryptographic world computer.</p></article></div></body></html>

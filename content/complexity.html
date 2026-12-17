@@ -1,12 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Encapsulated vs systemic complexity in protocol design — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Encapsulated vs systemic complexity in protocol design</h1><div class="meta-row"><span class="pill">2022-02-28</span><span class="pill">1448 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/02/28/complexity.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/complexity.md">GitHub source</a></div><div><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag theme">Economics and public goods</span><span class="tag">General</span><span class="tag">Blockchains</span><span class="tag">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>One of the main <a href="https://notes.ethereum.org/@vbuterin/serenity_design_rationale#Principles">goals of Ethereum protocol design</a> is to minimize complexity: make the protocol as simple as possible, while still making a blockchain that can <a href="../index.html#mvb">do what an effective blockchain needs to do</a>. The Ethereum protocol is far from perfect at this, especially since much of it was designed in 2014-16 when we understood much less, but we nevertheless make an active effort to reduce complexity whenever possible.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Encapsulated vs systemic complexity in protocol design — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Encapsulated vs systemic complexity in protocol design</h1><div class="meta-row"><span class="pill">2022-02-28</span><span class="pill">1448 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/02/28/complexity.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/complexity.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span><span class="tag theme">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>One of the main <a href="https://notes.ethereum.org/@vbuterin/serenity_design_rationale#Principles">goals of Ethereum protocol design</a> is to minimize complexity: make the protocol as simple as possible, while still making a blockchain that can <a href="../index.html#mvb">do what an effective blockchain needs to do</a>. The Ethereum protocol is far from perfect at this, especially since much of it was designed in 2014-16 when we understood much less, but we nevertheless make an active effort to reduce complexity whenever possible.</p>
 <p>One of the challenges of this goal, however, is that complexity is difficult to define, and sometimes, you have to trade off between two choices that introduce different kinds of complexity and have different costs. How do we compare?</p>
 <p>One powerful intellectual tool that allows for more nuanced thinking about complexity is to draw a distinction between what we will call <strong>encapsulated complexity</strong> and <strong>systemic complexity</strong>.</p>
-<center><br>
-
-![](../images/complexity-files/encapsulated_systemic.png){.padded}
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/complexity-files/encapsulated_systemic.png"/></p>
+</div>
+<p><br/></p>
 <p>Encapsulated complexity occurs when there is a system with sub-systems that are internally complex, but that present a simple "interface" to the outside. Systemic complexity occurs when the different parts of a system can't even be cleanly separated, and have complex interactions with each other.</p>
 <p>Here are a few examples.</p>
 <h3>BLS signatures vs Schnorr signatures</h3>
@@ -16,12 +15,11 @@
 <p>Verifying: $e([1], \sigma) \stackrel{?}{=} e(H(m), K)$</p>
 <p>$H$ is a hash function, $m$ is the message, and $k$ and $K$ are the private and public keys. So far, so simple. However, the true complexity is hidden inside the definition of the $e$ function: <a href="../index.html#exploring_ecp">elliptic curve pairings</a>, one of the most devilishly hard-to-understand pieces of math in all of cryptography.</p>
 <p>Now, consider Schnorr signatures. Schnorr signatures rely only on basic <a href="https://blog.cloudflare.com/a-relatively-easy-to-understand-primer-on-elliptic-curve-cryptography/">elliptic curves</a>. But the signing and verification logic is somewhat more complex:</p>
-<center><br><a href="https://en.wikipedia.org/wiki/Schnorr_signature">
-
-![](../images/complexity-files/schnorr_def.png){.padded}
-
-</a><br></center>
-
+<div class="source-center">
+<p><br/><a href="https://en.wikipedia.org/wiki/Schnorr_signature"></a></p>
+<p><img alt="" class="padded" src="/images/complexity-files/schnorr_def.png"/></p>
+<p><br/></p>
+</div>
 <p>So... which type of signature is "simpler"? It depends what you care about! BLS signatures have a huge amount of technical complexity, but the complexity is all buried within the definition of the $e$ function. If you treat the $e$ function as a black box, BLS signatures are actually really easy. Schnorr signatures, on the other hand, have less <em>total</em> complexity, but they have more pieces that could interact with the outside world in tricky ways.</p>
 <p>For example:</p>
 <ul>
@@ -53,12 +51,9 @@
 <p>Often, the choice with less encapsulated complexity is also the choice with less systemic complexity, and so there is one choice that is obviously simpler. But at other times, you have to make a hard choice between one type of complexity and the other. What should be clear at this point is that <strong>complexity is less dangerous if it is encapsulated</strong>. The risks from complexity of a system are not a simple function of how long the specification is; a small 10-line piece of the specification that interacts with every other piece adds more complexity than a 100-line function that is otherwise treated as a black box.</p>
 <p>However, there are limits to this approach of preferring encapsulated complexity. Software bugs can occur in any piece of code, and as it gets bigger the probability of a bug approaches 1. Sometimes, when you need to interact with a sub-system in an unexpected and new way, <strong>complexity that was originally encapsulated can become systemic</strong>.</p>
 <p>One example of the latter is Ethereum's current two-level state tree, which features a tree of account objects, where each account object in turn has its own storage tree.</p>
-<center>
-
-<img src="../images/complexity-files/2Ltree.png" style="width:550px" class="padded" />
-
-</center>
-
+<div class="source-center">
+<p><img class="padded" src="/images/complexity-files/2Ltree.png" style="width:550px"/></p>
+</div>
 <p>This tree structure is complex, but at the beginning the complexity seemed to be well-encapsulated: the rest of the protocol interacts with the tree as a key/value store that you can read and write to, so we don't have to worry about how the tree is structured.</p>
 <p>Later, however, the complexity turned out to have systemic effects: the ability of accounts to have arbitrarily large storage trees meant that there was no way to reliably expect a particular slice of the state (eg. "all accounts starting with 0x1234") to have a predictable size. This makes it harder to split up the state into pieces, complicating the design of syncing protocols and attempts to <a href="https://www.portal.network/#/">distribute the storage process</a>. <strong>Why did encapsulated complexity become systemic? Because the interface changed.</strong> The fix? The current <a href="https://notes.ethereum.org/@vbuterin/verkle_tree_eip">proposal to move to Verkle trees</a> also includes a move to a well-balanced single-layer design for the tree,</p>
 <p>Ultimately, which type of complexity to favor in any given situation is a question with no easy answers. The best that we can do is to have an attitude of moderately favoring encapsulated complexity, but not too much, and exercise our judgement in each specific case. Sometimes, a sacrifice of a little bit of systemic complexity to allow a great reduction of encapsulated complexity really is the best thing to do. And other times, you can even misjudge what is encapsulated and what isn't. Each situation is different.</p></article></div></body></html>

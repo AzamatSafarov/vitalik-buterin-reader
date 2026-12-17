@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[Mirror] Quadratic Arithmetic Programs: from Zero to Hero — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>[Mirror] Quadratic Arithmetic Programs: from Zero to Hero</h1><div class="meta-row"><span class="pill">2016-12-10</span><span class="pill">2824 words</span><a class="pill" href="https://vitalik.eth.limo/general/2016/12/10/qap.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/qap.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag">General</span><span class="tag">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>This is a mirror of the post at <a href="https://medium.com/@VitalikButerin/quadratic-arithmetic-programs-from-zero-to-hero-f6d558cea649">https://medium.com/@VitalikButerin/quadratic-arithmetic-programs-from-zero-to-hero-f6d558cea649</a></em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[Mirror] Quadratic Arithmetic Programs: from Zero to Hero — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>[Mirror] Quadratic Arithmetic Programs: from Zero to Hero</h1><div class="meta-row"><span class="pill">2016-12-10</span><span class="pill">2824 words</span><a class="pill" href="https://vitalik.eth.limo/general/2016/12/10/qap.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/qap.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>This is a mirror of the post at <a href="https://medium.com/@VitalikButerin/quadratic-arithmetic-programs-from-zero-to-hero-f6d558cea649">https://medium.com/@VitalikButerin/quadratic-arithmetic-programs-from-zero-to-hero-f6d558cea649</a></em></p>
 <p>There has been a lot of interest lately in the technology behind zk-SNARKs, and people are increasingly <a href="https://blog.ethereum.org/2016/12/05/zksnarks-in-a-nutshell/">trying to demystify</a> something that many have come to call “moon math” due to its perceived sheer indecipherable complexity. zk-SNARKs are indeed quite challenging to grasp, especially due to the sheer number of moving parts that need to come together for the whole thing to work, but if we break the technology down piece by piece then comprehending it becomes simpler.</p>
 <p>The purpose of this post is not to serve as a full introduction to zk-SNARKs; it assumes as background knowledge that (i) you know what zk-SNARKs are and what they do, and (ii) know enough math to be able to reason about things like polynomials (if the statement $P(x) + Q(x) = (P + Q)(x)$ , where $P$ and $Q$ are polynomials, seems natural and obvious to you, then you’re at the right level). Rather, the post digs deeper into the machinery behind the technology, and tries to explain as well as possible the first half of the pipeline, as drawn by zk-SNARK researcher Eran Tromer here:</p>
-<p><img alt="" class="padded" src="https://cdn-images-1.medium.com/max/2000/1*YD-ckgBfmmmRBCyVlhp8YQ.png" /></p>
+<p><img alt="" class="padded" data-original-src="https://cdn-images-1.medium.com/max/2000/1*YD-ckgBfmmmRBCyVlhp8YQ.png" src="/images/_remote/8955a544772e1b0524c4b66e.png"/></p>
 <p>The steps here can be broken up into two halves. First, zk-SNARKs cannot be applied to any computational problem directly; rather, you have to convert the problem into the right “form” for the problem to operate on. The form is called a “quadratic arithmetic program” (QAP), and transforming the code of a function into one of these is itself highly nontrivial. Along with the process for converting the code of a function into a QAP is another process that can be run alongside so that if you have an input to the code you can create a corresponding solution (sometimes called “witness” to the QAP). After this, there is another fairly intricate process for creating the actual “zero knowledge proof” for this witness, and a separate process for verifying a proof that someone else passes along to you, but these are details that are out of scope for this post.</p>
 <p>The example that we will choose is a simple one: proving that you know the solution to a cubic equation: $x^3 + x + 5 = 35$ (hint: the answer is $3$). This problem is simple enough that the resulting QAP will not be so large as to be intimidating, but nontrivial enough that you can see all of the machinery come into play.</p>
 <p>Let us write out our function as follows:</p>
@@ -22,11 +22,11 @@ sym_2 = y + x
 <p>If you read the original code and the code here, you can fairly easily see that the two are equivalent.</p>
 <h2>Gates to R1CS</h2>
 <p>Now, we convert this into something called a rank-1 constraint system (R1CS). An R1CS is a sequence of groups of three vectors ($a$, $b$, $c$), and the solution to an R1CS is a vector $s$, where $s$ must satisfy the equation $s . a \cdot s . b - s . c = 0$, where $.$ represents the dot product - in simpler terms, if we "zip together" $a$ and $s$, multiplying the two values in the same positions, and then take the sum of these products, then do the same to $b$ and $s$ and then $c$ and $s$, then the third result equals the product of the first two results. For example, this is a satisfied R1CS:</p>
-<p><br></p>
-<center>
-<img src="https://cdn-images-1.medium.com/max/2000/1*wp6bmXoPEU_zZHzJFRq6IQ.png" class="padded" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" data-original-src="https://cdn-images-1.medium.com/max/2000/1*wp6bmXoPEU_zZHzJFRq6IQ.png" src="/images/_remote/f19293be23c121bce0a411f2.png"/></p>
+</div>
+<p><br/></p>
 <p>But instead of having just one constraint, we are going to have many constraints: one for each logic gate. There is a standard way of converting a logic gate into a $(a, b, c)$ triple depending on what the operation is ($+$, $-$, $\cdot$ or $/$) and whether the arguments are variables or numbers. The length of each vector is equal to the total number of variables in the system, including a dummy variable ~one at the first index representing the number $1$, the input variables, a dummy variable ~out representing the output, and then all of the intermediate variables ($sym_1$ and $sym_2$ above); the vectors are generally going to be very sparse, only filling in the slots corresponding to the variables that are affected by some particular logic gate.</p>
 <p>First, we’ll provide the variable mapping that we’ll use:</p>
 <pre><code>'~one', 'x', '~out', 'sym_1', 'y', 'sym_2'
@@ -86,30 +86,30 @@ C
 <pre><code>(x - 2) * (x - 3)
 </code></pre>
 <p>Which looks like this:</p>
-<p><br></p>
-<center>
-<img src="https://cdn-images-1.medium.com/max/2000/1*wsBN9VA71EXm2L4EV-hwcw.png" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img data-original-src="https://cdn-images-1.medium.com/max/2000/1*wsBN9VA71EXm2L4EV-hwcw.png" src="/images/_remote/af1dddcf0ef6edde71c2bcf5.png"/></p>
+</div>
+<p><br/></p>
 <p>Now, we just need to “rescale” it so that the height at x=1 is right:</p>
 <pre><code>(x - 2) * (x - 3) * 3 / ((1 - 2) * (1 - 3))
 </code></pre>
 <p>This gives us:</p>
 <pre><code>1.5 * x**2 - 7.5 * x + 9
 </code></pre>
-<p><br></p>
-<center>
-<img src="https://cdn-images-1.medium.com/max/2000/1*8agIwBEX5YJ1HyZ4K5r5Gw.png" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img data-original-src="https://cdn-images-1.medium.com/max/2000/1*8agIwBEX5YJ1HyZ4K5r5Gw.png" src="/images/_remote/03dcd35e53843e404e06439f.png"/></p>
+</div>
+<p><br/></p>
 <p>We then do the same with the other two points, and get two other similar-looking polynomials, except that they “stick out” at $x=2$ and $x=3$ instead of $x=1$. We add all three together and get:</p>
 <pre><code>1.5 * x**2 - 5.5 * x + 7
 </code></pre>
-<p><br></p>
-<center>
-<img src="https://cdn-images-1.medium.com/max/2000/1*kAn6O2BcDOsMgSwRPvRfZA.png" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img data-original-src="https://cdn-images-1.medium.com/max/2000/1*kAn6O2BcDOsMgSwRPvRfZA.png" src="/images/_remote/ee469abb9729c1d388d50755.png"/></p>
+</div>
+<p><br/></p>
 <p>With exactly the coordinates that we want. The algorithm as described above takes $O(n^3)$ time, as there are $n$ points and each point requires $O(n^2)$ time to multiply the polynomials together; with a little thinking, this can be reduced to $O(n^2)$ time, and with a lot more thinking, using fast Fourier transform algorithms and the like, it can be reduced even further — a crucial optimization when functions that get used in zk-SNARKs in practice often have many thousands of gates.</p>
 <p>Now, let’s use Lagrange interpolation to transform our R1CS. What we are going to do is take the first value out of every $a$ vector, use Lagrange interpolation to make a polynomial out of that (where evaluating the polynomial at $i$ gets you the first value of the $i$th $a$ vector), repeat the process for the first value of every $b$ and $c$ vector, and then repeat that process for the second values, the third, values, and so on. For convenience I'll provide the answers right now:</p>
 <pre><code>A polynomials
@@ -165,11 +165,11 @@ C results at x=1
 <p>And lo and behold, what we have here is exactly the same as the set of three vectors for the first logic gate that we created above.</p>
 <h2>Checking the QAP</h2>
 <p>Now what’s the point of this crazy transformation? The answer is that instead of checking the constraints in the R1CS individually, we can now check <em>all of the constraints at the same time</em> by doing the dot product check <em>on the polynomials</em>.</p>
-<p><br></p>
-<center>
-<img src="https://cdn-images-1.medium.com/max/2000/1*QD2EfVsbNguEXrjKJwNVMg.png" class="padded" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" data-original-src="https://cdn-images-1.medium.com/max/2000/1*QD2EfVsbNguEXrjKJwNVMg.png" src="/images/_remote/24e20976c310aa0ad3d3b7fd.png"/></p>
+</div>
+<p><br/></p>
 <p>Because in this case the dot product check is a series of additions and multiplications of polynomials, the result is itself going to be a polynomial. If the resulting polynomial, evaluated at every $x$ coordinate that we used above to represent a logic gate, is equal to zero, then that means that all of the checks pass; if the resulting polynomial evaluated at at least one of the $x$ coordinate representing a logic gate gives a nonzero value, then that means that the values going into and out of that logic gate are inconsistent (ie. the gate is $y = x \cdot sym_1$ but the provided values might be $x = 2,sym_1 = 2$ and $y = 5$).</p>
 <p>Note that the resulting polynomial does not itself have to be zero, and in fact in most cases won’t be; it could have any behavior at the points that don’t correspond to any logic gates, as long as the result is zero at all the points that <em>do</em> correspond to some gate. To check correctness, we don’t actually evaluate the polynomial $t = A . s \cdot B . s - C . s$ at every point corresponding to a gate; instead, we divide $t$ by another polynomial, $Z$, and check that $Z$ evenly divides $t$ - that is, the division $t / Z$ leaves no remainder.</p>
 <p>$Z$ is defined as $(x - 1) \cdot (x - 2) \cdot (x - 3) ...$ - the simplest polynomial that is equal to zero at all points that correspond to logic gates. It is an elementary fact of algebra that <em>any</em> polynomial that is equal to zero at all of these points has to be a multiple of this minimal polynomial, and if a polynomial is a multiple of $Z$ then its evaluation at any of those points will be zero; this equivalence makes our job much easier.</p>

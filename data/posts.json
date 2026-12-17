@@ -1,12 +1,34 @@
 [
   {
+    "file": "the_cryptographic_world_computer.md",
+    "slug": "the_cryptographic_world_computer",
+    "title": "The cryptographic world computer",
+    "date": "2026-09-27",
+    "categories": [
+      "General",
+      "Blockchains",
+      "Cryptography"
+    ],
+    "themes": [
+      "Voting and democracy",
+      "Validation and trust models",
+      "Privacy, identity, ZK",
+      "Ethereum protocol"
+    ],
+    "canonical": "https://vitalik.eth.limo/general/2026/09/27/the_cryptographic_world_computer.html",
+    "excerpt": "We talk about Ethereum as “a blockchain”, as though it is fundamentally the same technology as the Bitcoin that Satoshi Nakomoto created back in 2009. In many ways it is, and in some ways even the “lean Ethereum” of the future that is being built along the lines of the Strawmap retains the core trappings of a blockchain. But at the same time, the technology has evolved greatly over the last fifteen years, and is poised to evolve even more over the next three - to the point where it becomes fair to call the thing that Ethereum is moving towards a qualitat",
+    "word_count": 1763,
+    "featured": false,
+    "note": ""
+  },
+  {
     "file": "obfuscation_part_iii_local_mixing.md",
     "slug": "obfuscation_part_iii_local_mixing",
     "title": "Obfuscation (Part III): Local Mixing",
     "date": "2026-08-21",
     "categories": [
-      "general",
-      "cryptography"
+      "General",
+      "Cryptography"
     ],
     "themes": [
       "Validation and trust models",
@@ -25,8 +47,8 @@
     "title": "Obfuscation (Part II): Diamond iO",
     "date": "2026-07-28",
     "categories": [
-      "general",
-      "cryptography"
+      "General",
+      "Cryptography"
     ],
     "themes": [
       "Validation and trust models",

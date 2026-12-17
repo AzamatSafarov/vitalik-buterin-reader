@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DAOs are not corporations: where decentralization in autonomous organizations matters — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>DAOs are not corporations: where decentralization in autonomous organizations matters</h1><div class="meta-row"><span class="pill">2022-09-20</span><span class="pill">4302 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/09/20/daos.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/daos.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Economics and public goods</span><span class="tag">General</span><span class="tag">Blockchains</span><span class="tag">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch and Tina Zhen for feedback and review on earlier versions of this article.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DAOs are not corporations: where decentralization in autonomous organizations matters — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>DAOs are not corporations: where decentralization in autonomous organizations matters</h1><div class="meta-row"><span class="pill">2022-09-20</span><span class="pill">4302 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/09/20/daos.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/daos.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span><span class="tag theme">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch and Tina Zhen for feedback and review on earlier versions of this article.</em></p>
 <p>Recently, there has been a lot of <a href="https://twitter.com/0xSisyphus/status/1545113732585558018">discourse</a> around the <a href="https://www.forbes.com/sites/forbesfinancecouncil/2022/03/31/enhancing-traditional-corporate-governance-with-daos/?sh=103f87c46256">idea</a> that highly decentralized DAOs <a href="https://twitter.com/hasufl/status/1528740714145890304">do not work</a>, and DAO governance <a href="https://graymirror.substack.com/p/optimal-autonomous-organizations">should</a> start to <a href="https://twitter.com/verbine/status/1315959108684722176">more closely resemble</a> that of <a href="https://cryptonews.com/videos/why-daos-token-based-governance-is-a-fantasy.htm">traditional corporations</a> in order to remain competitive. The argument is always similar: highly decentralized governance is inefficient, and traditional corporate governance structures with boards, CEOs and the like evolved over hundreds of years to optimize for the goal of making good decisions and delivering value to shareholders in a changing world. DAO idealists are naive to assume that egalitarian ideals of decentralization can outperform this, when attempts to do this in the traditional corporate sector have had marginal success at best.</p>
 <p>This post will argue why this position is often wrong, and offer a different and more detailed perspective about where different kinds of decentralization are important. In particular, I will focus on <em>three</em> types of situations where decentralization is important:</p>
 <ul>
@@ -9,12 +9,11 @@
 <h2>Centralization is convex, decentralization is concave</h2>
 <p><em>See the original post: <a href="../index.html#concave">../../../2020/11/08/concave.html</a></em></p>
 <p>One way to categorize decisions that need to be made is to look at whether they are <strong>convex</strong> or <strong>concave</strong>. In a choice between A and B, we would first look not at the question of A vs B itself, but instead at a higher-order question: would you rather take a <em>compromise</em> between A and B or a <em>coin flip</em>? In expected utility terms, we can express this distinction using a graph:</p>
-<center><br>
-
-![](../images/daos/convex1.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/daos/convex1.png"/></p>
+</div>
+<p><br/></p>
 <p>If a decision is concave, we would prefer a compromise, and if it's convex, we would prefer a coin flip. Often, we can answer the higher-order question of whether a compromise or a coin flip is better much more easily than we can answer the first-order question of A vs B itself.</p>
 <p>Examples of convex decisions include:</p>
 <ul>
@@ -32,12 +31,11 @@
 <h3>Should VitaDAO and Ukraine DAO be DAOs?</h3>
 <p>Many of the more recent DAOs differ from earlier DAOs, like MakerDAO, in that whereas the earlier DAOs are organized around <em>providing infrastructure</em>, the newer DAOs are organized around <em>performing various tasks around a particular theme</em>. <a href="https://vitadao.com">VitaDAO</a> is a DAO funding early-stage longevity research, and <a href="https://ukrainedao.love">UkraineDAO</a> is a DAO organizing and funding efforts related to helping Ukrainian victims of war and supporting the Ukrainian defense effort. Does it make sense for these to be DAOs?</p>
 <p>This is a nuanced question, and we can get a view of one possible answer by understanding the internal workings of UkraineDAO itself. Typical DAOs tend to "decentralize" by gathering large amounts of capital into a single pool and using token-holder voting to fund each allocation. UkraineDAO, on the other hand, works by splitting its functions up into <a href="https://ukraine-dao.notion.site/Ukraine-DAO-Governance-eb34313505834095ad1d54e9f464e222">many pods</a>, where each pod works as independently as possible. A top layer of governance can create new pods (in principle, governance can also fund pods, though so far funding has only gone to external Ukraine-related organizations), but once a pod is made and endowed with resources, it functions largely on its own. Internally, individual pods do have leaders and function in a more centralized way, though they still try to respect an ethos of personal autonomy.</p>
-<center><br>
-
-![](../images/daos/pods.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/daos/pods.png"/></p>
+</div>
+<p><br/></p>
 <p>One natural question that one might ask is: <strong>isn't this kind of "DAO" just rebranding the traditional concept of multi-layer hierarchy?</strong> I would say this depends on the implementation: it's certainly possible to take this template and turn it into something that feels authoritarian in the same way stereotypical large corporations do, but it's also possible to use the template in a very different way.</p>
 <p>Two things that can help ensure that an organization built this way will actually turn out to be meaningfully decentralized include:</p>
 <ol>
@@ -51,14 +49,12 @@
 <p>DAOs do not act like The Pirate Bay and Sci-Hub; DAOs act like BitTorrent. And <strong>there is a reason why BitTorrent <em>does</em> need to be decentralized: it requires not just censorship resistance, but also long-term investment and reliability</strong>. If BitTorrent got shut down once a year and required all its seeders and users to switch to a new provider, the network would quickly degrade in quality. Censorship resistance-demanding DAOs should also be in the same category: they should be providing a service that isn't just evading permanent censorship, but also evading mere instability and disruption. MakerDAO (and <a href="https://reflexer.finance/">the Reflexer DAO</a> which manages RAI) are excellent examples of this. A DAO running a decentralized search engine probably does not: you can just build a regular search engine and use Sci-Hub-style techniques to ensure its survival.</p>
 <h2>Decentralization as credible fairness</h2>
 <p>Sometimes, DAOs' primary concern is not a need to <em>resist</em> nation states, but rather a need to <em>take on some of the functions</em> of nation states. This often involves tasks that can be described as "maintaining basic infrastructure". Because governments have less ability to oversee DAOs, DAOs need to be structured to take on a greater ability to oversee <em>themselves</em>. And this requires decentralization.</p>
-<center><br>
-
-![](../images/daos/meme.png)
-
-<small><i>Of course, it's not actually possible to come anywhere close to eliminating hierarchy and inequality of information and decision-making power in its entirety etc etc etc, but what if we can get even 30% of the way there?</i></small>
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/daos/meme.png"/></p>
+<p><small><i>Of course, it's not actually possible to come anywhere close to eliminating hierarchy and inequality of information and decision-making power in its entirety etc etc etc, but what if we can get even 30% of the way there?</i></small></p>
+</div>
+<p><br/></p>
 <p>Consider three motivating examples: algorithmic stablecoins, the <a href="https://kleros.io/">Kleros court</a>, and the <a href="https://medium.com/ethereum-optimism/retroactive-public-goods-funding-33c9b7d00f0c">Optimism retroactive funding mechanism</a>.</p>
 <ul>
 <li><strong>An algorithmic stablecoin DAO</strong> is a system that uses on-chain financial contracts to create a crypto-asset whose price tracks some stable index, often but not necessarily the US dollar.</li>
@@ -115,18 +111,14 @@
 </blockquote>
 <p>DAOs will need to solve the succession problem eventually (in fact, given the sheer frequency of the "get rich and retire" pattern among crypto early adopters, some DAOs have to deal with succession issues <em>already</em>). Monarchies and corporate-like forms often have a hard time solving the succession problem, because the institutional structure gets deeply tied up with the habits of one specific person, and it either proves difficult to hand off, or there is a very-high-stakes struggle over whom to hand it off to. More decentralized political forms like democracy have at least a theory of how smooth transitions can happen. Hence, I would argue that for this reason too, DAOs have more to learn from the more liberal and democratic schools of political science than they do from the governance of corporations.</p>
 <p>Of course, DAOs will in some cases have to accomplish specific complicated tasks, and some use of corporate-like forms for accomplishing those tasks may well be a good idea. Additionally, DAOs need to handle unexpected uncertainty. A system that was intended to function in a stable and unchanging way around one set of assumptions, when faced with an extreme and unexpected change to those circumstances, does need some kind of brave leader to coordinate a response. A prototypical example of the latter is stablecoins handling a US dollar collapse: what happens when a stablecoin DAO that evolved around the assumption that it's just trying to track the US dollar suddenly faces a world where the US dollar is no longer a viable thing to be tracking, and a rapid switch to some kind of CPI is needed?</p>
-<center><br>
-
-![](../images/daos/raitransition.png)
-
-<small><i>
-
-Stylized diagram of the internal experience of the RAI ecosystem going through an unexpected transition to a CPI-based regime if the USD ceases to be a viable reference asset.
-
-</i></small>
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/daos/raitransition.png"/></p>
+<p><small><i></i></small></p>
+<p>Stylized diagram of the internal experience of the RAI ecosystem going through an unexpected transition to a CPI-based regime if the USD ceases to be a viable reference asset.</p>
+<p></p>
+</div>
+<p><br/></p>
 <p>Here, corporate governance-inspired approaches may seem better, because they offer a ready-made pattern for responding to such a problem: the founder organizes a pivot. But as it turns out, the history of political systems <em>also</em> offers a pattern well-suited to this situation, and one that covers the question of how to go back to a decentralized mode when the crisis is over: the Roman Republic custom of <a href="https://en.wikipedia.org/wiki/Roman_dictator">electing a dictator</a> for a temporary term to respond to a crisis.</p>
 <p><strong>Realistically, we probably only need a small number of DAOs that look more like constructs from political science than something out of corporate governance. But those are the really important ones.</strong> A stablecoin does not need to be efficient; it must first and foremost be stable and decentralized. A decentralized court is similar. A system that directs funding for a particular cause - whether Optimism retroactive funding, VitaDAO, UkraineDAO or something else - is optimizing for a much more complicated purpose than profit maximization, and so an alignment solution other than shareholder profit is needed to make sure it keeps using the funds for the purpose that was intended.</p>
 <p>By far the greatest number of organizations, even in a crypto world, <em>are</em> going to be "contractual" second-order organizations that ultimately lean on these first-order giants for support, and for these organizations, much simpler and leader-driven forms of governance emphasizing agility are often going to make sense. But this should not distract from the fact that the ecosystem would not survive without some <em>non-corporate</em> decentralized forms keeping the whole thing stable.</p></article></div></body></html>

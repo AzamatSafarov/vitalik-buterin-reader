@@ -1,0 +1,66 @@
+name: Sync from vbuterin/blog
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out reader
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install build dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Clone upstream blog
+        run: |
+          git clone --depth 1 https://github.com/vbuterin/blog.git "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" rev-parse HEAD > "$RUNNER_TEMP/upstream-sha.txt"
+          echo "upstream $(cat "$RUNNER_TEMP/upstream-sha.txt")"
+
+      - name: Sync posts and images from upstream
+        run: |
+          UP="$RUNNER_TEMP/upstream"
+          find source_posts -maxdepth 1 -name '*.md' -delete
+          cp "$UP/posts/"*.md source_posts/
+          mkdir -p images
+          cp -a "$UP/images/." images/
+          echo "$(cat "$RUNNER_TEMP/upstream-sha.txt")" > data/upstream-commit.txt
+          echo "posts $(ls source_posts | wc -l)"
+
+      - name: Build reader
+        env:
+          VB_UPSTREAM: ${{ runner.temp }}/upstream
+        run: |
+          python build_reader.py
+          python fix_images.py
+
+      - name: Check local images resolve
+        run: python check_images.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no upstream changes"
+            exit 0
+          fi
+          git commit -m "Sync upstream vbuterin/blog @ $(cut -c1-8 "$RUNNER_TEMP/upstream-sha.txt")"
+          git push

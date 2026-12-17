@@ -1,14 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[Mirror] Exploring Elliptic Curve Pairings — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>[Mirror] Exploring Elliptic Curve Pairings</h1><div class="meta-row"><span class="pill">2017-01-14</span><span class="pill">3519 words</span><a class="pill" href="https://vitalik.eth.limo/general/2017/01/14/exploring_ecp.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/exploring_ecp.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag">General</span><span class="tag">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>This is a mirror of the post at <a href="https://medium.com/@VitalikButerin/exploring-elliptic-curve-pairings-c73c1864e627">https://medium.com/@VitalikButerin/exploring-elliptic-curve-pairings-c73c1864e627</a></em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[Mirror] Exploring Elliptic Curve Pairings — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>[Mirror] Exploring Elliptic Curve Pairings</h1><div class="meta-row"><span class="pill">2017-01-14</span><span class="pill">3519 words</span><a class="pill" href="https://vitalik.eth.limo/general/2017/01/14/exploring_ecp.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/exploring_ecp.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>This is a mirror of the post at <a href="https://medium.com/@VitalikButerin/exploring-elliptic-curve-pairings-c73c1864e627">https://medium.com/@VitalikButerin/exploring-elliptic-curve-pairings-c73c1864e627</a></em></p>
 <p><strong>Trigger warning: math.</strong></p>
 <p>One of the key cryptographic primitives behind various constructions, including deterministic threshold signatures, zk-SNARKs and other simpler forms of zero-knowledge proofs is the elliptic curve pairing. Elliptic curve pairings (or “bilinear maps”) are a recent addition to a 30-year-long history of using elliptic curves for cryptographic applications including encryption and digital signatures; pairings introduce a form of “encrypted multiplication”, greatly expanding what elliptic curve-based protocols can do. The purpose of this article will be to go into elliptic curve pairings in detail, and explain a general outline of how they work.</p>
 <p>You’re not expected to understand everything here the first time you read it, or even the tenth time; this stuff is genuinely hard. But hopefully this article will give you at least a bit of an idea as to what is going on under the hood.</p>
 <p>Elliptic curves themselves are very much a nontrivial topic to understand, and this article will generally assume that you know how they work; if you do not, I recommend this article here as a primer: <a href="https://blog.cloudflare.com/a-relatively-easy-to-understand-primer-on-elliptic-curve-cryptography/">https://blog.cloudflare.com/a-relatively-easy-to-understand-primer-on-elliptic-curve-cryptography/</a>. As a quick summary, elliptic curve cryptography involves mathematical objects called “points” (these are literal two-dimensional points with $(x, y)$ coordinates), with special formulas for adding and subtracting them (ie. for calculating the coordinates of $R = P + Q$), and you can also multiply a point by an integer (ie. $P \cdot n = P + P + … + P$, though there’s a much faster way to compute it if $n$ is big).</p>
-<p><br></p>
-<center>
-<img src="https://cdn-images-1.medium.com/max/2000/1*2PxXNwMceh1XC_waAP9NiA.jpeg" /><br><br>
-<small><i>Here's how point addition looks like graphically.</i></small>
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img data-original-src="https://cdn-images-1.medium.com/max/2000/1*2PxXNwMceh1XC_waAP9NiA.jpeg" src="/images/_remote/0e56975d29825dcecfd8253e.jpg"/><br/><br/>
+<small><i>Here's how point addition looks like graphically.</i></small></p>
+</div>
+<p><br/></p>
 <p>There exists a special point called the “point at infinity” ($O$), the equivalent of zero in point arithmetic; it’s always the case that $P + O = P$. Also, a curve has an “<strong>order</strong>”; there exists a number $n$ such that $P \cdot n = O$ for any $P$ (and of course, $P \cdot (n+1) = P, P \cdot (7 \cdot n + 5) = P \cdot 5$, and so on). There is also some commonly agreed upon “generator point” $G$, which is understood to in some sense represent the number $1$. Theoretically, any point on a curve (except $O$) can be $G$; all that matters is that $G$ is standardized.</p>
 <p>Pairings go a step further in that they allow you to check certain kinds of more complicated equations on elliptic curve points — for example, if $P = G \cdot p, Q = G \cdot q$ and $R = G \cdot r$, you can check whether or not $p \cdot q = r$, having just $P, Q$ and $R$ as inputs. This might seem like the fundamental security guarantees of elliptic curves are being broken, as information about $p$ is leaking from just knowing P, but it turns out that the leakage is highly contained — specifically, the <a href="https://en.wikipedia.org/wiki/Decisional_Diffie%E2%80%93Hellman_assumption">decisional Diffie Hellman problem</a> is easy, but the computational Diffie Hellman problem (knowing $P$ and $Q$ in the above example, <em>computing</em> $R = G \cdot p \cdot q$) and the <a href="https://en.wikipedia.org/wiki/Discrete_logarithm">discrete logarithm problem</a> (recovering $p$ from $P$) remain computationally infeasible (at least, if they were before).</p>
 <p>A third way to look at what pairings do, and one that is perhaps most illuminating for most of the use cases that we are about, is that if you view elliptic curve points as one-way encrypted numbers (that is, $encrypt(p) = p \cdot G = P$), then whereas traditional elliptic curve math lets you check <em>linear</em> constraints on the numbers (eg. if $P = G \cdot p, Q = G \cdot q$ and $R = G \cdot r$, checking $5 \cdot P + 7 \cdot Q = 11 \cdot R$ is <em>really</em> checking that $5 \cdot p + 7 \cdot q = 11 \cdot r$), pairings let you check <em>quadratic</em> constraints (eg. checking $e(P, Q) \cdot e(G, G \cdot 5) = 1$ is <em>really</em> checking that $p \cdot q + 5 = 0$). And going up to quadratic is enough to let us work with deterministic threshold signatures, quadratic arithmetic programs and all that other good stuff.</p>
@@ -37,11 +37,11 @@
 <p>$5 \cdot 2 = 10$ % $7 = 3$</p>
 <p>If you play around with this kind of math, you’ll notice that it’s perfectly consistent and satisfies all of the usual rules. The last two examples above show how $(a / b) \cdot b = a$; you can also see that $(a + b) + c = a + (b + c), (a + b) \cdot c = a \cdot c + b \cdot c$, and all the other high school algebraic identities you know and love continue to hold true as well. In elliptic curves in reality, the points and equations are usually computed in prime fields.</p>
 <p>Now, let’s talk about <strong>extension fields</strong>. You have probably already seen an extension field before; the most common example that you encounter in math textbooks is the field of complex numbers, where the field of real numbers is “extended” with the additional element $\sqrt{-1} = i$. Basically, extension fields work by taking an existing field, then “inventing” a new element and defining the relationship between that element and existing elements (in this case, $i^2 + 1 = 0$), making sure that this equation does not hold true for any number that is in the original field, and looking at the set of all linear combinations of elements of the original field and the new element that you have just created.</p>
-<p><br></p>
-<center>
-<img src="https://cdn-images-1.medium.com/max/2000/1*qDOPI299SKvZuzeNnik4JA.png" class="padded" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" data-original-src="https://cdn-images-1.medium.com/max/2000/1*qDOPI299SKvZuzeNnik4JA.png" src="/images/_remote/db4421a9d35b04b4f4b7c265.png"/></p>
+</div>
+<p><br/></p>
 <p>We can do extensions of prime fields too; for example, we can extend the prime field $\bmod 7$ that we described above with $i$, and then we can do:</p>
 <p>$(2 + 3i) + (4 + 2i) = 6 + 5i$</p>
 <p>$(5 + 2i) + 3 = 1 + 2i$</p>
@@ -101,11 +101,11 @@
 <p>Now, consider a “line function”:</p>
 <p>$ax + by + c = 0$</p>
 <p>Where $a$, $b$ and $c$ are carefully chosen so that the line passes through points $P$ and $Q$. Because of how elliptic curve addition works (see the diagram at the top), this also means that it passes through $-P-Q$. And it goes up to infinity dependent on both $x$ and $y$, so the divisor becomes $[P]+ [Q] + [-P-Q] - 3 \cdot [O]$.</p>
-<p><br></p>
-<center>
-<img src="https://cdn-images-1.medium.com/max/2000/1*alHa7VxwcLoJk4C_YU9Iog.png" class="padded" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" data-original-src="https://cdn-images-1.medium.com/max/2000/1*alHa7VxwcLoJk4C_YU9Iog.png" src="/images/_remote/22b2f9d609b6352632033b39.png"/></p>
+</div>
+<p><br/></p>
 <p>We know that every “rational function” (ie. a function defined only using a finite number of $+, -, \cdot$ and $/$ operations on the coordinates of the point) uniquely corresponds to some divisor, up to multiplication by a constant (ie. if two functions $F$ and $G$ have the same divisor, then $F = G \cdot k$ for some constant $k$).</p>
 <p>For any two functions $F$ and $G$, the divisor of $F \cdot G$ is equal to the divisor of $F$ plus the divisor of $G$ (in math textbooks, you’ll see $(F \cdot G) = (F) + (G)$), so for example if $f(x, y) = P_x - x$, then $(f^3) = 3 \cdot [P] + 3 \cdot [-P] - 6 \cdot [O]$; $P$ and $-P$ are “triple-counted” to account for the fact that $f^3$ approaches $0$ at those points “three times as quickly” in a certain mathematical sense.</p>
 <p>Note that there is a theorem that states that if you “remove the square brackets” from a divisor of a function, the points must add up to $O ([P] + [Q] + [-P-Q] - 3 \cdot [O]$ clearly fits, as $P + Q - P - Q - 3 \cdot O = O)$, and any divisor that has this property is the divisor of a function.</p>

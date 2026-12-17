@@ -1,16 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prediction Markets: Tales from the Election — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Prediction Markets: Tales from the Election</h1><div class="meta-row"><span class="pill">2021-02-18</span><span class="pill">5209 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/02/18/election.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/election.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Ethereum protocol</span><span class="tag theme">Economics and public goods</span><span class="tag theme">Philosophy and politics</span><span class="tag">General</span><span class="tag">Economics</span><span class="tag">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Jeff Coleman, Karl Floersch and Robin Hanson for critical feedback and review.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prediction Markets: Tales from the Election — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Prediction Markets: Tales from the Election</h1><div class="meta-row"><span class="pill">2021-02-18</span><span class="pill">5209 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/02/18/election.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/election.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Economics</span><span class="tag theme">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Jeff Coleman, Karl Floersch and Robin Hanson for critical feedback and review.</em></p>
 <p><em>Trigger warning: I express some political opinions.</em></p>
-<p><br></p>
+<p><br/></p>
 <p>Prediction markets are a subject that has interested me for many years. The idea of allowing anyone in the public to make bets about future events, and using the odds at which these bets are made as a <a href="https://nakamoto.com/credible-neutrality/">credibly</a> <a href="https://www.overcomingbias.com/2013/01/hail-scott.html">neutral</a> source of predicted probabilities of these events, is a fascinating application of mechanism design. Closely related ideas, like <a href="https://blog.ethereum.org/2014/08/21/introduction-futarchy/">futarchy</a>, have always interested me as innovative tools that could improve governance and decision-making. And as <a href="https://augur2.eth.link/">Augur</a> and <a href="https://omen.eth.link/">Omen</a>, and more recently <a href="https://polymarket.com/">PolyMarket</a>, have shown, prediction markets are a fascinating application of blockchains (in all three cases, Ethereum) as well.</p>
 <p>And the 2020 US presidential election, it seems like prediction markets are finally entering the limelight, with blockchain-based markets in particular growing from near-zero in 2016 to <a href="https://www.theblockcrypto.com/linked/83520/u-s-2020-election-boosts-use-of-decentralized-prediction-markets">millions of dollars of volume in 2020</a>. As someone who is closely interested in seeing Ethereum applications cross the chasm into widespread adoption, this of course aroused my interest. At first, I was inclined to simply watch, and not participate myself: I am not an expert on US electoral politics, so why should I expect my opinion to be more correct than that of everyone else who was already trading? But in my Twitter-sphere, I saw more and more arguments from Very Smart People whom I respected arguing that the markets <em>were</em> in fact being irrational and I <em>should</em> participate and bet against them if I can. Eventually, I was convinced.</p>
 <p>I decided to make an experiment on the blockchain that I helped to create: I bought $2,000 worth of NTRUMP (tokens that pay $1 if Trump loses) on Augur. Little did I know then that my position would eventually increase to $308,249, earning me a profit of over $56,803, and that I would make all of these remaining bets, against willing counterparties, <em>after Trump had already lost the election</em>. What would transpire over the next two months would prove to be a fascinating case study in social psychology, expertise, arbitrage, and the limits of market efficiency, with important ramifications to anyone who is deeply interested in the possibilities of economic institution design.</p>
 <h2>Before the Election</h2>
-<p><br></p>
-<center>
-<img src="../images/election-files/neoliberal.png" class="padded" />
-<br>
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" src="/images/election-files/neoliberal.png"/>
+<br/></p>
+</div>
+<p><br/></p>
 <p>My first bet on this election was actually not on a blockchain at all. When <a href="https://en.wikipedia.org/wiki/Kanye_West_2020_presidential_campaign">Kanye announced his presidential bid</a> in July, a political theorist whom I ordinarily quite respect for his high-quality and original thinking immediately claimed on Twitter that he was confident that this would split the anti-Trump vote and lead to a Trump victory. I remember thinking at the time that this particular opinion of his was over-confident, perhaps even a result of over-internalizing the heuristic that if a viewpoint seems clever and contrarian then it is likely to be correct. So <a href="https://marginalrevolution.com/marginalrevolution/2012/11/a-bet-is-a-tax-on-bullshit.html">of course</a> I offered to make a $200 bet, myself betting the boring conventional pro-Biden view, and he honorably accepted.</p>
 <p>The election came up again on my radar in September, and this time it was the prediction markets that caught my attention. The markets gave Trump a nearly 50% chance of winning, but I saw many Very Smart People in my Twitter-sphere whom I respected pointing out that this number seemed far too high. This of course led to the familiar "efficient markets debate": if you can buy a token that gives you $1 if Trump loses for $0.52, and Trump's actual chance of losing is much higher, why wouldn't people just come in and buy the token until the price rises more? And if nobody has done this, who are you to think that you're smarter than everyone else?</p>
 <p>Ne0liberal's <a href="https://threader.app/thread/1323549077829799937">Twitter thread just before Election Day</a> does an excellent job summarizing his case against prediction markets being accurate at that time. In short, the (non-blockchain) prediction markets that most people used at least prior to 2020 have all sorts of restrictions that make it difficult for people to participate with more than a small amount of cash. As a result, if a very smart individual or a professional organization saw a probability that they believed was wrong, they would only have a very limited ability to push the price in the direction that they believe to be correct.</p>
@@ -20,24 +20,28 @@
 <li>High fees (eg. a 5% withdrawal fee on PredictIt)</li>
 </ul>
 <p>And this is where I <a href="https://twitter.com/VitalikButerin/status/1301313579203715073">pushed back against ne0liberal in September</a>: although the stodgy old-world centralized prediction markets may have low limits and high fees, the crypto markets do not! On Augur or Omen, there's no limit to how much someone can buy or sell if they think the price of some outcome token is too low or too high. And the blockchain-based prediction markets were following the same prices as PredictIt. If the markets really were over-estimating Trump because high fees and low trading limits were preventing the more cool-headed traders from outbidding the overly optimistic ones, then why would blockchain-based markets, which don't have those issues, show the same prices?</p>
-<p><br></p>
-<center>
-<table class="transparent centered"><tr>
-<td>PredictIt</td><td>Augur</td>
-</tr><tr>
-<td><img src="../images/election-files/predictit_prices.png" /></td>
-<td><img src="../images/election-files/augur_prices.png" /></td>
-</tr></table>
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<table class="transparent centered">
+<tr>
+<td>PredictIt</td>
+<p><td markdown="1">Augur</td></p>
+</tr>
+<tr>
+<td><img src="/images/election-files/predictit_prices.png"/></td>
+<td><img src="/images/election-files/augur_prices.png"/></td>
+</tr>
+</table>
+</div>
+<p><br/></p>
 <p>The main response my Twitter friends gave to this was that blockchain-based markets are highly niche, and very few people, particularly very few people who know much about politics, have easy access to cryptocurrency. That seemed plausible, but I was not <em>too</em> confident in that argument. And so I bet $2,000 against Trump and went no further.</p>
 <h2>The Election</h2>
 <p>Then the election happened. After an initial scare where Trump at first won more seats than we expected, Biden turned out to be the eventual winner. Whether or not the election itself validated or refuted the efficiency of prediction markets is a topic that, as far as I can tell, is quite open to interpretation. On the one hand, by a standard <a href="https://arbital.com/p/bayes_rule_guide/">Bayes rule</a> application, I should decrease my confidence of prediction markets, at least relative to Nate Silver. Prediction markets gave a 60% chance of Biden winning, Nate Silver gave a <a href="https://projects.fivethirtyeight.com/2020-election-forecast/">90% chance of Biden winning</a>. Since Biden in fact won, this is one piece of evidence that I live in a world where Nate gives the more correct answers.</p>
 <p>But on the other hand, you can make a case that the prediction markets bettter estimated the <em>margin</em> of victory. The median of Nate's probability distribution was somewhere around 370 of 538 electoral college votes going to Biden:</p>
-<center>
-<img src="../images/election-files/nate_biden.png" />
-</center>
-<p><br></p>
+<div class="source-center">
+<p><img src="/images/election-files/nate_biden.png"/></p>
+</div>
+<p><br/></p>
 <p>The Trump markets didn't give a probability distribution, but if you <em>had to</em> guess a probability distribution from the statistic "40% chance Trump will win", you would probably give one with a median somewhere around 300 EC votes for Biden. The actual result: 306. So the net score for prediction markets vs Nate seems to me, on reflection, ambiguous.</p>
 <h2>After the election</h2>
 <p>But what I could not have imagined at the time was that the election itself was just the beginning. A few days after the election, Biden was declared the winner by various major organizations and even a few foreign governments. Trump mounted various legal challenges to the election results, as was expected, but each of these challenges <a href="https://www.ft.com/content/20b114b5-5419-493b-9923-a918a2527931">quickly failed</a>. But for over a month, <em>the price of the NTRUMP tokens stayed at 85 cents</em>!</p>
@@ -54,11 +58,11 @@
 <p>There was also another problem: I did not have any DAI. I had ETH, and I could have sold my ETH to get DAI, but I did not want to sacrifice my ETH exposure; it would have been a shame if I earned $50,000 betting against Trump but simultaneously lost $500,000 missing out on ETH price changes. So I decided to keep my ETH price exposure the same by opening up a collateralized debt position (CDP, now also called a "<a href="https://community-development.makerdao.com/en/learn/vaults/">vault</a>") on MakerDAO.</p>
 <p>A CDP is how all DAI is generated: users deposit their ETH into a smart contract, and are allowed to withdraw an amount of newly-generated DAI up to 2/3 of the value of ETH that they put in. They can get their ETH back by sending back the same amount of DAI that they withdrew plus an extra interest fee (currently 3.5%). If the value of the ETH collateral that you deposited drops to less than 150% the value of the DAI you withdrew, anyone can come in and "<a href="https://community-development.makerdao.com/en/learn/vaults/liquidation/">liquidate</a>" the vault, forcibly selling the ETH to buy back the DAI and charging you a high penalty. Hence, it's a good idea to have a high collateralization ratio in case of sudden price movements; I had over $3 worth of ETH in my CDP for every $1 that I withdrew.</p>
 <p>Recapping the above, here's the pipeline in diagram form:</p>
-<p><br></p>
-<center>
-<img src="../images/election-files/pipeline.png" class="padded" />
-</center>
-<p><br><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" src="/images/election-files/pipeline.png"/></p>
+</div>
+<p><br/><br/></p>
 <p>I did this many times; the slippage on Catnip meant that I could normally make trades only up to about $5,000 to $10,000 at a time without prices becoming too unfavorable (when I had skipped Foundry and bought NTRUMP with DAI directly, the limit was closer to $1,000). And after two months, I had accumulated over 367,000 NTRUMP.</p>
 <h2>Why not everyone else?</h2>
 <p>Before I went in, I had four main hypotheses about why so few others were buying up dollars for 85 cents:</p>
@@ -75,11 +79,11 @@
 <p>A further argument against fear of smart contract exploits, of course, is the fact that in every crypto application <em>except</em> prediction markets (eg. Compound, the various yield farming schemes) people are surprisingly blasé about smart contract risks. If people are willing to put their money into all sorts of risky and untested schemes even for a promise of mere 5-8% annual gains, why would they suddenly become over-cautious here?</p>
 <h3>Capital costs</h3>
 <p>Capital costs - the inconvenience and opportunity cost of locking up large amounts of money - are a challenge that I have come to appreciate much more than I did before. Just looking at the Augur side of things, I needed to lock up 308,249 DAI for an average of about two months to make a $56,803 profit. This works out to about a 175% annualized interest rate; so far, quite a good deal, even compared to the various yield farming crazes of the summer of 2020. But this becomes worse when you take into account what I needed to do on MakerDAO. Because I wanted to keep my exposure to ETH the same, I needed to get my DAI through a CDP, and safely using a CDP required a collateral ratio of over 3x. Hence, the total amount of capital I <em>actually</em> needed to lock up was somewhere around a million dollars.</p>
-<p><br></p>
-<center>
-<img src="../images/election-files/winnings.png" style="width:50%" class="padded" /><br>
-</center>
-<p><br><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" src="/images/election-files/winnings.png" style="width:50%"/><br/></p>
+</div>
+<p><br/><br/></p>
 <p>Now, the interest rates are looking less favorable. And if you add to that the possibility, however remote, that a smart contract hack, or a truly unprecedented political event, actually <em>will</em> happen, it looks less favorable still.</p>
 <p>But even still, assuming a 3x lockup and a 3% chance of Augur breaking (I had bought ITRUMP to cover the possibility that it breaks in the "invalid" direction, so I needed only worry about the risk of breaks in the "yes" direction or the the funds being stolen outright), that works out to a risk-neutral rate of about 35%, and even lower once you take real human beings' views on risk into account. The deal is still very attractive, but on the other hand, it now looks very understandable that such numbers are unimpressive to people who live and breathe cryptocurrency with its frequent 100x ups and downs.</p>
 <p>Trump <em>supporters</em>, on the other hand, faced none of these challenges: they cancelled out my $308,249 bet by throwing in a mere $60,000 (my winnings are less than this because of fees). When probabilities are close to 0 or 1, as is the case here, the game is <em>very</em> lopsided in favor of those who are trying to push the probability away from the extreme value. And this explains not just Trump; it's also the reason why all sorts of popular-among-a-niche candidates with no real chance of victory frequently get winning probabilities as high as 5%.</p>
@@ -91,12 +95,12 @@
 <p>Eliezer Yudkowsky spends the second half of his excellent book <a href="https://equilibriabook.com/">Inadequate Equilibria</a> making this case, arguing that too many people overuse "modest epistemology", and we should be much more willing to act on the results of our reasoning, even when the result suggests that the great majority of the population is irrational or lazy or wrong about something. When I read those sections for the first time, I was unconvinced; it seemed like Eliezer was simply being overly arrogant. But having gone through this experience, I have come to see some wisdom in his position.</p>
 <p>This was not my first time seeing the virtues of trusting one's own reasoning first hand. When I had originally started working on Ethereum, I was at first beset by fear that there must be some very good reason the project was doomed to fail. A fully programmable smart-contract-capable blockchain, I reasoned, was clearly such a great improvement over what came before, that surely many other people must have thought of it before I did. And so I fully expected that, as soon as I publish the idea, many very smart cryptographers would tell me the very good reasons why something like Ethereum was fundamentally impossible. And yet, no one ever did.</p>
 <p>Of course, not everyone suffers from excessive modesty. Many of the people making predictions <em>in favor</em> of Trump winning the election were arguably fooled by their own excessive contrarianism. Ethereum benefited from my youthful suppression of my own modesty and fears, but there are plenty of other projects that could have benefited from more intellectual humility and avoided failures.</p>
-<p><br></p>
-<center>
-<img src="../images/election-files/q.jpg" style="width:50%"/><br><br>
-<i>Not a sufferer of excessive modesty.</i>
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img src="/images/election-files/q.jpg" style="width:50%"/><br/><br/>
+<i>Not a sufferer of excessive modesty.</i></p>
+</div>
+<p><br/></p>
 <p>But nevertheless it seems to me more true than ever that, as goes the <a href="https://en.wikipedia.org/wiki/The_Second_Coming_(poem)">famous Yeats quote</a>, "the best lack all conviction, while the worst are full of passionate intensity." Whatever the faults of overconfidence or contrarianism sometimes may be, it seems clear to me that spreading a society-wide message that the solution is to simply trust the existing outputs of society, whether those come in the form of academic institutions, media, governments or markets, is <em>not</em> the solution. All of these institutions can only work precisely because of the presence of individuals who think that they do not work, or who at least think that they can be wrong at least some of the time.</p>
 <h2>Lessons for futarchy</h2>
 <p>Seeing the importance of capital costs and their interplay with risks first hand is also important evidence for judging systems like <a href="https://blog.ethereum.org/2014/08/21/introduction-futarchy/"><strong>futarchy</strong></a>. Futarchy, and "decision markets" more generally are an important and potentially very socially useful application of prediction markets. There is not much social value in having slightly more accurate predictions of who will be the next president. But there <em>is</em> a lot of social value in having <strong>conditional predictions</strong>: <em>if we do A, what's the chance it will lead to some good thing X, and if we do B instead what are the chances then</em>? Conditional predictions are important because they do not just satisfy our curiosity; they can also help us make decisions.</p>
@@ -136,11 +140,11 @@
 <h3>Markets as natural selection</h3>
 <p>First, these events have given me a new perspective on how market efficiency and rationality might actually come about. Too often, proponents of market efficiency theories claim that market efficiency results because most participants are rational (or at least the rationals outweigh any coherent group of deluded people), and this is true as an axiom. But instead, we could take an <em>evolutionary</em> perspective on what is going on.</p>
 <p>Crypto is a young ecosystem. It is an ecosystem that is still quite disconnected from the mainstream, Elon's recent tweets notwithstanding, and that does not yet have much expertise in the minutiae of electoral politics. Those who <em>are</em> experts in electoral politics have a hard time getting into crypto, and crypto has a large presence of not-always-correct forms of contrarianism especially when it comes to politics. But what happened this year is that within the crypto space, prediction market users who correctly expected Biden to win got an 18% increase to their capital, and prediction market users who incorrectly expected Trump to win got a 100% decrease to their capital (or at least the portion they put into the bet).</p>
-<p><br></p>
-<center>
-<img src="../images/election-files/chartovertime.png" class="padded" /><br>
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" src="/images/election-files/chartovertime.png"/><br/></p>
+</div>
+<p><br/></p>
 <p>Thus, there is a <em>selection pressure</em> in favor of the type of people who make bets that turn out to be correct. After ten rounds of this, good predictors will have more capital to bet with, and bad predictors will have less capital to bet with. This does <em>not</em> rely on anyone "getting wiser" or "learning their lesson" or any other assumption about humans' capacity to reason and learn. It is simply a result of selection dynamics that over time, participants that are good at making correct guesses will come to dominate the ecosystem.</p>
 <p>Note that prediction markets fare better than stock markets in this regard: the "nouveau riche" of stock markets often arise from getting lucky on a single thousandfold gain, adding a lot of noise to the signal, but in prediction markets, prices are bounded between 0 and 1, limiting the impact of any one single event.</p>
 <h3>Better participants and better technology</h3>

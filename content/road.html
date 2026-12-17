@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The roads not taken — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>The roads not taken</h1><div class="meta-row"><span class="pill">2022-03-29</span><span class="pill">3128 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/03/29/road.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/road.md">GitHub source</a></div><div><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Ethereum protocol</span><span class="tag">General</span><span class="tag">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>The Ethereum protocol development community has made a lot of decisions in the early stages of Ethereum that have had a large impact on the project's trajectory. In some cases, Ethereum developers made conscious decisions to improve in some place where we thought that Bitcoin erred. In other places, we were creating something new entirely, and we simply had to come up with <em>something</em> to fill in a blank - but there were many somethings to choose from. And in still other places, we had a tradeoff between something more complex and something simpler. Sometimes, we chose the simpler thing, but sometimes, we chose the more complex thing too.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The roads not taken — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>The roads not taken</h1><div class="meta-row"><span class="pill">2022-03-29</span><span class="pill">3128 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/03/29/road.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/road.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>The Ethereum protocol development community has made a lot of decisions in the early stages of Ethereum that have had a large impact on the project's trajectory. In some cases, Ethereum developers made conscious decisions to improve in some place where we thought that Bitcoin erred. In other places, we were creating something new entirely, and we simply had to come up with <em>something</em> to fill in a blank - but there were many somethings to choose from. And in still other places, we had a tradeoff between something more complex and something simpler. Sometimes, we chose the simpler thing, but sometimes, we chose the more complex thing too.</p>
 <p>This post will look at some of these forks-in-the-road as I remember them. Many of these features were seriously discussed within core development circles; others were barely considered at all but perhaps really should have been. But even still, it's worth looking at what a different Ethereum might have looked like, and what we can learn from this going forward.</p>
 <h2>Should we have gone with a much simpler version of proof of stake?</h2>
 <p>The <a href="https://arxiv.org/abs/2003.03052">Gasper</a> proof of stake that Ethereum is very soon going to merge to is a complex system, but a very powerful system. Some of its properties include:</p>
@@ -9,35 +9,34 @@
 <li><strong>Support for very high validator count</strong> - unlike most other chains with the above features, the Ethereum beacon chain supports <em>hundreds of thousands</em> of validators (eg. Tendermint offers even faster finality than Ethereum, but it <a href="https://forum.cosmos.network/t/performance-of-tendermint-in-case-of-large-number-of-nodes/3442/2">only supports a few hundred</a> validators)</li>
 </ul>
 <p>But making a system that has these properties is <em>hard</em>. It took <a href="https://twitter.com/vitalikbuterin/status/1029900695925706753">years of research</a>, years of <a href="https://github.com/ethereum/research/tree/master/casper4">failed</a> <a href="https://github.com/ethereum/casper/blob/master/casper/contracts/simple_casper.v.py">experiments</a>, and generally took a huge amount of effort. And the final output was pretty complex.</p>
-<center><br><a href="https://arxiv.org/pdf/1710.09437.pdf">
-
-![](../images/road/image1.png){.padded}
-
-</a></center>
-<p><br></p>
+<div class="source-center">
+<p><br/><a href="https://arxiv.org/pdf/1710.09437.pdf"></a></p>
+<p><img alt="" class="padded" src="/images/road/image1.png"/></p>
+<p></p>
+</div>
+<p><br/></p>
 <p>If our researchers did not have to worry so much about consensus and had more brain cycles to spare, then maybe, just maybe, <a href="../index.html#rollup">rollups</a> could have been invented in 2016. This brings us to a question: <strong>should we really have had such high standards for our proof of stake, when even a much simpler and weaker version of proof of stake would have been a large improvement over the proof of work status quo?</strong></p>
 <p>Many have the misconception that proof of stake is <a href="https://www.lynalden.com/proof-of-stake/">inherently complex</a>, but in reality there are plenty of proof of stake algorithms that are almost as simple as Nakamoto PoW. <a href="https://nxtdocs.jelurida.com/Nxt_Whitepaper#:~:text=Nxt%20is%20a%20100%25%20proof,called%20nothing%20at%20stake%20attacks.">NXT proof of stake</a> existed since 2013 and would have been a natural candidate; it had issues but those issues could easily have been patched, and we could have had a reasonably well-working proof of stake from 2017, or even from the beginning. The reason why Gasper is more complex than these algorithms is simply that it <em>tries to accomplish much more than they do</em>. But if we had been more modest at the beginning, we could have focused on achieving a more limited set of objectives first.</p>
 <p>Proof of stake from the beginning would in my opinion have been a mistake; PoW was helpful in expanding the initial <a href="https://etherscan.io/stat/supply">issuance distribution</a> and making Ethereum accessible, as well as encouraging a hobbyist community. But switching to a simpler proof of stake in 2017, or even 2020, could have led to much less environmental damage (and anti-crypto mentality as a result of environmental damage) and a lot more research talent being free to think about scaling. Would we have had to spend a lot of resources on making a better proof of stake eventually? Yes. But it's increasingly looking like we'll <a href="https://notes.ethereum.org/@vbuterin/single_slot_finality">end up doing that anyway</a>.</p>
 <h2>The de-complexification of sharding</h2>
 <p>Ethereum sharding has been on a very consistent trajectory of becoming less and less complex since the ideas started being <a href="https://blog.ethereum.org/2014/09/17/scalability-part-1-building-top/">worked on in 2014</a>. First, we had complex sharding with built-in execution and cross-shard transactions. Then, we simplified the protocol by moving more responsibilities to the user (eg. in a cross-shard transaction, the user would have to separately pay for gas on both shards). Then, we switched to the <a href="https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698">rollup-centric roadmap</a> where, from the protocol's point of view, shards are just blobs of data. Finally, with <a href="https://www.youtube.com/watch?v=e9oudTr5BE4">danksharding</a>, the shard fee markets are merged into one, and the final design just looks like a non-sharded chain but where some data availability sampling magic happens behind the scenes to make sharded verification happen.</p>
-<p><br><table class="transparent centered"><tr></p>
+<p><br/><table class="transparent centered" markdown="1"><tr markdown="1"></tr></table></p>
 <td>
-<img src="../images/road/sharding2015.png" style="width:330px" />
-
+<img src="/images/road/sharding2015.png" style="width:330px"/>
 </td>
 <td>
-
-<img src="../images/road/sharding2022.png" style="width:330px" />
-
+<img src="/images/road/sharding2022.png" style="width:330px"/>
 </td>
-</tr>
+
 <tr>
-
-<td><center><b>Sharding in 2015</b></center></td>
-<td><center><b>Sharding in 2022</b></center></td>
-
+<td>
+<div class="source-center"><b>Sharding in 2015</b></div>
+</td>
+<td>
+<div class="source-center"><b>Sharding in 2022</b></div>
+</td>
 </tr>
-<p></table><br></p>
+<p><br/></p>
 <p>But what if we had gone the opposite path? Well, there actually are Ethereum researchers who <a href="https://www.youtube.com/watch?v=lC-CNzWllKA">heavily explored</a> a much more sophisticated sharding system: shards would be chains, there would be fork choice rules where child chains depend on parent chains, cross-shard messages would get routed by the protocol, validators would be rotated between shards, and even applications would get automatically load-balanced between shards!</p>
 <p>The problem with that approach: those forms of sharding are largely just ideas and mathematical models, whereas Danksharding is a complete and almost-ready-for-implementation <a href="https://github.com/ethereum/consensus-specs#sharding">spec</a>. Hence, given Ethereum's circumstances and constraints, the simplification and de-ambitionization of sharding was, in my opinion, absolutely the right move. That said, the more ambitious research also has a very important role to play: it identifies promising research directions, even the very complex ideas often have "reasonably simple" versions of those ideas that still provide a lot of benefits, and there's a good chance that it will significantly influence Ethereum's protocol development (or even layer-2 protocols) over the years to come.</p>
 <h2>More or less features in the EVM?</h2>
@@ -78,12 +77,9 @@
 <p>Hence, there probably was never a viable path for the EVM that's <em>radically</em> different from what we have today, though there are lots of smaller details (jumps, 64 vs 256 bit, etc) that could have led to much better outcomes if they were done differently.</p>
 <h2>Should the ETH supply have been distributed differently?</h2>
 <p>The current ETH supply is approximately represented by this <a href="https://etherscan.io/stat/supply">chart from Etherscan</a>:</p>
-<center>
-
-![](../images/road/supplychart.png){.padded}
-
-</center>
-
+<div class="source-center">
+<p><img alt="" class="padded" src="/images/road/supplychart.png"/></p>
+</div>
 <p>About half of the ETH that exists today was sold in an open public <a href="https://blog.ethereum.org/2014/07/22/launching-the-ether-sale/">ether sale</a>, where anyone could send BTC to a standardized bitcoin address, and the initial ETH supply distribution was computed by an <a href="https://github.com/ethereum/genesis_block_generator/blob/master/mk_genesis_block.py">open-source script</a> that scans the Bitcoin blockchain for transactions going to that address. Most of the remainder was mined. The slice at the bottom, the 12M ETH marked "other", was the "premine" - a piece distributed between the Ethereum Foundation and ~100 early contributors to the Ethereum protocol.</p>
 <p>There are two main criticisms of this process:</p>
 <ul>

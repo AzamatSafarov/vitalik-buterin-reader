@@ -1,0 +1,6078 @@
+{
+  "base": "https://vitalik-buterin-reader.vercel.app",
+  "source_commit": "26c517aed3072fe6f179a0f06c9e44b7ef1a3ba5",
+  "posts": 176,
+  "source_bytes_identical": true,
+  "article_render_text_matches": true,
+  "image_references": 1167,
+  "unique_image_assets": 1052,
+  "unresolved_image_references": 9,
+  "broken": [],
+  "page_errors": [],
+  "rows": [
+    {
+      "slug": "the_cryptographic_world_computer",
+      "images": [
+        {
+          "src": "/images/_embedded/2d9ff1a02a2fb70b25221eecb64e9064a4b8dcdd5b1a26111bda4d545df5bf83.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ac9c20f70bb04044686f210da09b79e0f97b49a6182f59202f7c9ce56be267f0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/de55b8e895092f2875f0576f59dd83eed905c1ac4128d194abed2d4cf5aa58cb.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/52739caf93c226030d26aff01388d94c9504776ae441b358076a98b9b421112c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/79efd63f5bbeb435118dc62ea70c3aac7bc98a1328b861d310c091d0f541de60.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/51633e3350ea3200fa79a2d0137a027fbfe47420f14a1ed3873d60259ada16d8.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 3,
+      "missing_sources": 0
+    },
+    {
+      "slug": "obfuscation_part_iii_local_mixing",
+      "images": [
+        {
+          "src": "/images/_embedded/8c5fdbaafd194f162b0a6f1a9b92d324f2a5bb2a91ba87bedfd15943acc6ed74.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/6a2b1efb43ad8339a5b45659dcb568e90cf7118e5904f94a7f08b4f9baf47887.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/3c42d44f4ec2bccd3e18e233e0dc98e4fab0b3228d6daff259032121403212bd.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/efe012bdb799a72f0150d5f7dea9631129e1aac73ded66f959037cb0f8ff4fc3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/61bf982e5e4d4588d1039d9e002acd9d0924562bfdaa9bbcbe72cb9a96107893.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e2adddb2a20c58730d357195b63a0fc132f9d7e1fd5632dc71670defb74cc049.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/3e385514b70aa166c02d5856754bb5795164f1baa9074df8ab70fb2736484534.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/189aa363b13b13078a9fcb59ef39daf3e29f45aa57544800666bb02143d94b60.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ad89748dc93ed507a0576e130c2513c05f433576e195551751f13fe679c515d1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d35791bad3de0c878d86eccc98b753cca44029c77e883cb767e151cdcaaf8d50.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d0b70fef9e7c78a82b3e35822da64b7b41e176c8d54804bcd854085c47d811ac.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/58d52235d687b77feae65e6630e28bda5ffd8bac4020e5c972af2b9b4a7773f4.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/587893756108540ebb6a52da3ed83a058be892c02163b0dac670ba36cdae8719.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/833068079eed5748b83947267b54b8ea5ad5d241dcd2b88a7ef897a45d36ca45.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 14,
+      "svg_count": 10,
+      "missing_sources": 0
+    },
+    {
+      "slug": "obfuscation_part_ii_diamond_io",
+      "images": [
+        {
+          "src": "/images/_embedded/89beefb36549e9b64c3fcf059e3039a0f0358abc88516afc90e028b69605c78b.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 14,
+      "missing_sources": 0
+    },
+    {
+      "slug": "obfuscation1",
+      "images": [
+        {
+          "src": "/images/_embedded/c751b1c0d499101f7daf042fc6a844dff912d820e900446d4377f1868cfc5c21.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f5b6b22579866d6de01c697649e233a8f4c7ab1a7ad21164b812b813195a570b.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/416fd0b1c8e2fc3ef3ae903d24e1fcc19bf7f54102c909a04cda6bd1bdc5393d.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/88bbc5e4205960d152181a4dce35e2afddd993771d2b364770e8641a616bd99c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/939c1b9cc4c9af784706bf65b36bab21ef3f6714c3f1f583babfbaf889e8ce59.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/89cdb4da5d3706be8be7546a2885df28488c378c63fd99d6daaab72b384bd588.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/1315f3792965e41284b5a2983a63f6bed14d7d243f314e0f01703896a8c3425e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/46e9dd2936e2cc7c11c9c9dcc93e9ae08c30f56ac6effb776388e2069942bf2e.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f959c38e29732970f742e8aaadc536e68f68237071db3dec6168b3e105c005d5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d4a4e60ef12a16d77dd7db3347dd4374f3f16d4400a14dd63e0524e3c740e9ae.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 19,
+      "missing_sources": 0
+    },
+    {
+      "slug": "fv",
+      "images": [
+        {
+          "src": "/images/_embedded/435539cda8f25989f2e12a942151ed0b48f420fe27b5cc31332ddb7f63320a79.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/57ab266c38a52d5cfcc372edee6440004d829ade7deb50900fb983dda5c713d6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/aa1fd23848fbf198e41ee03e0cc8bc3ad100fddb0ffed68ea3b6704caef65264.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/3104ae278b6d668fdb744fd24fe8de407a4d593538564e0af7961894ac087ad0.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 1,
+      "missing_sources": 0
+    },
+    {
+      "slug": "secure_llms",
+      "images": [
+        {
+          "src": "/images/_embedded/1518065eaaa674f6266e6feb9ec1f450bdff5c89f11d4a9aed2942db69118e9d.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e929789c139a50f02224884121d24f67e4e32bf913a8685f2a14b033ecc83938.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/c6b0215eeb6ba43ca97a6ee27d4f60f5bc937917334fbdd6981f8fcfacc79dd3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/aad221a18aaabd320d24439f661b49506b50f6afd96446e6bed360d355d72360.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/cbe431b0036833d941d4cc859a51fa814943318bb76bde5742aec648247943d9.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/eefecbb927a185df4ed1383aac64d2e578a27f4e39e5da7574053c325a4c5fb8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/52a77e58ca19856ef3b36aac7fe53bb314cf3254a2ec00ca7648850f7139a063.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e54bbb28648a932dbc00bfe920a3e812e51e248afe3120dd34109d7508aed01a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/9487d1d6f136de59b6b595ecb95ae03d4b89dd99fa91eec937df49112314eaf7.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "balance_of_power",
+      "images": [
+        {
+          "src": "/images/_embedded/affd388bb57bbc724a3c0b4e2e349724544181e97c64f0ba35c5b103f6a25b71.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/57d394bf89567c07de6d0f44bb60511ab941b89ca1c1f8d103c4e6da42d0f49c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d8f69cd48c28c4773607b4aad47871f172b0d338a9e60aca0e584a044fe87b25.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/7d58f2fd83846b0a9d38e5b0233e9de4b864df62dfb79de8e4e49339e52e2650.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/312f8402ce29608d393bb712632deecdacf8f5097d855370602fafad9a1d303f.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/2022c4f7a4faffa798531e61565b40590a805eb6cc66b0f9bc16812d6ee3ee9c.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/0a2a84f7f0a9d16eaf7bc09a57d505a30e347fff52a22483a65e1d2f1add76df.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/630e3e401c8e6ee82a2c234266ce1d9916fa04d12c1026904d0eccca55f691bc.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/aa9ad92b9a2a23e928a331a48036ebd41cf8cd3239474ee539fa8e698085bf74.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "societies",
+      "images": [
+        {
+          "src": "/images/_embedded/86decf2c39f6be65db7bb047f89cf6520a0c46bc08c0c8104c6f14248e5b8080.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/c615f3dacb17337dcf60d404d2fb0b67cd2a803d042df32313088f8a3c516e66.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/157f1a68979b0cc07aff9421c3f5b07e8b47ab7715772798101c2e08aa40f07c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/fe3729c780944862eb8326571813c92d008b6683ba0d157734c85531b7ef625c.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/2cf3315981451a500f3b7522934ac72cf5f7a0e347780e7b9c497681938b990b.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/2a21ff0e966a7d7ee4e8a2ea1d572798ce2ff8ef016146db171d865995c0365a.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/fdf7ca478f8ed49be7bba97e923efb4f1e655ce3139174cc47afe2ad8a1cf7d7.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b8b5b8da9bf1225caf084cea19e427328b5e615400bead3357450545c6a8bf99.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f0806cedf6b9144e57895f7df68aa91c9befb67395fa031c5d332351236d71d0.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e706e6d640e49e4c21ef50278b8a6b8806b823621a5d9ec3366816a173cb975b.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/195365a49b8cf1718c0154b40fd57d7051cef19ef09b083521590c22104b31bf.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/25edc005ef7851e4e6d7d7ac56c781e0505df337b6a2a5ef3edd9c395fd05e45.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b2c9f01440cbd8a720b96cd268bdf483d95b37cea535a8408be389557126c8c0.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/5ce6362d27335174dac423b67ba776166b500e00b812df609efdfca0e8e10b6d.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/3c58004adf5680ad47d3d8c5c767d16d4600ab06b3981f4b10507d33ae522f61.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/4cb780344c0b8ce05972c9dbacd29cae5dc0cdb1353774b9d997aa93ee5e72fc.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/9cd4f8e799c5082719744686502c17a4d21e54614d0dfc5488e161b62fd54949.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d1b6042a4b5cc1215b733824ee83b2937750ff2265f1eae5a8ce642deee04e07.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/a0895df692e7a8df61da02df03ab80e2e380c5a17f308e04203fc6f496e9a99d.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 19,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "plinko",
+      "images": [
+        {
+          "src": "/images/_embedded/369d4a2d0140a35ff5e27a327c3985cb875e68000d1f93b5bd7e4959d3d374b7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b61328142e7afbf9c9f9b8e66e475fae3eb849a553f90430cd62d9822e658fff.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/dcb1012846690c0b79598eea9a3318a878943396af8a461d59aadc466be1b2ce.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/394fded2ccd2a14f49c6ff5a3a0b7e2f4a61b1432f0c8bd9b1aee86d2376ebaf.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f52ff5591d463cc1c46941292c44801eb8654debb064ca4b2a56529d54a11dd3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/742544100325c94a478b570ebbf0e6af3b89dbc7f3c7fbffc226cb1e162ed7ab.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/1d4b2526ebd6113b78b4d468e843dd99b8bf17cb383161e09b4f0552c6e1edfd.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/3e1b3774109c895ba0d02963a379c77af1fdcb95bca17b1a4c1813479439654e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/0dc24f1358aef0ed8a721134f8c4f0c1059743561f777adc41156e67c76a88ec.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "galaxybrain",
+      "images": [
+        {
+          "src": "/images/_embedded/ad4614337a6b1e4a6d9f676596f7247a6e1ba3766e6a00474b4103f62e665ae7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/45cb08406ff79a80754ce5ebd135a5b6505eb09631b121249ee7a12be3311392.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/740f7f6fcc38addd190d8afccd2d2e9f5df312024eac5e8e4ec019cba5f50a05.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/cbe69c4dd8228dea5f613215654fcb1ac60bf7c8418a7ed2ca1ebc7a08af7629.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/09f02944b3bd0e121d0e30ca285cef46286da2ab3d6de5eb88d6364ce86951b7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/6a287b91d2767648885f78a567ac8b2064679c7ac79337a6b1f0abc5d28c4fd8.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/4165f3bb906761a5623cd0c575c857702fd57cd57b046907abd2cdaf45c4be24.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/367e7a934d5d63713b7672cea4edc427276a7330fb58356f60832870a3a727a7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/bb55c6fb2048e793f9d85e03eb14adad9e67d21f78dc4928fa1bcece9e8489d3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/69fe9a929f5ccd7678060af8a15511406873c4925de76eab55ac6c0fac99c7f3.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/8c5bc4fecb44faf2b74b2170e9c67befd6f77f4b5892e1b68a0124b589fd9820.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/781c41bb672f2f24759dac847031fa81fa4670664e59d1bdbf33c14ff830da35.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/742d4e8787adf84e529b91efff626f91dd3a716a0142398c1cb153dd1c6ce068.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 13,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "gkr",
+      "images": [
+        {
+          "src": "/images/_embedded/5eeccb7eb54f6168dc6996086d14113d33f59abf58800d1877fbb3cb2ca7508d.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/eaa512ab68c28db95236a19e6bd898556afef276e81150fef6814b3de464b05a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d693846ac2ff34decf109d0d87f274ebac1a957652986b11553b01de7135de5e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b93408cc47c1da6b423f69abfea2e5b8040f12941947fbbce20a423c34df470e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/a9f1c88d86cf1061c59846d9dc219997732d2960caeee04e1ce6fb73bb77a7a9.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/943df5701345a443bb341faac4b1f69e73d42175b12f2767c5e2456c2d6f0d33.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/361ce359214bdd7c44b220eff37828b6c7fe6ef4656c1255d138bf9b1d3e4119.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/44303493eff4af325b924341528dfa74425875fb8f0b8916a8e9dad0d58d16fd.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/db55ca0875e26c4e277fdafb0d9b03c407fc752491bd41ec416fed0a059a7b4c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/64ae2b5edbaf7557417bf5f813c5532a0df801e41fbd03368b557967c94ded69.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ba5e78f5fda9a01004bef12ca18e389c653d447642320bd5e44ff46ec19937cb.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/0cba28be76cac0cc56bb643cdc8e9539c848f070348eb301c2ac001dd8e73fa8.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 12,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "memory13",
+      "images": [
+        {
+          "src": "/images/_embedded/6bc5db933699fd5643a2c28cc559ffc8c07e3b687b9396867b0756adc0980259.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b656bea90a4c0408a536b3482bfd5b10fbe6528cc0834a53cf905507149b8b5a.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/7b7b654ec5510396d9c94850ddcc1384cb5bb8f8184f4bf56911287cadfbb109.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/fab4607f1b8e87a1c8d7b3c12899f0aa859f036ea43bcf7656076a1b2ee7b00c.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "openness_and_verifiability",
+      "images": [
+        {
+          "src": "/images/_embedded/2ec084e9d9b0fde4fefad7bf26a55acea8fa9fee62f239067e2ffeda9def7f1c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/59ca4fc68c1101966d8875e465c6e382e51d65767a210ab3662b708bd3dbc00e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/4d4362770c29edec7243239477b635bfcc8534bb9586ed86b372aac717523c92.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f473254c3a5dc1bfa18983d7bce14f725de9925abad2fd6423a9e606a8634c9b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/be12a2c12caabb91e3df3c3f519333a979f1861cfa40fb3b254d34eeb4c1dc9c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/9b3843bd105eb2660761175f00b14005b3849ea17bc24546081cffdb9f8ef3c1.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/000dd3f763a8463e6cd3961feafb1cccd767a54c9cfbfb132e8f6ac5736e3346.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/c2e50270107cbb7ca1d0c4a0cfa125842cf94308f038ba6a1b995b2dd5bb0749.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/aa1a14eb61cd86278642375bc5692d6f050e59c767d2a053871b3f621d0c5a84.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "low_risk_defi",
+      "images": [
+        {
+          "src": "/images/_embedded/f42836a9eaeb12f1410805048a8a9f4de7505548b9720932a5398d34f9960c5a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/895a6956049d4054f5635a128fd029c0f9e3bf6f24d814879244ad262cf88c12.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 2,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "ideas",
+      "images": [
+        {
+          "src": "/images/_embedded/52f707ab8020c814248a2871e7d5558c49b3eabf7db68000af07df031c3d4c9d.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/1a94b5eeab041feeed888a6c88872e4a6f0e24e15529dceeb149e54489ca25bb.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/a9cb85b2815b1fc48959ffade86545bdf9e636d840bcfdd067028c1ec858e8a5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ee8d96b8c16dad81602ebfb6de54f0377bb3f0b307cc4af7b3e2f2e767f7c3a6.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "onlyopensource",
+      "images": [
+        {
+          "src": "/images/_embedded/329c66a7cedb6c764d3e581b0bf02ba5e9eb8f9ba4fcb40ca2a94471b8b4cfcd.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d6d10ce6cad8b0d43feb78bc83a3d55126bcf4234877b3cc72c966342fc249bb.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 2,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "2027",
+      "images": [
+        {
+          "src": "/images/_embedded/e9724f6f514d835fde2ac2b33281f3a7653d803db4a290c597c50d64aadb80e8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/000dd3f763a8463e6cd3961feafb1cccd767a54c9cfbfb132e8f6ac5736e3346.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ab154b9f5feb01f8d74b4ae4156787d36e16a99c87f17e6f7e17f03c19c1bec1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/85b60ba394bff76de477222f03b808a51a4a43b2abdd71a8676cfbf33254426d.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "copyleft",
+      "images": [
+        {
+          "src": "/images/_embedded/14e69d23e6fc8e668dc086f123a89200a352de24c945cea13d389f2fc6567890.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e704939db9c0ff384b4ef49303f1184fc2f02343a64accb2549e0d4ced5dcf88.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/76ff49b9d44a529f8a05187315b877ec20e2d06460063642102e6d3e2d0c9472.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/4148db26edb292fe16e78aa005dfa00fecc0b12d523a929c7b87fa59f370093e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/afdb60bfc9606b732ffae90d29dc3ee26a5ed01e56943db0271c6de46abf58a4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/0dd62077fefa5ffd75cb211551c8afc246364329e34839d32988a69386e11447.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/dc230821edf694b5c0ec36fbf9c45261721d384ca144731c9c26a5a1b15e00a2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "zkid",
+      "images": [
+        {
+          "src": "/images/_embedded/363b3e65300416d4c41dd4e34dfce3dc4eb73d446e0b4bbf1e1d74734ad39644.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e88e3cb390a3a4d5014a7b1cd2e1023035b700869dd463623f8e8c615d328271.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/95c21662900dc9b9beb505ca9b49d7631f1de75650574de865f4971bed5a6402.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/62b5821091d71a5138a28ad8bf293148203ca64327e90ce1a1c578cc0e042edd.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/fd910bcb212fdd8307780a9db06ee10c031a7ea5814f7ab4cd0e564bd9e3b7ae.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/bf9531224a558521c86a4caa20b6f66a1ebcd3d3dabadd9968f3d20b23ab31ed.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "abc4",
+      "images": [
+        {
+          "src": "/images/_embedded/38a4719066774c4ca473b799da7184c2a86ae5ab8da924ee6a32d5c2e85f70bc.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/8a71307c3a7185636fe2e7099f8c44dfbac7988a4e42acc1076f98e738f04e56.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d4f4b26442136d2afedbd43e983652c9e6e936c3979dd21cfae0888a598764c9.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/0bdee9c0475e58bbccf5e897918231926af8ede73dfb647f747945e175e602d2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "stages",
+      "images": [
+        {
+          "src": "/images/_embedded/541c7a71085b28d25e340838443e56c9be488867ffdadd8566a7b1256ff24478.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/68e5e8e48102492ea4941ff90d666a705fffded1b2ea59f33121dc49d4a1eb3e.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 2,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "simplel1",
+      "images": [
+        {
+          "src": "/images/_embedded/ad1b221a59505c6ecf7a09cf2aaafe6120adc7b7a4d666004d81eee3674f17b8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/7414319102a9e470fc8c55c2369e4601d6479c59f4bdf2f242ba112827c937a7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/87e7a5da8d527d1f368bd20c3d645c7b262119616ff4e204f723ad9a2fa8b5de.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b166451a9c3428da2d1bf631c0d08c296519db3ca3730f9c53f3e586081e7671.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/83cc6758dcd59465ce186e75881bf49bac27d1f1e232b8571857fe8731095955.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/bde500bc61c51ea7d922b10cf4e1a412844ceeee03ad7fc016145ebb6a6fae1c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/6aebaedc94f9803f6ec893875bd9cd145d2cd2742ba7d2ce4767ca93b2d0f8c1.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "privacy",
+      "images": [
+        {
+          "src": "/images/_embedded/3150cf653be5f87fbc0f82bf0309cb4ab575960dbb74ee2247bb11ea6ad9efcb.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e148a8b5f619d300783a9e402880c46e20b0e1eb38439bec66257e5265838e74.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/4493c25e7d92f791381db83fc636953054fa42c1155694722b9cf0da026a2b5d.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/44aa2a97a402554d4a283eb27eb7bed8f346135ca58ca99dc102043daaf4d040.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/968dad444ea793c14905ac2a97ac576cf0ec6aeb234b156d183b5edb75bc064e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/3fb2a792de2e08c48a6f4881bef7702f2eb3f9fae2f6330d57148267156b7970.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/c686bb1f396d18d80ae06d08350d4d0b5dbb957f48fe4fb81205c2b42efb9f7f.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/85b60ba394bff76de477222f03b808a51a4a43b2abdd71a8676cfbf33254426d.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ad2909755349638616bf9cbe675e42fa84b31ec91c01b185bf9e07ec94f88c07.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/0b20764ba930d28756470063d03807de78fc2d710c641e6c313b512c21921d98.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "pubos",
+      "images": [
+        {
+          "src": "/images/_embedded/520c1e3396e53f29871f33cbd02a6c252e51ed4a3d36344ecfb0401538935a58.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/8c1e0506c5833d02e5d04c86e9ad2f333608c13612546e314b76039552733622.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ba37b94d70f031d85e3ef90034776d0e081a357fb992c8fa2d3a6a2160dc0a34.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/2df4b70a8152169795eadbe729004c9edc2e8f136edc1c1b9020a31c8c94a6de.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "treering",
+      "images": [
+        {
+          "src": "/images/_embedded/f3699a3f7b3217b060ae118667b561aa52a6cef22b442f6fe0c2f29b92471ced.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/4959b8b8c2d80ef154cff530b2366e687fc4a93ac751779f11a5b82547fead42.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/09e7c2b9fd01a00b0fde77681a3b21bebe87488019dc90a253d5037574228966.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "aihumans",
+      "images": [
+        {
+          "src": "/images/_embedded/377d87b01136621cdf6de3f5c375db2acdaeaa87287259eab1eee5a6e6cb06b4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f5e28856c0de7d9c0799ff65137ab6bd208a7ac9f752f6d1fc39bfdc854e55b0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/6fb3001d794d7af6a81d744b57c6a143c3d9047fa859b7eb2abd3b944f5b54c4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/56e39648ffb2d5cfd960bffedcc979615a368c86c2ebfb7693a2e758f3db83bc.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b0d5fb1443418fcb7848e108a4ab6ae9386ad3110da829aa184b9a03d35ceb62.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/41ad312ad3de07da647527c67438a96e416d82976f68249a47f285c0e3b26dd2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "l1scaling",
+      "images": [
+        {
+          "src": "/images/_embedded/bfd8279aa7669d6383675f1da01718e580a69ed95d090e7435cbdd6d311ed57d.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/58739b3db71611f39c4c5e5f35b8c1dd8ff992aceab5ed69e067136e0369ddda.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/2b911a606dfa9d43351dc12b95f31c41ed0178b8f5f37c6f65ccc806eb9535c5.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 1,
+      "missing_sources": 0
+    },
+    {
+      "slug": "l1l2future",
+      "images": [
+        {
+          "src": "/images/_embedded/8b23b796b17934012d0d52bd42d90125b649b2fdab4eee9de26f892ddae6198a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/be3989bb46c6a4ecc0b5d28b285f410193651c0410780576129394475cc10a8c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/8d1745c324ef3999a7aa4a6dd30d1e2ff3fabb486898795b19383f87744fc11c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/57b100f87a7ed718cd2aedc74e8d82ae84d1be0454e752462f4a54c683e18bf4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/56d7fd1f94d80ef9a651ad954a685e6448183b20df74a014ffa5cc2d91972f80.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/83cc6758dcd59465ce186e75881bf49bac27d1f1e232b8571857fe8731095955.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/a12925c0d4530211344c7dbea5c3377aed3bf8927c72440ba5a565560f42ec61.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "dacc2",
+      "images": [
+        {
+          "src": "/images/_embedded/4355f3cda04f33091dacbf4f0e4fffbea29b029fc44764bc7b470cb69d7ada3f.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/0eac0d40586105579c53e88db856677f9437a67086b2d7546a5b2298b99debb3.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/119c5d2716b36ae3677782c61051292ba209b37460e18e7aa89726a505bfdbe2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/9706f77a76e45ff35a9f95a64635612b379020bc7730ec184147dac4834c3cbc.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d8d0fec25f3e2620be704f00d3a517862cd1331173f5461446f9d309e18933a4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/036591dea8870ca8f38833081db6fee54d36a15be45a1569358eca4689518621.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/158dc9a26b03d11b962aa373b44940f3677189bee9f612fa72e8794699c2ad1e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/021d11e52cff2a36385397b1ee7fd186408a455d7f4c27bee71ab4212468b31c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/9f50be83f9e0a260c7102b64580604cd943deec1781f40171295248d198acbf8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/13d8d72b4cb313e8f1eb07d660e7133fc4704a44cfc8714b157269710685950b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/7c61164237a65ce7dc5d080fbd3d19239c1752b2804144edbff579af4963d39f.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 11,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "wallets",
+      "images": [
+        {
+          "src": "/images/_embedded/4c60556bb85c5481d855ca191a88969f8fae38041846cdf679365dd4b56d802b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/388569b96144e9e440b3eb3c5121530ce07d3ab11ee3fe79d04a406c4f69f759.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/567ef6833780fa9267203c359e4074ec3e9e90405ead92bd6a9ae87ceecbe1c1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/49a3ec14e0addc77025ba191d27faba7f975dbf3c96e2c92c60fbbfa3c2902ca.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/95345678d6728d85c8899d9b0d95c5937d710315fd464661a0a7060d8c34a70f.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/74cdc92f4a33786371b858b9c64f9d74c6cac0faa071bfe1828ed44b180e62e1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/074f2a25fad2f4689421b9bb782db98971a64f66bb30967b738f8684f7919ba0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/2b911a606dfa9d43351dc12b95f31c41ed0178b8f5f37c6f65ccc806eb9535c5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/dd1f9b01e30852d94399a21fa05ab8c9d7a5a5323f941d494451096dc94d0ac8.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "infofinance",
+      "images": [
+        {
+          "src": "/images/_embedded/841dc632b0a5dfdbcd7bc622c36fe7c6799e60831cf280dbc766b66b45b1e1f8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/182433be52de17106a5ada3121aafd5c184e00eb623d94302342a435d603f364.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f12713e67f8a453134beba98677a0cbef3754404f941e430803c32254b09f7d4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/cf252e3ffccf50de8f5769dd4569d78f4be4de9d0a11e681102e64aa40296c13.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/6fb3001d794d7af6a81d744b57c6a143c3d9047fa859b7eb2abd3b944f5b54c4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/7366d60e63ca115a04af2c320f1c07887065a9117c8106d98cd18827bb4271b4.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "futures6",
+      "images": [
+        {
+          "src": "/images/_embedded/623161d8006277ca7c72c5ddb0470f09a61b52e18663c9358ebb16cf6a716d7b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f25bfde025291a0a34c9d97d2b22ecc39467f3e4a70dd1ec5c877900dbf1266b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/94294636f2616f9a1a14c17ea478a362706bf0abfc269d3a486314b5f614934e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/5249072cc84d07f39878b948a65be2ec0c1f5298d6c79ea766e6b202ca98e11e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/6f21afcf3edfb502fbdaa9b002bc298d4451880916ce71a527ccbc4845c6a073.svg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/14e12eb16ee531dc8bd7e3ee24a21b0e30db14467adb24d19ffca1ee3d4572dc.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/1a76fbacf2d3bc359f0ecee1d8b8388ea39b4bfeb7bfd8579da63c40b566155f.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/bc2d7de76a078cdae02ec66e70a1861a53360ee50201c79189949c0d7a627eb8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b13610d1da06c80f67d58036967eca69839225cfcd86693b9b773f769a5e53a1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/968dad444ea793c14905ac2a97ac576cf0ec6aeb234b156d183b5edb75bc064e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/021d11e52cff2a36385397b1ee7fd186408a455d7f4c27bee71ab4212468b31c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/afaa1299fc8ff98202b7fbfdc92d9506d8fa66ea97111d708bc8b60167429180.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 12,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "futures5",
+      "images": [
+        {
+          "src": "/images/_embedded/c0f34a4fd24333f18dc035b924e86bc4e2911763f8f7b43e541659257ac14acc.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/130585d1d43d9a3ef811b21ccc187846b25208d59681472cd33302ad946e63c5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/484827105b1a83214830a645ab9d80cdbff970394ebcbbf04a4dce8488f29a7e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b537211de5727fc712fd535ccc772c9a03bd92f80b6f6cada84ca38c146c9242.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/423da96afd6e2901b0adbdaa2b66dc1f67b184827a001aa5b62585e1a8bbae4e.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "futures4",
+      "images": [
+        {
+          "src": "/images/_embedded/72563ceb64e905adfd28603a09680201c167db4083b146fd7e6b23752f145848.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/f6b2208530cab6a8f82fab577c2451032d5500d87de9106d027ec54c50001d95.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/0a240540896f71c8f9cb51538a5f3148d5f6154306938379c3485cf4fd57975a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/6c0a6dc69a8d0c5108a1dd229b9486445f70fa4c88e97040a01846d9feb46596.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/bc2d7de76a078cdae02ec66e70a1861a53360ee50201c79189949c0d7a627eb8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/eecb77d9bae31c7070576c87dd5454d2cb3333058ba50f61c6f9514164290e4c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/476acf849d4799afb52fb8d4b1508b5d5b2b9c6431a731bbf67403cd6693cf10.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "futures3",
+      "images": [
+        {
+          "src": "/images/_embedded/6708c9444f80f808a20639c5162d58b8e7cb9878d22c760b06968f46d4671f82.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/04d921537282457587f54cdaaaa5415863e8bac778d52adfffc1f955a74a75b5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/bc755ffccaefdce7a7418cc6fb794160dbfc6da87c0e065131d398fe01813221.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/8e982cf83118185eb42e7f62cfd5b48fe713dd59f36ee877cc9513087e4da628.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/936acabe118f7a2f82f3d997dcae3eed13f65d3a4d4bffacab963185187bac6a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/58c8d030a409366f2ac4011a873069ca05af9b2549a8826e9c05da1d4188c902.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ab8f76d2619ece6b1e98d5a8929b98c26b47975934fc6252c1d4f02eeee2900e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d1055a31e8ac15071014974542db6e8d89aba848a9745ecb27558f75f3b79566.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/638ad336be4780a23b866e3fa98e8cb35f6a78774aa377d1d28593f01e4c300d.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/914c0fbec90dbc8a62c9efee9e38ffb0cb26e5fce4394a7e4346d3915b1b3a07.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 1,
+      "missing_sources": 0
+    },
+    {
+      "slug": "futures2",
+      "images": [
+        {
+          "src": "/images/_embedded/7b12665451d8b04cb077be77b05c1345d419952778a711613ec16771baf2e191.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/4404c187e257b23a37b01e29bd11b10859d7c80f46576ed5f71335d38d5b8491.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/83cc6758dcd59465ce186e75881bf49bac27d1f1e232b8571857fe8731095955.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/b82598c46702038be914f5b89daffa2abe9c92838a28d2733ae3f382266a4014.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e1c3527d431bc230d7235146eba7fea5ed74b052fd9197c27c3736bb86f34875.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/2b2e93b25ede2023a7e02b06c39c160b11b0f7166d015d1dbd580ff71a01d243.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/81f123fd8056be300b421f53ae61de14c88c4bb86ff769afd72449b62807eedb.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/ae7ce8c1b498d6b36d8df2d3478485053a37148818702044a50a0d79e637ea63.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/d43fc107d56e82c7cf40049caade57e2110a3c8c06678e2284e0949568442f41.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/2b911a606dfa9d43351dc12b95f31c41ed0178b8f5f37c6f65ccc806eb9535c5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/8cd5e36958ce1b336b22563b16d07470379f320a5beab8d80cb196ede7813a21.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 11,
+      "svg_count": 2,
+      "missing_sources": 0
+    },
+    {
+      "slug": "futures1",
+      "images": [
+        {
+          "src": "/images/_embedded/643ea7c6ead898bf30f92c9062aada994e85e62dfef07046e80fd09693e0a03b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/e5a5790f6737d4aec721485ed2b7b527323590b3685b10ae96f0aee252c3a41c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/de9789857a2bd82b33fb0f854360fcb87894321d1115e314d47fa2be0844a456.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/9dfc932d399082cfc5f54c52558adee1bdf9ae45e6346fce81c3ef884c9f2bcb.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/995d21f74e6d80291f001c24ea87969a406b8620a02f0edcc0e6a761cab25fef.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/13e4c91dd95bf3d5e0a713fc45d22c441948444d098d06131bc23189e9171fd3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/8fc612ed0c6d557c74b04df4a02a2f0a5bd5b16d4d1433f441206cd10a5eb52d.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/9df427aaff33b9056d1d4bd200d77f6fe332a0728caf703d2b52230a2cf70e82.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_embedded/dd592d9bd70d53c141b887ce1cec21440577e98e2e6d6b229e750b1355f686e7.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "alignment",
+      "images": [
+        {
+          "src": "/images/alignment/turtles.png",
+          "ok": true
+        },
+        {
+          "src": "/images/alignment/ethernodes.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 2,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "gluecp",
+      "images": [
+        {
+          "src": "/images/gluecp/HyZWi1qjA.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gluecp/SkguXlcsR.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gluecp/from-rust-to-receipt-23117368c4f46d78c8cac3b753245a5a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gluecp/BJdoaxqo0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gluecp/verkle.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gluecp/SJl7jMJnA.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gluecp/mpcnets.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "plurality",
+      "images": [
+        {
+          "src": "/images/plurality/r1cZhM95R.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/rkiWnfccA.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/rJhZhz5qR.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/H1T-nz5cR.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/BJ2Unzcc0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/r1Zqnf55R.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/ideologies-triangle.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/HJm3nzqc0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/HksphMq5R.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/S1qMuQQoA.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/H1Nk6fq9A.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/HkgH0Gc5C.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/r1grAf590.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/diagram_3-481eb4fd9c883f1fce48aab11587e201.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/BkNTCMqqA.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/Sy1SyX590.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/BkyryXqq0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/r1b6x7590.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/BJxix7c5A.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/0_jIAxuI9v6UPofkUN.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/elonnote.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/SyLtJXc50.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/PPF.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/BJ7ok7qcA.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/H1PzgXccA.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/S1pXxX950.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/rknmxXc5A.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plurality/chartovertime.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 28,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "museumfuture",
+      "images": [
+        {
+          "src": "/images/museumfuture/pic2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/pic1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/bio1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/bio2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/mir1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/mir2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/mir3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/mir4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/end1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/museumfuture/end2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "circlestarks",
+      "images": [
+        {
+          "src": "/images/circlestarks/HkRZnghIC.png",
+          "ok": true
+        },
+        {
+          "src": "/images/circlestarks/S19YGbh8C.png",
+          "ok": true
+        },
+        {
+          "src": "/images/circlestarks/SJBxN-3UR.png",
+          "ok": true
+        },
+        {
+          "src": "/images/circlestarks/HkGiSb28A.png",
+          "ok": true
+        },
+        {
+          "src": "/images/circlestarks/S1E-mMnIR.png",
+          "ok": true
+        },
+        {
+          "src": "/images/circlestarks/SJaUNM2IC.png",
+          "ok": true
+        },
+        {
+          "src": "/images/circlestarks/ryDRpDhuR.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 1
+    },
+    {
+      "slug": "procrypto",
+      "images": [
+        {
+          "src": "/images/procrypto/putin.png",
+          "ok": true
+        },
+        {
+          "src": "/images/procrypto/swc1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/procrypto/swc2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/procrypto/ethernodes.png",
+          "ok": true
+        },
+        {
+          "src": "/images/procrypto/poll1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/procrypto/russia1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/procrypto/russia2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/procrypto/goldcoins.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "epochslot",
+      "images": [
+        {
+          "src": "/images/epochslot/b2e3bad804fd7b520b49902e89ab31bcfe56a06a_2_690x328.png",
+          "ok": true
+        },
+        {
+          "src": "/images/epochslot/r1jPhGkP0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/epochslot/9667dc80c8d911fa3cd86108c3375d0de06e4252.png",
+          "ok": true
+        },
+        {
+          "src": "/images/epochslot/r1jPhGkP0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/epochslot/r1EleQyv0.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "blocksize",
+      "images": [
+        {
+          "src": "/images/blocksize/book1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/book2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/petertoddvideo.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/NYA-main-points.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/digitalcash.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/satoshiquote.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/room77.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/redditcensor.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/gaslimit.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/csw.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blocksize/prisoner.drawio.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 11,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "l2culture",
+      "images": [
+        {
+          "src": "/images/l2culture/pham1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2culture/upload_2b9db82459e86d2206be6282e3af9483.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2culture/SJKH6H77A.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2culture/rkmHTBmmC.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2culture/SJGBaSm7C.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2culture/Sy9S6BQQA.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2culture/pluralism.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2culture/eos.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "l2exec",
+      "images": [
+        {
+          "src": "/images/l2exec/Syp0nBXQC.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2exec/By1-THm7C.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2exec/SJr7prmXC.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2exec/fig_tx.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2exec/rollup_vs_validium.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2exec/preconfs.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2exec/nk.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2exec/bad_urbanism.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2exec/rabby.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "decentralization",
+      "images": [
+        {
+          "src": "/images/decentralization/upload_2b9db82459e86d2206be6282e3af9483.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_9faddc0f088e11458f1009b4d6bac86b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_d24f6d5bcf23ab48a8c120738685bd17.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_20bedf3433084ded7d3d0254c860d97f.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/17c9ae8c2f65fde9dbf814376563b338b1d0aff7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_62f80a14ec8c47ca6bc94321a9719d3b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_ff62878744ee12ff1009dbfd7e345b0b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_3e3500a63e892f8043f704b4192a40cf.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_e1a96a272fe0d1918574a89351aa1a9b.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_baf4295d029cf62b9e2209fe9a441e19.png",
+          "ok": true
+        },
+        {
+          "src": "/images/decentralization/upload_e11227e1cca3b2a12fc01b87a95f3adc.jpeg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 11,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "multidim",
+      "images": [
+        {
+          "src": "/images/multidim/2dlimits.png",
+          "ok": true
+        },
+        {
+          "src": "/images/multidim/fees.png",
+          "ok": true
+        },
+        {
+          "src": "/images/multidim/stateless.png",
+          "ok": true
+        },
+        {
+          "src": "/images/multidim/expchart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/multidim/basefee.png",
+          "ok": true
+        },
+        {
+          "src": "/images/multidim/trace.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "binius",
+      "images": [
+        {
+          "src": "/images/binius/binius.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/clock.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/starks.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/rs_example.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/zksummit_slides.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/hypercube.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/basicbinius1.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/basicbinius.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/binius_merkletree.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/basicbinius2.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/additiontable.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/multiplicationtable.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/binius.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/basicbinius3.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/binius/binius.drawio.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 15,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "dc",
+      "images": [
+        {
+          "src": "/images/dc/decorum.png",
+          "ok": true
+        },
+        {
+          "src": "/images/dc/cthulhuhalo.png",
+          "ok": true
+        },
+        {
+          "src": "/images/dc/terra.png",
+          "ok": true
+        },
+        {
+          "src": "/images/dc/meme.jpeg",
+          "ok": true
+        },
+        {
+          "src": "/images/dc/vacantlot.png",
+          "ok": true
+        },
+        {
+          "src": "/images/dc/austin.jpeg",
+          "ok": true
+        },
+        {
+          "src": "/images/dc/visas.png",
+          "ok": true
+        },
+        {
+          "src": "/images/dc/border.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "memecoins",
+      "images": [
+        {
+          "src": "/images/memecoins/mic.png",
+          "ok": true
+        },
+        {
+          "src": "/images/memecoins/mc1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/memecoins/mc2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/memecoins/polynya.png",
+          "ok": true
+        },
+        {
+          "src": "/images/memecoins/er.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "blobs",
+      "images": [
+        {
+          "src": "/images/blobs/blobscriptions.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/das.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/peerdas.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/compression.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/plasmacash.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/base.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/l2beat.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/scurve.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/l2fees.png",
+          "ok": true
+        },
+        {
+          "src": "/images/blobs/farcaster.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "securityquestions",
+      "images": [
+        {
+          "src": "/images/securityquestions/article.png",
+          "ok": true
+        },
+        {
+          "src": "/images/securityquestions/example.png",
+          "ok": true
+        },
+        {
+          "src": "/images/securityquestions/shoggy.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "end",
+      "images": [
+        {
+          "src": "/images/end/hackerhouse.png",
+          "ok": true
+        },
+        {
+          "src": "/images/end/b1.jpeg",
+          "ok": true
+        },
+        {
+          "src": "/images/end/characters.png",
+          "ok": true
+        },
+        {
+          "src": "/images/end/zuzalu.png",
+          "ok": true
+        },
+        {
+          "src": "/images/end/thetimes.png",
+          "ok": true
+        },
+        {
+          "src": "/images/end/ollama_politics1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/end/ec2023.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/end/carbonvote.png",
+          "ok": true
+        },
+        {
+          "src": "/images/end/cryptomap.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/end/woodweb3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/end/japanesebtc.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/end/nowhere.jpeg",
+          "ok": true
+        },
+        {
+          "src": "/images/end/buenoscoffee.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/end/brightfuture.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 14,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "cryptoai",
+      "images": [
+        {
+          "src": "/images/cryptoai/ueth.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/aiomen.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/scamblock.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/rabby.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/adverselearning.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/ainets.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/mpcnets.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/inferredclassifier.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/facemask.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cryptoai/hiddennets.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "cypherpunk",
+      "images": [
+        {
+          "src": "/images/cypherpunk/room77.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cypherpunk/woodweb3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cypherpunk/sun.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cypherpunk/ninja1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cypherpunk/devcowork.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cypherpunk/soulrecover.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cypherpunk/ninja2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "techno_optimism",
+      "images": [
+        {
+          "src": "/images/techno_optimism/path1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/path2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/path3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/life_expectancy.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/medbook.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/temperature.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/smog.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/pollution.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/bensinger.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/techtrajectory.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/dacc.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/switzerland.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/meme.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/differential.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/defensetypes.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/0chan.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/helpfulnote2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/samback.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/scamblock.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/viewpoints.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/carbonvote.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/poll1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/poll2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/poll3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/genfill.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/mindpaths.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/civprogress.png",
+          "ok": true
+        },
+        {
+          "src": "/images/techno_optimism/dacc_2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 28,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "neoplasma",
+      "images": [
+        {
+          "src": "/images/neoplasma/plasmacash.png",
+          "ok": true
+        },
+        {
+          "src": "/images/neoplasma/challengetypes.png",
+          "ok": true
+        },
+        {
+          "src": "/images/neoplasma/utxo.png",
+          "ok": true
+        },
+        {
+          "src": "/images/neoplasma/evmutxo.png",
+          "ok": true
+        },
+        {
+          "src": "/images/neoplasma/privacy.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "l2types",
+      "images": [
+        {
+          "src": "/images/l2types/rollup_vs_validium.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2types/ethreverts.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2types/bridge.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2types/bridge2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/l2types/4d.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "enshrinement",
+      "images": [
+        {
+          "src": "/images/enshrinement/whiteboard.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/pyethereum_code.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/multi_invalidation.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/erc4337.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/enshrinement1.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/multiprovers.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/compression.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/eth2_staking.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/deposit_piechart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/enshrinement/enshrinement2.drawio.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "communitynotes",
+      "images": [
+        {
+          "src": "/images/communitynotes/elonnote.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/matrix.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/formula.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/helpfulnote1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/helpfulnote2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/roontweet.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/pairwiseqf.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/chinanote.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/commandline1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/commandline2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/commandline3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/commandline4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/factcheck1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/factcheck2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/communitynotes/factcheck3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 15,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "biometric",
+      "images": [
+        {
+          "src": "/images/biometric/orb.png",
+          "ok": true
+        },
+        {
+          "src": "/images/biometric/risk_chart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/biometric/scylla_charybdis.png",
+          "ok": true
+        },
+        {
+          "src": "/images/biometric/match_chart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/biometric/orb_portugal.png",
+          "ok": true
+        },
+        {
+          "src": "/images/biometric/clear.png",
+          "ok": true
+        },
+        {
+          "src": "/images/biometric/tradeoff_chart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/biometric/hybrid_chart.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "deeperdive",
+      "images": [
+        {
+          "src": "/images/deeperdive/create2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/keystore.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/crosschainproof.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/proofs.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/l2fees.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/mirroring.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/verkle.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/blswallet.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/l2forkchoice.png",
+          "ok": true
+        },
+        {
+          "src": "/images/deeperdive/zk_keystore.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "three_transitions",
+      "images": [
+        {
+          "src": "/images/three_transitions/triangle.png",
+          "ok": true
+        },
+        {
+          "src": "/images/three_transitions/braveview.png",
+          "ok": true
+        },
+        {
+          "src": "/images/three_transitions/zk_stealth.png",
+          "ok": true
+        },
+        {
+          "src": "/images/three_transitions/keystore.png",
+          "ok": true
+        },
+        {
+          "src": "/images/three_transitions/proofs.png",
+          "ok": true
+        },
+        {
+          "src": "/images/three_transitions/zk_keystore.png",
+          "ok": true
+        },
+        {
+          "src": "/images/three_transitions/ccip.png",
+          "ok": true
+        },
+        {
+          "src": "/images/three_transitions/zupass.png",
+          "ok": true
+        },
+        {
+          "src": "/images/three_transitions/claim.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "dont_overload",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "traveltime",
+      "images": [
+        {
+          "src": "/images/traveltime/robot1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/traveltime/robot2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/traveltime/robot3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/traveltime/robot4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/traveltime/robot5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/traveltime/chart1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/traveltime/chart2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "zkmulticlient",
+      "images": [
+        {
+          "src": "/images/zkmulticlient/clientdistribution.png",
+          "ok": true
+        },
+        {
+          "src": "/images/zkmulticlient/riskchart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/zkmulticlient/proofaggregation.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "ux",
+      "images": [
+        {
+          "src": "/images/ux/diagram.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "stealth",
+      "images": [
+        {
+          "src": "/images/stealth/payment_workflow.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stealth/stealth_workflow.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stealth/meme.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stealth/isogeny.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stealth/homomorphic.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stealth/zk_stealth.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stealth/panda.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "institutions",
+      "images": [
+        {
+          "src": "/images/_remote/https_3A_2F_2Fbucketeer-e05bbc84-baa3-437e-9518-ad_4d34b183d2cedfa7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/google_answer.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/chatgpt_answer.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/m9.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/mx.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/correl1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/correl2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/correl3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/correl4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/correl5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/correl6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/correl7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/institutions/whichway.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 21,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "gpt3",
+      "images": [
+        {
+          "src": "/images/gpt3/plonk.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i9.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i10.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i11.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gpt3/i12.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 13,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "excited",
+      "images": [
+        {
+          "src": "/images/excited/exchange_ad.png",
+          "ok": true
+        },
+        {
+          "src": "/images/excited/coinmarketcap.png",
+          "ok": true
+        },
+        {
+          "src": "/images/excited/nfc_card.png",
+          "ok": true
+        },
+        {
+          "src": "/images/excited/pods.png",
+          "ok": true
+        },
+        {
+          "src": "/images/excited/maci2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "proof_of_solvency",
+      "images": [
+        {
+          "src": "/images/proof_of_solvency/merkle_tree_1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/proof_of_solvency/merkle_tree_2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/proof_of_solvency/kzg.png",
+          "ok": true
+        },
+        {
+          "src": "/images/proof_of_solvency/plasmacash.png",
+          "ok": true
+        },
+        {
+          "src": "/images/proof_of_solvency/spectrum.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "revenue_evil",
+      "images": [
+        {
+          "src": "/images/revenue_evil/excludable_rivalrous.png",
+          "ok": true
+        },
+        {
+          "src": "/images/revenue_evil/revenue_evil.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 2,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "revenue_evil_zhCN",
+      "images": [
+        {
+          "src": "/images/revenue_evil/excludable_rivalrous_zhCN.png",
+          "ok": true
+        },
+        {
+          "src": "/images/revenue_evil/revenue_evil_zhCN.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 2,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "ux_zhCN",
+      "images": [
+        {
+          "src": "/images/ux/diagram.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "daos",
+      "images": [
+        {
+          "src": "/images/daos/convex1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/daos/pods.png",
+          "ok": true
+        },
+        {
+          "src": "/images/daos/meme.png",
+          "ok": true
+        },
+        {
+          "src": "/images/daos/raitransition.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "layer_3",
+      "images": [
+        {
+          "src": "/images/layer_3/starkware.jpeg",
+          "ok": true
+        },
+        {
+          "src": "/images/layer_3/diag1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/layer_3/diag2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/layer_3/diag3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "ens",
+      "images": [
+        {
+          "src": "/images/ens/sellprobability.png",
+          "ok": true
+        },
+        {
+          "src": "/images/ens/feedecay.png",
+          "ok": true
+        },
+        {
+          "src": "/images/ens/feepaths.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "zkevm_zhTW",
+      "images": [
+        {
+          "src": "/images/_remote/186605516-b6e9a19a-895d-4e36-b7b9-729bb2b198d0_7d0d7fa792dccf4b.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "zkevm",
+      "images": [
+        {
+          "src": "/images/zkevm/chart.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "zkevm_TR",
+      "images": [
+        {
+          "src": "/images/zkevm/chart_tr.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "networkstates",
+      "images": [
+        {
+          "src": "/images/networkstates/ns_in_one_image.svg",
+          "ok": true
+        },
+        {
+          "src": "/images/networkstates/communes.png",
+          "ok": true
+        },
+        {
+          "src": "/images/networkstates/nytccpbtc.png",
+          "ok": true
+        },
+        {
+          "src": "/images/networkstates/helical.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "networkstates_zhCN",
+      "images": [
+        {
+          "src": "/images/networkstates/communes.png",
+          "ok": true
+        },
+        {
+          "src": "/images/networkstates/nytccpbtc.png",
+          "ok": true
+        },
+        {
+          "src": "/images/networkstates/helical.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 1
+    },
+    {
+      "slug": "backpack",
+      "images": [
+        {
+          "src": "/images/backpack/backpack.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/shaver.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/charger.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/tshirt.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/tshirt.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/sweater.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/tshirt.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/jacket.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/tshirt.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/sweater.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/jacket.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/workstation.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/majextand.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/medicine.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/laptop_bag.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/unisocks.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/pants.png",
+          "ok": true
+        },
+        {
+          "src": "/images/backpack/gloves.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 18,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "using_snarks",
+      "images": [
+        {
+          "src": "/images/using_snarks/definition.png",
+          "ok": true
+        },
+        {
+          "src": "/images/using_snarks/merkle_tree.png",
+          "ok": true
+        },
+        {
+          "src": "/images/using_snarks/coin.png",
+          "ok": true
+        },
+        {
+          "src": "/images/using_snarks/line.png",
+          "ok": true
+        },
+        {
+          "src": "/images/using_snarks/0chan.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "nonfin",
+      "images": [
+        {
+          "src": "/images/nonfin/keychange.png",
+          "ok": true
+        },
+        {
+          "src": "/images/nonfin/merkle.png",
+          "ok": true
+        },
+        {
+          "src": "/images/nonfin/tweet1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/nonfin/tweet2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "stable",
+      "images": [
+        {
+          "src": "/images/stable-files/stablecoin.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stable-files/rai.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stable-files/lunachart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stable-files/ustchart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stable-files/collapse.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stable-files/collapse2.drawio.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stable-files/ponzi1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/stable-files/ponzi2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "maximalist",
+      "images": [
+        {
+          "src": "/images/maximalist/shelob.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/pham1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/pham2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/meetingchina.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/meetingputin.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/meetingbakrat.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/meetingmacri.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/meetingschmidt.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/meetingaudrey.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/donateukraine.png",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/bitcoinpaper.png",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/premine.png",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/300.png",
+          "ok": true
+        },
+        {
+          "src": "/images/maximalist/seedoils.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 14,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "road",
+      "images": [
+        {
+          "src": "/images/road/image1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/road/sharding2015.png",
+          "ok": true
+        },
+        {
+          "src": "/images/road/sharding2022.png",
+          "ok": true
+        },
+        {
+          "src": "/images/road/supplychart.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "trustedsetup",
+      "images": [
+        {
+          "src": "/images/trustedsetup/setup1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/trustedsetup/ipa_bases.png",
+          "ok": true
+        },
+        {
+          "src": "/images/trustedsetup/multiparticipants.png",
+          "ok": true
+        },
+        {
+          "src": "/images/trustedsetup/verifying.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "complexity",
+      "images": [
+        {
+          "src": "/images/complexity-files/encapsulated_systemic.png",
+          "ok": true
+        },
+        {
+          "src": "/images/complexity-files/schnorr_def.png",
+          "ok": true
+        },
+        {
+          "src": "/images/complexity-files/2Ltree.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "soulbound",
+      "images": [
+        {
+          "src": "/images/soulbound/calisea.png",
+          "ok": true
+        },
+        {
+          "src": "/images/soulbound/punks.png",
+          "ok": true
+        },
+        {
+          "src": "/images/soulbound/poaps.png",
+          "ok": true
+        },
+        {
+          "src": "/images/soulbound/adidas.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "bullveto",
+      "images": [
+        {
+          "src": "/images/bullveto/compass1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/bullveto/compass2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/bullveto/compass3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/bullveto/siphonlife.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "endgame",
+      "images": [
+        {
+          "src": "/images/endgame/diag1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/endgame/diag2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/endgame/wgate.png",
+          "ok": true
+        },
+        {
+          "src": "/images/endgame/diag3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/endgame/ethrollups.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "retro1",
+      "images": [
+        {
+          "src": "/images/retro1/resultschart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/retro1/gitcoinresults.png",
+          "ok": true
+        },
+        {
+          "src": "/images/retro1/resultschart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/retro1/ethereumcn.png",
+          "ok": true
+        },
+        {
+          "src": "/images/retro1/nominations.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "halo",
+      "images": [
+        {
+          "src": "/images/halo/commitments1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/halo/commitments2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/halo/commitments3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/halo/commitments4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/halo/commitments5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/halo/proof_combining.png",
+          "ok": true
+        },
+        {
+          "src": "/images/halo/recursion.png",
+          "ok": true
+        },
+        {
+          "src": "/images/halo/r1cs.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "cities",
+      "images": [
+        {
+          "src": "/images/cities/reno.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/cities/miamicoin.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cities/citydao.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cities/govcoin.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cities/solarpunk.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "limits",
+      "images": [
+        {
+          "src": "/images/limits/spherical_cow.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/threelayer.png",
+          "ok": true
+        },
+        {
+          "src": "/images/limits/dog.png",
+          "ok": true
+        },
+        {
+          "src": "/images/limits/honey.png",
+          "ok": true
+        },
+        {
+          "src": "/images/limits/gavels.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "prices",
+      "images": [
+        {
+          "src": "/images/prices/bat_fees.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prices/basefee_spike.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prices/baddies.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prices/ethcc.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "voting3",
+      "images": [
+        {
+          "src": "/images/legitimacy-files/chart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting3-files/issuance_types.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting3-files/gitcoin_page.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting3-files/wrapper1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting3-files/wrapper2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting3-files/bribeattempt.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/coordination/forkwars.png",
+          "ok": true
+        },
+        {
+          "src": "/images/election-files/chartovertime.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "gini",
+      "images": [
+        {
+          "src": "/images/gini/lorenz1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gini/lorenz2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gini/top1_vs_bottom20.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gini/messari_data.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/gini/article2014.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gini/herfindahl.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "verkle",
+      "images": [
+        {
+          "src": "/images/verkle-files/verkle.png",
+          "ok": true
+        },
+        {
+          "src": "/images/verkle-files/verkle2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/verkle-files/verkle3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/verkle-files/notfinalform.png",
+          "ok": true
+        },
+        {
+          "src": "/images/verkle-files/verkle5.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "voting2",
+      "images": [
+        {
+          "src": "/images/voting2-files/votingthreat.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/voatzpaper.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/elections.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/tallyingscheme.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/maci2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/fourcategories.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/triangle.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "voting2_ES",
+      "images": [
+        {
+          "src": "/images/voting2-files/votingthreat.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/voatzpaper.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/elections.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/tallyingscheme.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/maci2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/fourcategories.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting2-files/triangle.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "scaling",
+      "images": [
+        {
+          "src": "/images/scaling-files/elontweet.png",
+          "ok": true
+        },
+        {
+          "src": "/images/scaling-files/forkwars.png",
+          "ok": true
+        },
+        {
+          "src": "/images/scaling-files/hasutweet.png",
+          "ok": true
+        },
+        {
+          "src": "/images/scaling-files/poll.png",
+          "ok": true
+        },
+        {
+          "src": "/images/scaling-files/tree.png",
+          "ok": true
+        },
+        {
+          "src": "/images/sharding-files/beacon_chain.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/scaling-files/cryptokitties.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "sharding",
+      "images": [
+        {
+          "src": "/images/sharding-files/beacon_chain.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/sharding-files/trilemma.png",
+          "ok": true
+        },
+        {
+          "src": "/images/sharding-files/committees.png",
+          "ok": true
+        },
+        {
+          "src": "/images/rollup-files/tree.png",
+          "ok": true
+        },
+        {
+          "src": "/images/sharding-files/fisherman_dilemma.png",
+          "ok": true
+        },
+        {
+          "src": "/images/sharding-files/sampling.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "round9",
+      "images": [
+        {
+          "src": "/images/round9/results1.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/results2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/results3.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/results4.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/fundersleague.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/combined1.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/combined2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/combined3.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/churn.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/gitcoindiagram1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/gitcoindiagram2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/maskbookdiagram.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/motivations.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/maci.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round9/maci2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 15,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "legitimacy",
+      "images": [
+        {
+          "src": "/images/legitimacy-files/chart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/hive.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/coordinationgame.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/byzantinegeneral.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/bitcoin1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/bitcoin2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/cccp.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/matching.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/jack.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "legitimacy_ES",
+      "images": [
+        {
+          "src": "/images/legitimacy-files/chart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/hive.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/coordinationgame.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/byzantinegeneral.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/bitcoin1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/bitcoin2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/cccp.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/matching.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/legitimacy-files/jack.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "election",
+      "images": [
+        {
+          "src": "/images/election-files/neoliberal.png",
+          "ok": true
+        },
+        {
+          "src": "/images/election-files/predictit_prices.png",
+          "ok": true
+        },
+        {
+          "src": "/images/election-files/augur_prices.png",
+          "ok": true
+        },
+        {
+          "src": "/images/election-files/nate_biden.png",
+          "ok": true
+        },
+        {
+          "src": "/images/election-files/pipeline.png",
+          "ok": true
+        },
+        {
+          "src": "/images/election-files/winnings.png",
+          "ok": true
+        },
+        {
+          "src": "/images/election-files/q.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/election-files/chartovertime.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "snarks",
+      "images": [
+        {
+          "src": "/images/snarks-files/randomsample.png",
+          "ok": true
+        },
+        {
+          "src": "/images/snarks-files/SchwartzZippel.png",
+          "ok": true
+        },
+        {
+          "src": "/images/snarks-files/FRI.png",
+          "ok": true
+        },
+        {
+          "src": "/images/snarks-files/clock.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "recovery",
+      "images": [
+        {
+          "src": "/images/social-recovery-files/diag1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/social-recovery-files/diag2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/social-recovery-files/loopring.png",
+          "ok": true
+        },
+        {
+          "src": "/images/social-recovery-files/argent.png",
+          "ok": true
+        },
+        {
+          "src": "/images/social-recovery-files/argentrecovery.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "rollup",
+      "images": [
+        {
+          "src": "/images/rollup-files/diag1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/rollup-files/diag2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/rollup-files/tree.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "rollup_ES",
+      "images": [
+        {
+          "src": "/images/rollup-files/diag1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/rollup-files/diag2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/rollup-files/tree.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "endnotes",
+      "images": [
+        {
+          "src": "/images/endnotes-files/monkey1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/endnotes-files/rocket.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/results2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/results3.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/endnotes-files/forks.png",
+          "ok": true
+        },
+        {
+          "src": "/images/endnotes-files/swisspaper.png",
+          "ok": true
+        },
+        {
+          "src": "/images/endnotes-files/monkey2.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "concave",
+      "images": [
+        {
+          "src": "/images/convex-files/convex1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/convex-files/carnivore.png",
+          "ok": true
+        },
+        {
+          "src": "/images/convex-files/laffer.png",
+          "ok": true
+        },
+        {
+          "src": "/images/convex-files/streetmap2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/convex-files/saddlepoint.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "pos2020",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "pos2020_zhTW",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "round7",
+      "images": [
+        {
+          "src": "/images/round_7_files/results1.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/results2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/results3.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/matching.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/categories.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/brightid.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/zkrollups.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "round7_FR",
+      "images": [
+        {
+          "src": "/images/round_7_files/results1.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/results2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/results3.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/matching.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/categories.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/brightid.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round_7_files/zkrollups.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "coordination",
+      "images": [
+        {
+          "src": "/images/coordination/map.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/coordination/mining_centralization.png",
+          "ok": true
+        },
+        {
+          "src": "/images/coordination/forkwars.png",
+          "ok": true
+        },
+        {
+          "src": "/images/coordination/structure.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "trust",
+      "images": [
+        {
+          "src": "/images/trust/trustout.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "philosophy",
+      "images": [
+        {
+          "src": "/images/philosophy/badminer.png",
+          "ok": true
+        },
+        {
+          "src": "/images/philosophy/definition_of_bitcoin.png",
+          "ok": true
+        },
+        {
+          "src": "/images/philosophy/wasabi.png",
+          "ok": true
+        },
+        {
+          "src": "/images/philosophy/lonely.png",
+          "ok": true
+        },
+        {
+          "src": "/images/philosophy/fraudproof.png",
+          "ok": true
+        },
+        {
+          "src": "/images/philosophy/finalizer.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "round6",
+      "images": [
+        {
+          "src": "/images/round6/tech.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/community.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/techtable.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/communitytable.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/daocoinvote.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/quadraticpayments.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/blacklives.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/pic1.jpeg",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/pic2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round6/pic3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "homomorphic",
+      "images": [
+        {
+          "src": "/images/fhe/HomoEncrypt.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fhe/HomoEncrypt2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fhe/approx_gcd.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fhe/bootstrapping.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fhe/lwe.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fhe/relin.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fhe/table.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fhe/table2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fhe/table3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "round5",
+      "images": [
+        {
+          "src": "/images/round5/tech2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/media2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/media_scatter.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/tech_scatter.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/tgerring.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/QF1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/QF2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/split.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/QF3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/meme.jpeg",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/collusion_tweet.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round5/health2.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 12,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "garbled",
+      "images": [
+        {
+          "src": "/images/garbled/circuit.png",
+          "ok": true
+        },
+        {
+          "src": "/images/garbled/circuit2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/garbled/circuit2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "election_zhTW",
+      "images": [
+        {
+          "src": "/images/_remote/SOnzQr7_b5391dfa39cc3d3a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/VWUMXSM_e8cd07c916407318.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/DDXKsu3_03d3d9ec6fb7a476.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/66VNN4m_3d7db8ccf3446be5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/Uel7WLY_97af5daf173e12e2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/YuqbYtM_a3f777255e0b5861.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/VFWHnnl_d2b752086d1cbc47.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 7,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "round4",
+      "images": [
+        {
+          "src": "/images/round4-files/tech_vertical.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/media_vertical.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/tweet1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/antiprosynth1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/antiprosynth2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/antiprosynth3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/threelayer.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/tweet2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/round4-files/tweet3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "mvb",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "christmas",
+      "images": [
+        {
+          "src": "/images/christmas-files/chess_tweet.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/chess.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/tic4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/tic4_2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/tic4_3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/tic4_4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/tic4_5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/tic4_6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/tic4_7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/tic4_8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/cards1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/cards2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/christmas-files/cards3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 13,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "quadratic",
+      "images": [
+        {
+          "src": "/images/qv-files/Market1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/Market8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/Market9.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/Market10.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/Market8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/Market10.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/Market9.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/qv_triangle.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/Market7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/tug_of_war.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/quadratic_funding.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/round3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/ads1.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/ads2.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/ads3.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/ads4.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/ads5.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/qv-files/Oprah.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 18,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "progress",
+      "images": [
+        {
+          "src": "/images/progress-files/happy_face7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/progress-files/happy_face2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 16,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "gitcoin",
+      "images": [
+        {
+          "src": "/images/gitcoin-files/round3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gitcoin-files/chart2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gitcoin-files/correlations.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gitcoin-files/ratios.jpeg",
+          "ok": true
+        },
+        {
+          "src": "/images/gitcoin-files/deltas.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "story",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "plonk",
+      "images": [
+        {
+          "src": "/images/plonk-files/Tradeoffs.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plonk-files/Circuit.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plonk-files/Circuit2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plonk-files/polynomial_graph.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plonk-files/polynomial_graph3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "hybrid_layer_2",
+      "images": [
+        {
+          "src": "/images/hybrid-layer-2-files/RollupAnatomy.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/fisherman_dilemma_1_03b6304a5a57f147.png",
+          "ok": true
+        },
+        {
+          "src": "/images/hybrid-layer-2-files/Plasma Cash 0.png",
+          "ok": true
+        },
+        {
+          "src": "/images/hybrid-layer-2-files/Plasma Cash 1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/hybrid-layer-2-files/Plasma Cash 2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "plasma_vs_sharding",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "fft",
+      "images": [
+        {
+          "src": "/images/fft-files/elephant1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fft-files/elephant3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fft-files/elephant2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fft-files/sorting.png",
+          "ok": true
+        },
+        {
+          "src": "/images/fft-files/addmult.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "control_as_liability",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "free_speech",
+      "images": [
+        {
+          "src": "/images/free-speech-files/theymos.png",
+          "ok": true
+        },
+        {
+          "src": "/images/free-speech-files/theymos2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/free-speech-files/theymos3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/free-speech-files/me_against_craig.png",
+          "ok": true
+        },
+        {
+          "src": "/images/free-speech-files/craigwright.png",
+          "ok": true
+        },
+        {
+          "src": "/images/free-speech-files/craigwright2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "collusion",
+      "images": [
+        {
+          "src": "/images/collusion-files/screenie.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/donuts.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/clickfarm.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/buyaccs.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/4236db5226633dcc00bb4924f55db33488707488_ffa48e917331d58a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/cocacola.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/bitconnect.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/htcphone.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "cantor",
+      "images": [
+        {
+          "src": "/images/_remote/48a4c62b5caf3bceac2769c0.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "cbc_casper",
+      "images": [
+        {
+          "src": "/images/cbc-casper-files/Chain3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain9.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain10.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain11.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain11point5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain12.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain13.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain14.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain15.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain16.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain17.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain18.png",
+          "ok": true
+        },
+        {
+          "src": "/images/cbc-casper-files/Chain19.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 18,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "central_planning",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "layer_1",
+      "images": [
+        {
+          "src": "/images/layer-1-files/Layer2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "99_fault_tolerant",
+      "images": [
+        {
+          "src": "/images/99-fault-tolerant-files/Lamport.png",
+          "ok": true
+        },
+        {
+          "src": "/images/99-fault-tolerant-files/Lamport2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/99-fault-tolerant-files/Lamport3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "starks_part_3",
+      "images": [
+        {
+          "src": "/images/starks-part-3-files/MIMC.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-3-files/MIMC2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-3-files/MultiInv.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-3-files/radix2fft.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-3-files/fri7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-3-files/RootsOfUnity.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-3-files/P_I_and_B.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-3-files/P_I_and_B_2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 8,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "radical_markets",
+      "images": [
+        {
+          "src": "/images/radical-markets-files/quadratic_voting.png",
+          "ok": true
+        },
+        {
+          "src": "/images/radical-markets-files/metamask1.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 4
+    },
+    {
+      "slug": "plutocracy",
+      "images": [
+        {
+          "src": "/images/_remote/v2-a4b7403626be584f21d47837190e99e0_1200x500_663dc6ccfab167ab.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/plutocracy-files/plutocracy_image1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/plutocracy-files/plutocracy_image2.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "pos_faq",
+      "images": [
+        {
+          "src": "/images/_remote/possec_734eb8845e5f42a1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/powsec_b1a3d7e26d4485ef.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/slasher1sec_038fa26d79d5b810.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/slasher2sec_7b7d0cb7cf890b70.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 1
+    },
+    {
+      "slug": "sharding_faq",
+      "images": [
+        {
+          "src": "/images/_remote/image02_f9070fe9cb6bc05e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/image00_095ef186576366fb.gif",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/image03_984e675db400d03c.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/image01_edebf674c8ed5f3d.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "voting",
+      "images": [
+        {
+          "src": "/images/voting-files/decisionfunction.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/coordinationgame.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/byzantinegeneral.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/vote2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/vote3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/vote1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/86bac4f0efef3b8a718ceb58.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/liskpool1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/liskpool2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/evqfsMj_f0d9a17d103dc403.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/86bac4f0efef3b8a718ceb58.png",
+          "ok": true
+        },
+        {
+          "src": "/images/voting-files/governance3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/top_marginal_income_tax_rate_1913-2003_b9ea4d5fb343ae6d.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 14,
+      "svg_count": 0,
+      "missing_sources": 1
+    },
+    {
+      "slug": "gas_analysis",
+      "images": [
+        {
+          "src": "/images/gas-analysis-files/gas_anal1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gas-analysis-files/gas_anal2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/gas-analysis-files/gas_anal3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "starks_part_2",
+      "images": [
+        {
+          "src": "/images/starks-part-2-files/fri1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/proximity1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/proximity2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/proximity4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/proximity3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/fri2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/fri3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/fri4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/fri5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/fri6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-2-files/fri7.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 12,
+      "svg_count": 0,
+      "missing_sources": 1
+    },
+    {
+      "slug": "starks_part_1",
+      "images": [
+        {
+          "src": "/images/starks-part-1-files/starks_pic1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-1-files/starks_pic2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-1-files/starks_pic_2p5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-1-files/starks_pic3.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-1-files/starks_pic4.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-1-files/starks_pic5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-1-files/starks_pic6.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-1-files/starks_pic7.png",
+          "ok": true
+        },
+        {
+          "src": "/images/starks-part-1-files/starks_pic8.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 9,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "moe",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "prehistory",
+      "images": [
+        {
+          "src": "/images/prehistory-files/ultimatescripting.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/ethereumwhitepaper.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/txfee.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/gavwoodmessage.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/jeffreywilcke.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/web3suite.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/amiller1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/amiller2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/daggerspec.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/hashimoto.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/yellowpaper.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/leastauthority.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/berlin.png",
+          "ok": true
+        },
+        {
+          "src": "/images/prehistory-files/release.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 14,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "metcalfe",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "triangle_of_harm",
+      "images": [
+        {
+          "src": "/images/triangle-of-harm-files/triangle_of_harm.png",
+          "ok": true
+        },
+        {
+          "src": "/images/triangle-of-harm-files/mouthshut.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/triangle-of-harm-files/canthearyou.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "marketmakers",
+      "images": [
+        {
+          "src": "/images/marketmakers-files/indep_diag1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/marketmakers-files/indep_diag2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/marketmakers-files/marketmaker.png",
+          "ok": true
+        },
+        {
+          "src": "/images/marketmakers-files/indep_diag3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 4,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "sales",
+      "images": [
+        {
+          "src": "/images/sales-files/msc_chart.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/fbf5640f3c6d1dc1e9263b95.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/2d2e64c8b6e306d15b3261d5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/sales-files/gnosis_auction.png",
+          "ok": true
+        },
+        {
+          "src": "/images/sales-files/gnosis_price_pic.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 5,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "coordination_problems",
+      "images": [
+        {
+          "src": "/images/coordination-problems-files/ethblockchain_oneblock.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 1,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "forks_and_markets",
+      "images": [
+        {
+          "src": "/images/forks-and-markets-files/venn.png",
+          "ok": true
+        },
+        {
+          "src": "/images/forks-and-markets-files/4RqDn4J.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 2,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "a_note_on_charity",
+      "images": [
+        {
+          "src": "/images/a-note-on-charity-files/pic1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/a-note-on-charity-files/pic2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/a-note-on-charity-files/pic3.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "zk_snarks",
+      "images": [
+        {
+          "src": "/images/_remote/d3599e6fc8b8091673c2f5c8.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/c25e4685e4745e1e4b8f2d03.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 2,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "exploring_ecp",
+      "images": [
+        {
+          "src": "/images/_remote/0e56975d29825dcecfd8253e.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/db4421a9d35b04b4f4b7c265.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/22b2f9d609b6352632033b39.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 3,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "pos_design",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "pos_design_TR",
+      "images": [],
+      "source_image_count": 0,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "qap",
+      "images": [
+        {
+          "src": "/images/_remote/8955a544772e1b0524c4b66e.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/f19293be23c121bce0a411f2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/af1dddcf0ef6edde71c2bcf5.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/03dcd35e53843e404e06439f.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/ee469abb9729c1d388d50755.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/24e20976c310aa0ad3d3b7fd.png",
+          "ok": true
+        }
+      ],
+      "source_image_count": 6,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "On_Collusion_DE",
+      "images": [
+        {
+          "src": "/images/collusion-files/screenie.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/donuts.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/clickfarm.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/buyaccs.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/4236db5226633dcc00bb4924f55db33488707488_ffa48e917331d58a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/cocacola.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/bitconnect.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/htcphone.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "On_Collusion_IT",
+      "images": [
+        {
+          "src": "/images/collusion-files/screenie.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/donuts.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/clickfarm.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/buyaccs.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/4236db5226633dcc00bb4924f55db33488707488_ffa48e917331d58a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/cocacola.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/bitconnect.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/htcphone.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "On_Collusion_Polish",
+      "images": [
+        {
+          "src": "/images/collusion-files/screenie.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/donuts.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/clickfarm.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/buyaccs.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/4236db5226633dcc00bb4924f55db33488707488_ffa48e917331d58a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/cocacola.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/bitconnect.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/htcphone.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    },
+    {
+      "slug": "On_Collusion_Portuguese",
+      "images": [
+        {
+          "src": "/images/collusion-files/screenie.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/donuts.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf1.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/mapleleaf2.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/clickfarm.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/buyaccs.png",
+          "ok": true
+        },
+        {
+          "src": "/images/_remote/4236db5226633dcc00bb4924f55db33488707488_ffa48e917331d58a.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/cocacola.jpg",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/bitconnect.png",
+          "ok": true
+        },
+        {
+          "src": "/images/collusion-files/htcphone.jpg",
+          "ok": true
+        }
+      ],
+      "source_image_count": 10,
+      "svg_count": 0,
+      "missing_sources": 0
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review of Optimism retro funding round 1 — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Review of Optimism retro funding round 1</h1><div class="meta-row"><span class="pill">2021-11-16</span><span class="pill">4343 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/11/16/retro1.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/retro1.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Ethereum protocol</span><span class="tag theme">Economics and public goods</span><span class="tag">General</span><span class="tag">Blockchains</span><span class="tag">Economics</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch and Haonan Li for feedback and review, and Jinglan Wang for discussion.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review of Optimism retro funding round 1 — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Review of Optimism retro funding round 1</h1><div class="meta-row"><span class="pill">2021-11-16</span><span class="pill">4343 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/11/16/retro1.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/retro1.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span><span class="tag theme">Economics</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch and Haonan Li for feedback and review, and Jinglan Wang for discussion.</em></p>
 <p>Last month, <a href="https://www.optimism.io/">Optimism</a> ran their first round of <a href="https://medium.com/ethereum-optimism/retroactive-public-goods-funding-33c9b7d00f0c">retroactive public goods funding</a>, allocating a total of \$1 million to 58 projects to reward the good work that these projects have already done for the Optimism and Ethereum ecosystems. In addition to being the first major retroactive general-purpose public goods funding experiment, it's also the first experiment in a new kind of governance through <strong>badge holders</strong> - not a very small decision-making board and also not a fully public vote, but instead a quadratic vote among a medium-sized group of 22 participants.</p>
 <p>The entire process was highly transparent from start to finish:</p>
 <ul>
@@ -8,31 +8,35 @@
 <li>The full results, and the individual badge holder votes that went into the results, can be viewed <a href="https://docs.google.com/spreadsheets/d/1g4ilAByMNQsmlBC8cskQip7Ojd_qK6IhozJCyoVfU9k">in this spreadsheet</a></li>
 </ul>
 <p>And finally, here are the results in an easy-to-read chart form:</p>
-<center><br>
-
-![](../images/retro1/resultschart.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/retro1/resultschart.png"/></p>
+</div>
+<p><br/></p>
 <p>Much like the <a href="../index.html#round9">Gitcoin quadratic funding</a> rounds and the <a href="https://www.molochdao.com/">MolochDAO</a> grants, this is yet another instance of the Ethereum ecosystem establishing itself as a key player in the innovative public goods funding mechanism design space. But what can we learn from this experiment?</p>
 <h2>Analyzing the results</h2>
 <p>First, let us see if there are any interesting takeaways that can be seen by looking at the results. But what do we compare the results to? The most natural point of comparison is the other major public goods funding experiment that we've had so far: the Gitcoin quadratic funding rounds (in this case, round 11).</p>
-<center><br><table class="transparent centered">
-
+<div class="source-center">
+<p><br/><table class="transparent centered" markdown="1"></table></p>
 <tr>
-<td><h3>Gitcoin round 11 (tech only)</h3></td>
-<td><h3>Optimism retro round 1</h3></td>
+<td>
+<h3>Gitcoin round 11 (tech only)</h3>
+</td>
+<td>
+<h3>Optimism retro round 1</h3>
+</td>
 </tr>
-<tr><td>
+<tr>
+<td>
+<img alt="" src="/images/retro1/gitcoinresults.png"/>
+</td>
+<td>
+<img alt="" src="/images/retro1/resultschart.png"/>
+</td>
+</tr>
 
-![](../images/retro1/gitcoinresults.png)
-
-</td><td>
-
-![](../images/retro1/resultschart.png)
-
-</td></tr></table></center>
-<p><br></p>
+</div>
+<p><br/></p>
 <p>Probably the most obvious property of the Optimism retro results that can be seen without any comparisons is the category of the winners: <strong>every major Optimism retro winner was a technology project</strong>. There was nothing in the badge holder instructions that specified this; non-tech projects (say, the translations at <a href="http://ethereum.cn/">ethereum.cn</a>) were absolutely eligible. And yet, due to some combination of choice of badge holders and subconscious biases, the round seems to have been understood as being tech-oriented. Hence, I restricted the Gitcoin results in the table above to technology ("DApp Tech" + "Infra Tech") to focus on the remaining differences.</p>
 <p>Some other key remaining differences are:</p>
 <ul>
@@ -44,14 +48,12 @@
 <p>Of course, this could have two causes: (i) a smaller but more skilled number of badge holders ("technocrats") can make better decisions than "the crowd", and (ii) it's easier to judge quality retroactively than ahead of time. And this gets us an interesting question: <strong>what if a simple way to summarize much of the above findings is that technocrats are smarter but the crowd is more diverse</strong>?</p>
 <h2>Could we make badge holders and their outputs more diverse?</h2>
 <p>To better understand the problem, let us zoom in on the one specific example that I already mentioned above: <a href="http://ethereum.cn/">ethereum.cn</a>. This is an excellent Chinese Ethereum community project (though not the only one! See also <a href="https://www.ethplanet.org/">EthPlanet</a>), which has been providing a lot of resources in Chinese for people to learn about Ethereum, including translations of many highly technical articles written by Ethereum community members and about Ethereum originally in English.</p>
-<center><br>
-
-<a href="http://ethereum.cn/"><img src="../images/retro1/ethereumcn.png" /></a>
-
-_Ethereum.cn webpage. Plenty of high quality technical material - though they have still not yet gotten the memo that they were [supposed to rename](https://notes.ethereum.org/@timbeiko/great-renaming) "eth2" to "consensus layer". Minus ten retroactive reward points for them._
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><a href="http://ethereum.cn/"><img src="/images/retro1/ethereumcn.png"/></a></p>
+<p><em>Ethereum.cn webpage. Plenty of high quality technical material - though they have still not yet gotten the memo that they were <a href="https://notes.ethereum.org/@timbeiko/great-renaming">supposed to rename</a> "eth2" to "consensus layer". Minus ten retroactive reward points for them.</em></p>
+</div>
+<p><br/></p>
 <p>What knowledge does a badge holder need to be able to effectively determine whether ethereum.cn is an awesome project, a well-meaning but mediocre project that few Chinese people actually visit, or a scam? Likely the following:</p>
 <ul>
 <li>Ability to speak and understand Chinese</li>
@@ -125,12 +127,10 @@ _Ethereum.cn webpage. Plenty of high quality technical material - though they ha
 <h2>Nominations</h2>
 <p>In this round, anyone could nominate projects by submitting them in a Google form, and there were only 106 projects nominated. What about the next round, now that people know for sure that they stand a chance at getting thousands of dollars in payout? What about the round a year in the hypothetical future, when fees from millions of daily transactions are paying into the retro funding rounds, and individual projects are getting more money than the entire round is today?</p>
 <p>Some kind of multi-level structure for nominations seems inevitable. There's probably no need to enshrine it directly into the voting rules. Instead, we can look at this as one particular way of changing the structure of the discussion: nomination rules filter out the nominations that badge holders need to look at, and anything the badge holders do not look at will get zero votes by default (unless a badge holder <em>really</em> cares to bypass the rules because they have their own reasons to believe that some project is valuable).</p>
-<center><br>
-
-![](../images/retro1/nominations.png){.padded}
-
-</center>
-
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/retro1/nominations.png"/></p>
+</div>
 <p>Some possible ideas:</p>
 <ul>
 <li><strong>Badge holder pre-approval</strong>: for a proposal to become visible, it must be approved by N badge holders (eg. N=3?). Any N badge holders could pre-approve any project; this is an anti-spam speed bump, not a gate-keeping sub-committee.</li>
@@ -143,7 +143,7 @@ _Ethereum.cn webpage. Plenty of high quality technical material - though they ha
 <p>The first part of the post-round retrospective discussion was taken up by discussion of conflict of interest rules. The <a href="https://www.notion.so/optimismpbc/Public-Badge-Holder-Manual-d05c3695ef684d1fb62ef38690fb3ff7">badge holder instructions</a> include the following lovely clause:</p>
 <blockquote>
 <ol>
-<li>&nbsp; <strong>No self-dealing or conflicts of interest</strong> <br>
+<li>  <strong>No self-dealing or conflicts of interest</strong> <br/>
 RetroDAO governance participants should refrain from voting on sending funds to organizations where any portion of those funds is expected to flow to them, their other projects, or anyone they have a close personal or economic relationship with.</li>
 </ol>
 </blockquote>

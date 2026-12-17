@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Revenue-Evil Curve: a different way to think about prioritizing public goods funding — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>The Revenue-Evil Curve: a different way to think about prioritizing public goods funding</h1><div class="meta-row"><span class="pill">2022-10-28</span><span class="pill">2779 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/10/28/revenue_evil.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/revenue_evil.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Economics and public goods</span><span class="tag">General</span><span class="tag">Economics</span><span class="tag">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch, Hasu and Tina Zhen for feedback and review.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Revenue-Evil Curve: a different way to think about prioritizing public goods funding — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>The Revenue-Evil Curve: a different way to think about prioritizing public goods funding</h1><div class="meta-row"><span class="pill">2022-10-28</span><span class="pill">2779 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/10/28/revenue_evil.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/revenue_evil.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Economics</span><span class="tag theme">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch, Hasu and Tina Zhen for feedback and review.</em></p>
 <p>Public goods are an incredibly important topic in any large-scale ecosystem, but they are also one that is often surprisingly tricky to define. There is an economist definition of public goods - <a href="https://en.wikipedia.org/wiki/Public_good_(economics)">goods that are non-excludable and non-rivalrous</a>, two technical terms that taken together mean that it's difficult to provide them through private property and market-based means. There is a layman's definition of public good: "anything that is good for the public". And there is a democracy enthusiast's definition of public good, which includes connotations of public participation in decision-making.</p>
 <p>But more importantly, when the abstract category of non-excludable non-rivalrous public goods interacts with the real world, in almost any specific case there are all kinds of subtle edge cases that need to be treated differently. A park is a public good. But what if you add a $5 entrance fee? What if you fund it by auctioning off the right to have a statue of the winner in the park's central square? What if it's maintained by a semi-altruistic billionaire that enjoys the park for personal use, and designs the park around their personal use, but still leaves it open for anyone to visit?</p>
 <p>This post will attempt to provide a different way of analyzing "hybrid" goods on the spectrum between private and public: <strong>the revenue-evil curve</strong>. We ask the question: what are the tradeoffs of different ways to monetize a given project, and how much good can be done by adding external subsidies to remove the pressure to monetize? This is far from a universal framework: it assumes a "mixed-economy" setting in a single monolithic "community" with a commercial market combined with subsidies from a central funder. But it can still tell us a lot about how to approach funding public goods in crypto communities, countries and many other real-world contexts today.</p>
@@ -18,12 +18,11 @@
 <li><strong>Excludability</strong>: how difficult is it to prevent specific individuals, eg. those who do not pay, from enjoying the good?</li>
 </ul>
 <p>Such a chart might look like this:</p>
-<center><br>
-
-![](../images/revenue_evil/excludable_rivalrous.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/revenue_evil/excludable_rivalrous.png"/></p>
+</div>
+<p><br/></p>
 <ul>
 <li>Alice's ETH is completely excludable (she has total power to choose who gets her coins), and crypto coins are rivalrous (if one person owns a particular coin, no one else owns that same coin)</li>
 <li>Bob's plane tickets are excludable, but a tiny bit less rivalrous: there's a chance the plane won't be full.</li>
@@ -41,12 +40,11 @@
 </blockquote>
 <p>The word "evil" here is absolutely not meant to imply that no quantity of evil is acceptable, and that if you can't fund a project without committing evil you should not do it at all. Many projects make hard tradeoffs that hurt their customers and community in order to ensure sustainable funding, and often the value of the project existing at all greatly outweighs these harms. But nevertheless, the goal is to highlight that <strong>there is a tragic aspect to many monetization schemes, and public goods funding can provide value by giving existing projects a financial cushion that enables them to avoid such sacrifices</strong>.</p>
 <p>Here is a rough attempt at plotting the revenue-evil curves of our six examples above:</p>
-<center><br>
-
-![](../images/revenue_evil/revenue_evil.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/revenue_evil/revenue_evil.png"/></p>
+</div>
+<p><br/></p>
 <ul>
 <li>For Alice, selling her ETH at market price is actually the <em>most</em> compassionate thing she could do. If she sells more cheaply, she will almost certainly create an on-chain gas war, trader HFT war, or other similarly value-destructive financial conflict between everyone trying to claim her coins the fastest. Selling above market price is not even an option: no one would buy.</li>
 <li>For Bob, the socially-optimal price to sell at is the highest price at which all tickets get sold out. If Bob sells below that price, tickets will sell out quickly and some people will not be able to get seats at all even if they really need them (underpricing may have a few countervailing benefits by giving opportunities to poor people, but it is <a href="../index.html#prices">far from the most efficient</a> way to achieve that goal). Bob could also sell <em>above</em> market price and potentially earn a higher profit at the cost of selling fewer seats and (from the god's-eye perspective) needlessly excluding people.</li>
@@ -83,5 +81,5 @@
 <h2>Conclusions</h2>
 <p>Excludability and rivalrousness are important dimensions of a good, that have really important consequences for its ability to monetize itself, and for answering the question of how much harm can be averted by funding it out of some public pot. But especially once more complex projects enter the fray, these two dimensions quickly start to become insufficient for determining how to prioritize funding. Most things are not pure public goods: they are some hybrid in the middle, and there are many dimensions on which they could become more or less public that do not easily map to "exclusion".</p>
 <p>Looking at the revenue-evil curve of a project gives us another way of measuring the statistic that really matters: how much harm can be averted by relieving a project of one dollar of monetization pressure? Sometimes, the gains from relieving monetization pressure are decisive: there just is no way to fund certain kinds of things through commercial channels, until you can find one single user that benefits from them enough to fund them unilaterally. Other times, commercial funding options exist, but have harmful side effects. Sometimes these effects are smaller, sometimes they are greater. Sometimes a small piece of an individual project has a clear tradeoff between pro-social choices and increasing monetization. And, still other times, projects just fund themselves, and there is no need to subsidize them - or at least, uncertainties and hidden information make it too hard to create a subsidy schedule that does more good than harm. It's always better to prioritize funding in order of greatest gains to smallest; and how far you can go depends on how much funding you have.</p>
-<hr />
-<p><a id="footnote1" /><small> * I did not accept sponsorship money from <a href="https://athleticgreens.com/en">Athletic Greens</a>. But the podcaster Lex Fridman did. And no, I did not accept sponsorship money from Lex Fridman either. But maybe someone else did. Whatevs man, as long as we can keep getting podcasts funded so they can be free-to-listen without annoying people too much, it's all good, you know? </small></p></article></div></body></html>
+<hr/>
+<p><a id="footnote1"></a><small> * I did not accept sponsorship money from <a href="https://athleticgreens.com/en">Athletic Greens</a>. But the podcaster Lex Fridman did. And no, I did not accept sponsorship money from Lex Fridman either. But maybe someone else did. Whatevs man, as long as we can keep getting podcasts funded so they can be free-to-listen without annoying people too much, it's all good, you know? </small></p></article></div></body></html>

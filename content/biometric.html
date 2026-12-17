@@ -1,36 +1,32 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What do I think about biometric proof of personhood? — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>What do I think about biometric proof of personhood?</h1><div class="meta-row"><span class="pill">2023-07-24</span><span class="pill">6588 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/07/24/biometric.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/biometric.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag theme">Economics and public goods</span><span class="tag theme">Philosophy and politics</span><span class="tag">General</span><span class="tag">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to the Worldcoin team, the Proof of Humanity community and Andrew Miller for discussion.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What do I think about biometric proof of personhood? — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>What do I think about biometric proof of personhood?</h1><div class="meta-row"><span class="pill">2023-07-24</span><span class="pill">6588 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/07/24/biometric.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/biometric.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to the Worldcoin team, the Proof of Humanity community and Andrew Miller for discussion.</em></p>
 <p>One of the trickier, but potentially one of the most valuable, gadgets that people in the Ethereum community have been trying to build is a decentralized proof-of-personhood solution. <a href="https://berkeley-defi.github.io/assets/material/Proof%20of%20Person.pdf">Proof of personhood</a>, aka the "<a href="../index.html#progress#numberfifteensic">unique-human problem</a>", is a limited form of real-world identity that asserts that a given registered account is controlled by a real person (and a different real person from every other registered account), ideally without revealing <em>which</em> real person it is.</p>
 <p>There have been a few efforts at tackling this problem: <a href="https://proofofhumanity.id/">Proof of Humanity</a>, <a href="https://www.brightid.org/">BrightID</a>, <a href="https://www.idena.io/">Idena</a> and <a href="https://circles.garden/">Circles</a> come up as examples. Some of them come with their own applications (often a UBI token), and some have found use in <a href="https://passport.gitcoin.co">Gitcoin Passport</a> to verify which accounts are valid for quadratic voting. Zero-knowledge tech like <a href="https://sismo.io/">Sismo</a> adds privacy to many of these solutions. More recently, we have seen the rise of a much larger and more ambitious proof-of-personhood project: <a href="https://whitepaper.worldcoin.org/">Worldcoin</a>.</p>
 <p>Worldcoin was co-founded by Sam Altman, who is best known for being the CEO of OpenAI. The <a href="https://worldcoin.org/blog/engineering/humanness-in-the-age-of-ai">philosophy behind the project</a> is simple: AI is going to create a lot of abundance and wealth for humanity, but it also may kill very many people's <a href="https://www.wsj.com/amp/articles/chatgpt-sam-altman-artificial-intelligence-openai-b0e1c8c9">jobs</a> and make it almost impossible to tell who even is a human and not a bot, and so we need to plug that hole by (i) creating a really good proof-of-personhood system so that humans can prove that they actually are humans, and (ii) giving everyone a UBI. Worldcoin is unique in that it relies on highly sophisticated biometrics, scanning each user's <a href="https://en.wikipedia.org/wiki/Iris_(anatomy)">iris</a> using a piece of specialized hardware called "the Orb":</p>
-<center><br>
-
-![](../images/biometric/orb.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/biometric/orb.png"/></p>
+</div>
+<p><br/></p>
 <p>The goal is to produce a large number of these Orbs and widely distribute them around the world and put them <a href="https://twitter.com/mh1/status/1674075646190919683">in public places</a> to make it easy for anyone to get an ID. To Worldcoin's credit, they have also <a href="https://whitepaper.worldcoin.org/decentralization-and-open-sourcing">committed</a> to decentralize over time. At first, this means technical decentralization: being an L2 on Ethereum using <a href="https://worldcoin.org/blog/announcements/worldcoin-commits-optimism-superchain-vision-ahead-mainnet-launch">the Optimism stack</a>, and protecting users' privacy with <a href="https://worldcoin.org/blog/worldcoin/solving-for-privacy-worldcoin-approach-keeping-information-safe">ZK-SNARKs and other cryptographic techniques</a>. Later on, it includes decentralizing governance of the system itself.</p>
 <p>Worldcoin has been criticized for privacy and security concerns around the Orb, design issues in its "coin", and for <a href="https://www.technologyreview.com/2022/04/06/1048981/worldcoin-cryptocurrency-biometrics-web3/">ethical issues</a> around some <a href="https://twitter.com/resistancemoney/status/1677260312951816193">choices</a> that the company has made. Some of the criticisms are highly specific, focusing on decisions made by the project that could easily have been made in another way - and indeed, that the Worldcoin project itself may be willing to change. Others, however, raise the more fundamental concern of whether or not biometrics - not just the eye-scanning biometrics of Worldcoin, but also the simpler face-video-uploads and verification games used in Proof of Humanity and Idena - are a good idea at all. And still others <a href="https://twitter.com/lakshmansankar/status/1682660621966245888">criticize proof of personhood in general</a>. Risks include unavoidable privacy leaks, further erosion of people's ability to navigate the internet anonymously, coercion by authoritarian governments, and the potential impossibility of being secure at the same time as being decentralized.</p>
-<center><br>
-
-![](../images/biometric/risk_chart.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/biometric/risk_chart.png"/></p>
+</div>
+<p><br/></p>
 <p>This post will talk about these issues, and go through some arguments that can help you decide whether or not bowing down and scanning your eyes (or face, or voice, or...) before our new spherical overlords is a good idea, and whether or not the natural alternatives - either using social-graph-based proof of personhood or giving up on proof of personhood entirely - are any better.</p>
 <h2>What is proof of personhood and why is it important?</h2>
 <p>The simplest way to define a proof-of-personhood system is: it creates a list of public keys where the system guarantees that each key is controlled by a unique human. In other words, if you're a human, you can put one key on the list, but you can't put two keys on the list, and if you're a bot you can't put any keys on the list.</p>
 <p>Proof of personhood is valuable because it solves a lot of anti-spam and anti-concentration-of-power problems that many people have, in a way that avoids dependence on centralized authorities and reveals the minimal information possible. If proof of personhood is not solved, decentralized governance (including "micro-governance" like votes on social media posts) <a href="../index.html#voting3">becomes much easier</a> to <a href="../index.html#plutocracy">capture</a> by <a href="../index.html#limits">very wealthy actors</a>, including hostile governments. Many services would only be able to prevent denial-of-service attacks by setting a price for access, and sometimes a price high enough to keep out attackers is also too high for many lower-income legitimate users.</p>
 <p>Many major applications in the world today deal with this issue by using government-backed identity systems such as credit cards and passports. This solves the problem, but it makes large and perhaps unacceptable sacrifices on privacy, and can be trivially attacked by governments themselves.</p>
-<center><br>
-
-![](../images/biometric/scylla_charybdis.png)
-
-<small><i>
-
-How many proof of personhood proponents see the two-sided risk that we are facing. [Image source](https://www.bijniernet.nl/2020/06/het-risico-in-tijden-van-corona-tussen-scylla-en-charybdis-gerlof-valk/).
-
-</i></small></center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/biometric/scylla_charybdis.png"/></p>
+<p><small><i></i></small></p>
+<p>How many proof of personhood proponents see the two-sided risk that we are facing. <a href="https://www.bijniernet.nl/2020/06/het-risico-in-tijden-van-corona-tussen-scylla-en-charybdis-gerlof-valk/">Image source</a>.</p>
+<p></p>
+</div>
+<p><br/></p>
 <p>In many proof-of-personhood projects - not just Worldcoin, but also Proof of Humanity, Circles and others - the "flagship application" is a built-in "N-per-person token" (sometimes called a "UBI token"). Each user registered in the system receives some fixed quantity of tokens each day (or hour, or week). But there are plenty of other applications: </p>
 <ul>
 <li>Airdrops for token distributions</li>
@@ -71,16 +67,14 @@ How many proof of personhood proponents see the two-sided risk that we are facin
 <h2>How do biometric proof-of-personhood schemes address privacy issues?</h2>
 <p>The most obvious, and greatest, potential privacy leak that any proof-of-personhood system has is linking each action that a person takes to a real-world identity. This data leak is very large, arguably unacceptably large, but fortunately it is easy to solve with <strong><a href="../index.html#using_snarks">zero knowledge proof</a></strong> technology. Instead of directly making a signature with a private key whose corresponding public key is in the database, a user could make a ZK-SNARK proving that they own the private key whose corresponding public key is <em>somewhere</em> in the database, without revealing which specific key they have. This can be done generically with tools like <a href="https://www.sismo.io/">Sismo</a> (see <a href="https://app.sismo.io/proof-of-humanity">here</a> for the Proof of Humanity-specific implementation), and Worldcoin has its own built-in implementation. <strong>It's important to give "crypto-native" proof of personhood credit here: they actually care about taking this basic step to provide anonymization, whereas basically all centralized identity solutions do not.</strong></p>
 <p>A more subtle, but still important, privacy leak is the mere <em>existence</em> of a public registry of biometric scans. In the case of Proof of Humanity, this is a lot of data: you get a video of each Proof of Humanity participant, making it very clear to anyone in the world who cares to investigate who all the Proof of Humanity participants are. <a href="https://whitepaper.worldcoin.org/technical-implementation#privacy">In the case of Worldcoin</a>, the leak is much more limited: the Orb locally computes and publishes only a "hash" of each person's <a href="https://worldcoin.org/blog/worldcoin/iris-biometrics-optic-id-world-id">iris scan</a>. This hash is not a regular hash like SHA256; rather, it is a specialized algorithm based on machine-learned <a href="https://whitepaper.worldcoin.org/technical-implementation#iris-feature-generation-with-gabor-wavelets-2">Gabor filters</a> that <a href="https://worldcoin.org/blog/engineering/iris-recognition-inference-system">deals with the inexactness</a> inherent in any biometric scan, and ensures that successive hashes taken of the same person's iris have similar outputs.</p>
-<center><br>
-
-![](../images/biometric/match_chart.png)
-
-<small><i>
-
-Blue: percent of bits that differ between two scans of the same person's iris. Orange: percent of bits that differ between two scans of two different people's irises.
-
-</i></small></center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/biometric/match_chart.png"/></p>
+<p><small><i></i></small></p>
+<p>Blue: percent of bits that differ between two scans of the same person's iris. Orange: percent of bits that differ between two scans of two different people's irises.</p>
+<p></p>
+</div>
+<p><br/></p>
 <p>These iris hashes leak only a small amount of data. If an adversary can forcibly (or secretly) scan your iris, then they can compute your iris hash themselves, and check it against the database of iris hashes to see whether or not you participated in the system. This ability to check whether or not someone signed up is necessary for the system itself to prevent people from signing up multiple times, but there's always the possibility that it will somehow be abused. Additionally, there is the possibility that the iris hashes leak some amount of medical data (sex, ethnicity, perhaps medical conditions), but this leak is far smaller than what could be captured by pretty much any other mass data-gathering system in use today (eg. even street cameras). On the whole, to me the privacy of storing iris hashes seems sufficient.</p>
 <p>If others disagree with this judgement and decide that they want to design a system with even more privacy, there are two ways to do so:</p>
 <ol>
@@ -91,16 +85,14 @@ Blue: percent of bits that differ between two scans of the same person's iris. O
 <p>On the whole, despite the "dystopian vibez" of staring into an Orb and letting it scan deeply into your eyeballs, it does seem like specialized hardware systems can do quite a decent job of protecting privacy. However, the flip side of this is that specialized hardware systems introduce much greater centralization concerns. Hence, we cypherpunks seem to be stuck in a bind: we have to trade off one deeply-held cypherpunk value against another.</p>
 <h2>What are the accessibility issues in biometric proof-of-personhood systems?</h2>
 <p>Specialized hardware introduces accessibility concerns because, well, specialized hardware is not very accessible. Somewhere between <a href="https://www.ecofinagency.com/telecom/0203-44312-ssa-report-expects-smartphone-adoption-to-grow-to-87-in-2030">51%</a> and <a href="https://furtherafrica.com/2022/07/19/african-countries-with-the-highest-number-of-mobile-phones/">64%</a> of sub-Saharan Africans now have smartphones, and this seems to be projected to <a href="https://africa.businessinsider.com/local/markets/sub-saharan-africa-embraces-5g-and-smartphone-adoption-soars-gsma-report-reveals/9xnt95l">increase to 87%</a> by 2030. But while there are billions of smartphones, there are only a few hundred Orbs. Even with much higher-scale distributed manufacturing, it would be hard to get to a world where there's an Orb within five kilometers of <em>everyone</em>.</p>
-<center><br>
-
-![](../images/biometric/orb_portugal.png)
-
-<small><i>
-
-But to the team's credit, [they have been trying](https://twitter.com/mh1/status/1674075646190919683)!
-
-</i></small></center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/biometric/orb_portugal.png"/></p>
+<p><small><i></i></small></p>
+<p>But to the team's credit, <a href="https://twitter.com/mh1/status/1674075646190919683">they have been trying</a>!</p>
+<p></p>
+</div>
+<p><br/></p>
 <p>It is also worth noting that many <em>other</em> forms of proof of personhood have accessibility problems that are even worse. It is very difficult to join a social-graph-based proof-of-personhood system unless you already know someone who is in the social graph. This makes it very easy for such systems to remain restricted to a single community in a single country.</p>
 <p>Even <em>centralized</em> identity systems have learned this lesson: India's <a href="https://en.wikipedia.org/wiki/Aadhaar">Aadhaar ID system</a> is biometric-based, as that was the only way to quickly onboard its <a href="https://www.un.org/development/desa/dpad/publication/un-desa-policy-brief-no-153-india-overtakes-china-as-the-worlds-most-populous-country/">massive population</a> while avoiding massive fraud from duplicate and fake accounts (resulting in <a href="https://dbtbharat.gov.in/static-page-content/spagecont?id=18">huge cost savings</a>), though of course the Aadhaar system as a whole is far weaker on privacy than anything being proposed on a large scale within the crypto community.</p>
 <p><strong>The best-performing systems from an accessibility perspective are actually systems like Proof of Humanity</strong>, which you can sign up to using only a smartphone - though, as we have seen and as we will see, such systems come with all kinds of other tradeoffs.</p>
@@ -153,16 +145,14 @@ But to the team's credit, [they have been trying](https://twitter.com/mh1/status
 <li>Individuals buying IDs and then threatening to harm the seller if they detect that the ID has been invalidated due to re-registration</li>
 <li>(Possibly government-run) applications requiring people to "sign in" by signing with their public key directly, letting them see the corresponding biometric scan, and hence the link between the user's current ID and any future IDs they get from re-registering. A common fear is that this makes it too easy to create "permanent records" that stick with a person for their entire life.</li>
 </ul>
-<center><br>
-
-![](../images/biometric/clear.png)
-
-<i><small>
-
-All your UBI and voting power are belong to us. [Image source](https://www.insider.com/guides/travel/clear-airport-security-review-how-it-works).
-
-</small></i></center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/biometric/clear.png"/></p>
+<p><i><small></small></i></p>
+<p>All your UBI and voting power are belong to us. <a href="https://www.insider.com/guides/travel/clear-airport-security-review-how-it-works">Image source</a>.</p>
+<p></p>
+</div>
+<p><br/></p>
 <p>Especially in the hands of unsophisticated users, <strong>it seems quite tough to outright prevent these situations</strong>. Users could leave their country to (re-)register at an Orb in a safer country, but this is a difficult process and high cost. In a truly hostile legal environment, seeking out an independent Orb seems too difficult and risky.</p>
 <p><strong>What <em>is</em> feasible is making this kind of abuse more <em>annoying to implement</em> and <em>detectable</em></strong>. The Proof of Humanity approach of requiring a person to speak a specific phrase when registering is a good example: it may be enough to prevent <em>hidden</em> scanning, requiring coercion to be much more blatant, and the registration phrase could even include a statement confirming that the respondent knows that they have the right to re-register independently and may get UBI coin or other rewards.  If coercion is detected, the devices used to perform coercive registrations en masse could have their access rights revoked. To prevent applications linking people's current and previous IDs and attempting to leave "permanent records", the default proof of personhood app could lock the user's key in trusted hardware, preventing any application from using the key directly without the anonymizing ZK-SNARK layer in between. If a government or application developer wants to get around this, they would need to mandate the use of their own custom app.</p>
 <p>With a combination of these techniques and active vigilance, locking out those regimes that are truly hostile, and keeping honest those regimes that are merely medium-bad (as much of the world is), seems possible. This can be done either by a project like Worldcoin or Proof of Humanity maintaining its own bureaucracy for this task, or by revealing more information about how an ID was registered (eg. in Worldcoin, which Orb it came from), and leaving this classification task to the community.</p>
@@ -177,17 +167,14 @@ All your UBI and voting power are belong to us. [Image source](https://www.insid
 <p>Social-graph-based systems may actually perform better here, because they can create local decentralized registration processes automatically as a byproduct of how they work.</p>
 <h2>How do biometrics compare with the other leading candidate for proof of personhood, social graph-based verification?</h2>
 <p>Aside from biometric approaches, the main other contender for proof of personhood so far has been social-graph-based verification. Social-graph-based verification systems all operate on the same principle: if there are a whole bunch of existing verified identities that all attest to the validity of your identity, then you probably are valid and should also get verified status.</p>
-<center><br>
-
-![](../images/biometric/tradeoff_chart.png)
-
-<small><i>
-
-If only a few real users (accidentally or maliciously) verify fake users, then you can use basic graph-theory techniques to put an upper bound on how many fake users get verified by the system. Source: [https://www.sciencedirect.com/science/article/abs/pii/S0045790622000611](https://www.sciencedirect.com/science/article/abs/pii/S0045790622000611).
-
-</i></small>
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/biometric/tradeoff_chart.png"/></p>
+<p><small><i></i></small></p>
+<p>If only a few real users (accidentally or maliciously) verify fake users, then you can use basic graph-theory techniques to put an upper bound on how many fake users get verified by the system. Source: <a href="https://www.sciencedirect.com/science/article/abs/pii/S0045790622000611">https://www.sciencedirect.com/science/article/abs/pii/S0045790622000611</a>.</p>
+<p></p>
+</div>
+<p><br/></p>
 <p>Proponents of social-graph-based verification often describe it as being a better alternative to biometrics for a few reasons:</p>
 <ul>
 <li>It <strong>does not rely on special-purpose hardware</strong>, making it much easier to deploy</li>
@@ -209,7 +196,7 @@ If only a few real users (accidentally or maliciously) verify fake users, then y
 <p>I see the reasoning behind this way of thinking, but I worry that such an approach would, even if successful, lead to a world where there's no way for anyone to do anything to counteract wealth concentration and governance centralization, because one person could always pretend to be ten thousand. Such points of centralization would, in turn, be easy for the powers-that-be to capture. Rather, I would favor a moderate approach, where we vigorously advocate for proof-of-personhood solutions to have strong privacy, potentially if desired even include a "N accounts for $N²" mechanism at protocol layer, and create something that has privacy-friendly values <em>and</em> has a chance of getting accepted by the outside world.</p>
 <h2>So... what do I think?</h2>
 <p>There is no ideal form of proof of personhood. Instead, we have at least three different paradigms of approaches that all have their own unique strengths and weaknesses. A comparison chart might look as follows:</p>
-<p><br></p>
+<p><br/></p>
 <table>
 <tr>
 <td></td>
@@ -242,19 +229,16 @@ If only a few real users (accidentally or maliciously) verify fake users, then y
 <td style="background-color:#ffff88">Medium</td>
 </tr>
 </table>
-<p><br></p>
+<p><br/></p>
 <p><strong>What we should ideally do is treat these three techniques as complementary, and combine them all</strong>. As India's Aadhaar has shown at scale, specialized-hardware biometrics have their benefits of being secure at scale. They are very weak at decentralization, though this can be addressed by holding individual Orbs accountable. General-purpose biometrics can be adopted very easily today, but their security is rapidly dwindling, and they may only work for another 1-2 years. Social-graph-based systems bootstrapped off of a few hundred people who are socially close to the founding team are likely to face constant tradeoffs between completely missing large parts of the world and being vulnerable to attacks within communities they have no visibility into. A social-graph-based system bootstrapped off tens of millions of biometric ID holders, however, could actually work. Biometric bootstrapping may work better short-term, and social-graph-based techniques may be more robust long-term, and take on a larger share of the responsibility over time as their algorithms improve.</p>
-<center><br>
-
-![](../images/biometric/hybrid_chart.png)
-
-<small><i>
-
-A possible hybrid path.
-
-</i></small>
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/biometric/hybrid_chart.png"/></p>
+<p><small><i></i></small></p>
+<p>A possible hybrid path.</p>
+<p></p>
+</div>
+<p><br/></p>
 <p>All of these teams are in a position to make many mistakes, and there are inevitable tensions between business interests and the needs of the wider community, so it's important to exercise a lot of vigilance. As a community, we can and should push all participants' comfort zones on open-sourcing their tech, demand third-party audits and even third-party-written software, and other checks and balances. We also need more alternatives in each of the three categories.</p>
 <p>At the same time it's important to recognize the work already done: many of the teams running these systems have shown a willingness to take privacy much more seriously than pretty much any government or major corporate-run identity systems, and this is a success that we should build on.</p>
 <p>The problem of making a proof-of-personhood system that is effective and reliable, especially in the hands of people distant from the existing crypto community, seems quite challenging. I definitely do not envy the people attempting the task, and it will likely take years to find a formula that works. The concept of proof-of-personhood in principle seems very valuable, and while the various implementations have their risks, not having any proof-of-personhood at all has its risks too: a world with no proof-of-personhood seems more likely to be a world dominated by centralized identity solutions, money, small closed communities, or some combination of all three. I look forward to seeing more progress on all types of proof of personhood, and hopefully seeing the different approaches eventually come together into a coherent whole.</p></article></div></body></html>

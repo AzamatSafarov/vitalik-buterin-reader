@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deeper dive on cross-L2 reading for wallets and other use cases — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Deeper dive on cross-L2 reading for wallets and other use cases</h1><div class="meta-row"><span class="pill">2023-06-20</span><span class="pill">5101 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/06/20/deeperdive.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/deeperdive.md">GitHub source</a></div><div><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag">General</span><span class="tag">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Yoav Weiss, Dan Finlay, Martin Koppelmann, and the Arbitrum, Optimism, Polygon, Scroll and SoulWallet teams for feedback and review.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deeper dive on cross-L2 reading for wallets and other use cases — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Deeper dive on cross-L2 reading for wallets and other use cases</h1><div class="meta-row"><span class="pill">2023-06-20</span><span class="pill">5101 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/06/20/deeperdive.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/deeperdive.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Yoav Weiss, Dan Finlay, Martin Koppelmann, and the Arbitrum, Optimism, Polygon, Scroll and SoulWallet teams for feedback and review.</em></p>
 <p>In <a href="../index.html#three_transitions">this post on the Three Transitions</a>, I outlined some key reasons why it's valuable to start thinking explicitly about L1 + cross-L2 support, wallet security, and privacy as necessary basic features of the ecosystem stack, rather than building each of these things as addons that can be designed separately by individual wallets.</p>
 <p><strong>This post will focus more directly on the technical aspects of one specific sub-problem: how to make it easier to read L1 from L2, L2 from L1, or an L2 from another L2</strong>. Solving this problem is crucial for implementing an asset / keystore separation architecture, but it also has valuable use cases in other areas, most notably optimizing reliable cross-L2 calls, including use cases like moving assets between L1 and L2s.</p>
 <h2>Recommended pre-reads</h2>
@@ -32,22 +32,19 @@
 <p>Once L2s become more mainstream, users will have assets across multiple L2s, and possibly L1 as well. Once smart contract wallets (multisig, social recovery or otherwise) become mainstream, <strong>the keys needed to access some account are going to change over time, and old keys would need to no longer be valid</strong>. Once <em>both</em> of these things happen, a user will need to have a way to change the keys that have authority to access many accounts which live in many different places, without making an extremely high number of transactions.</p>
 <p>Particularly, we need a way to handle <strong>counterfactual addresses: addresses that have not yet been "registered" in any way on-chain, but which nevertheless need to receive and securely hold funds</strong>. We all depend on counterfactual addresses: when you use Ethereum for the first time, you are able to generate an ETH address that someone can use to pay you, without "registering" the address on-chain (which would require paying txfees, and hence already holding some ETH).</p>
 <p>With <a href="https://ethereum.org/en/developers/docs/accounts/">EOAs</a>, all addresses start off as counterfactual addresses. With smart contract wallets, counterfactual addresses are still possible, largely thanks to <a href="https://eips.ethereum.org/EIPS/eip-1014">CREATE2</a>, which allows you to have an ETH address that can only be filled by a smart contract that has code matching a particular hash.</p>
-<center><br>
-
-![](../images/deeperdive/create2.png)
-
-_[EIP-1014 (CREATE2)](https://eips.ethereum.org/EIPS/eip-1014) address calculation algorithm._
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/create2.png"/></p>
+<p><em><a href="https://eips.ethereum.org/EIPS/eip-1014">EIP-1014 (CREATE2)</a> address calculation algorithm.</em></p>
+</div>
+<p><br/></p>
 <p>However, smart contract wallets introduce a new challenge: the possibility of access keys <em>changing</em>. The address, which is a hash of the <code>initcode</code>, can only contain the wallet's <em>initial</em> verification key. The <em>current</em> verification key would be stored in the wallet's storage, but that storage record does not magically propagate to other L2s.</p>
 <p>If a user has many addresses on many L2s, including addresses that (because they are counterfactual) the L2 that they are on does not know about, then it seems like there is only one way to allow users to change their keys: <strong>asset / keystore separation architecture</strong>. Each user has <strong>(i) a "keystore contract"</strong> (on L1 or on one particular L2), which stores the verification key for <em>all</em> wallets along with the rules for changing the key, and <strong>(ii) "wallet contracts"</strong> on L1 and many L2s, which read cross-chain to get the verification key.</p>
-<center><br>
-
-![](../images/deeperdive/keystore.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/keystore.png"/></p>
+</div>
+<p><br/></p>
 <p>There are two ways to implement this:</p>
 <ul>
 <li><strong>Light version (check only to update keys)</strong>: each wallet stores the verification key locally, and contains a function which can be called to check a cross-chain proof of the keystore's current state, and update its locally stored verification key to match. When a wallet is used for the first time on a particular L2, calling that function to obtain the current verification key from the keystore is mandatory.<ul>
@@ -63,12 +60,11 @@ _[EIP-1014 (CREATE2)](https://eips.ethereum.org/EIPS/eip-1014) address calculati
 </ul>
 <h2>What does a cross-chain proof look like?</h2>
 <p>To show the full complexity, we'll explore the most difficult case: where the keystore is on one L2, and the wallet is on a different L2. If either the keystore or the wallet is on L1, then only half of this design is needed.</p>
-<center><br>
-
-![](../images/deeperdive/crosschainproof.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/crosschainproof.png"/></p>
+</div>
+<p><br/></p>
 <p>Let's assume that the keystore is on <a href="https://linea.build/">Linea</a>, and the wallet is on <a href="https://www.kakarot.org/">Kakarot</a>. A full proof of the keys to the wallet consists of:</p>
 <ul>
 <li>A proof proving the current Linea state root, given the current Ethereum state root that Kakarot knows about</li>
@@ -92,12 +88,11 @@ _[EIP-1014 (CREATE2)](https://eips.ethereum.org/EIPS/eip-1014) address calculati
 <li><strong>No proofs and rely on direct state reading</strong></li>
 </ul>
 <p>In terms of infrastructure work required and cost for users, I rank them roughly as follows:</p>
-<center><br>
-
-![](../images/deeperdive/proofs.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/proofs.png"/></p>
+</div>
+<p><br/></p>
 <p>"<strong>Aggregation</strong>" refers to the idea of aggregating all the proofs supplied by users within each block into a big meta-proof that combines all of them. This is possible for SNARKs, and for KZG, but not for Merkle branches (you <em>can</em> <a href="https://github.com/ethereum/consensus-specs/blob/dev/ssz/merkle-proofs.md#merkle-multiproofs">combine Merkle branches a little bit</a>, but it  only saves you <code>log(txs per block) / log(total number of keystores)</code>, perhaps 15-30% in practice, so it's probably not worth the cost).</p>
 <p>Aggregation only becomes worth it once the scheme has a substantial number of users, so realistically it's okay for a version-1 implementation to leave aggregation out, and implement that for version 2.</p>
 <h3>How would Merkle proofs work?</h3>
@@ -110,12 +105,12 @@ _[EIP-1014 (CREATE2)](https://eips.ethereum.org/EIPS/eip-1014) address calculati
 <p>The larger problem is cost. Merkle proofs are long, and Patricia trees are unfortunately ~3.9x longer than necessary (precisely: an ideal Merkle proof into a tree holding <code>N</code> objects is <code>32 * log2(N)</code> bytes long, and because Ethereum's Patricia trees have 16 leaves per child, proofs for those trees are <code>32 * 15 * log16(N) ~= 125 * log2(N)</code> bytes long). In a state with roughly <a href="https://ycharts.com/indicators/ethereum_cumulative_unique_addresses">250 million (~2²⁸) accounts</a>, this makes each proof <code>125 * 28 = 3500</code> bytes, or about 56,000 gas, plus extra costs for decoding and verifying hashes.</p>
 <p>Two proofs together would end up costing around 100,000 to 150,000 gas (not including signature verification if this is used per-transaction) - significantly more than the current base 21,000 gas per transaction. But <strong>the disparity gets worse if the proof is being verified on L2</strong>. Computation inside an L2 is cheap, because computation is done off-chain and in an ecosystem with much fewer nodes than L1. Data, on the other hand, has to be posted to L1. Hence, the comparison is not 21000 gas vs 150,000 gas; it's 21,000 L2 gas vs 100,000 L1 gas.</p>
 <p>We can calculate what this means by looking at comparisons between L1 gas costs and L2 gas costs:</p>
-<center><br><a href="https://l2fees.info/">
-
-![](../images/deeperdive/l2fees.png)
-
-</a></center>
-<p><br></p>
+<div class="source-center">
+<p><br/><a href="https://l2fees.info/"></a></p>
+<p><img alt="" src="/images/deeperdive/l2fees.png"/></p>
+<p></p>
+</div>
+<p><br/></p>
 <p>L1 is currently about 15-25x more expensive than L2 for simple sends, and 20-50x more expensive for token swaps. Simple sends are relatively data-heavy, but swaps are much more computationally heavy. Hence, swaps are a better benchmark to approximate cost of L1 computation vs L2 computation. Taking all this into account, if we assume a 30x cost ratio between L1 computation cost and L2 computation cost, this seems to imply that putting a Merkle proof on L2 will cost the equivalent of perhaps fifty regular transactions.</p>
 <p>Of course, using a binary Merkle tree can cut costs by ~4x, but even still, the cost is in most cases going to be too high - and if we're willing to make the sacrifice of no longer being compatible with Ethereum's current hexary state tree, we might as well seek even better options.</p>
 <h3>How would ZK-SNARK proofs work?</h3>
@@ -144,12 +139,11 @@ _[EIP-1014 (CREATE2)](https://eips.ethereum.org/EIPS/eip-1014) address calculati
 </ul>
 <p>Hence, we have a structure where we can just keep adding values to the end of an ever-growing list, though with a certain size limit (realistically, hundreds of millions could be viable). We then use <em>that</em> as our data structure to manage (i) a commitment to the list of keys on each L2, stored on that L2 and mirrored to L1, and (ii) a commitment to the list of L2 key-commitments, stored on the Ethereum L1 and mirrored to each L2.</p>
 <p>Keeping the commitments updated could either become part of core L2 logic, or it could be implemented without L2 core-protocol changes through deposit and withdraw bridges.</p>
-<center><br>
-
-![](../images/deeperdive/mirroring.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/mirroring.png"/></p>
+</div>
+<p><br/></p>
 <p>A full proof would thus require:</p>
 <ul>
 <li>The latest <code>com(key list)</code> on the keystore-holding L2 (48 bytes)</li>
@@ -159,17 +153,15 @@ _[EIP-1014 (CREATE2)](https://eips.ethereum.org/EIPS/eip-1014) address calculati
 <p>It's actually possible to merge the two KZG proofs into one, so we get a total size of only 100 bytes.</p>
 <p>Note one subtlety: because the key list is a list, and not a key/value map like the state is, the key list will have to assign positions sequentially. The key commitment contract would contain its own internal registry mapping each keystore to an ID, and for each key it would store <code>hash(key, address of the keystore)</code> instead of just <code>key</code>, to unambiguously communicate to other L2s <em>which</em> keystore a particular entry is talking about.</p>
 <p>The upside of this technique is that it performs <em>very well on L2</em>. The data is 100 bytes, ~4x shorter than a ZK-SNARK and waaaay shorter than a Merkle proof. The computation cost is largely one size-2 pairing check, or <a href="https://eips.ethereum.org/EIPS/eip-1108">about 119,000 gas</a>. On L1, data is less important than computation, and so unfortunately KZG is somewhat more expensive than Merkle proofs.</p>
-<p><a id="end_of_kzg" /></p>
+<p><a id="end_of_kzg"></a></p>
 <h3>How would Verkle trees work?</h3>
 <p>Verkle trees essentially involve stacking KZG commitments (or <a href="../../../../general/2021/11/05/halo.html#background-how-do-inner-product-arguments-work">IPA commitments</a>, which can be more efficient and use simpler cryptography) on top of each other: to store 2⁴⁸ values, you can make a KZG commitment to a list of 2²⁴ values, each of which itself is a KZG commitment to 2²⁴ values. Verkle trees are being <a href="https://notes.ethereum.org/@vbuterin/verkle_tree_eip">strongly considered for the Ethereum state tree</a>, because Verkle trees can be used to hold key-value maps and not just lists (basically, you can make a size-2²⁵⁶ tree but start it empty, only filling in specific parts of the tree once you actually need to fill them).</p>
-<center><br>
-
-![](../images/deeperdive/verkle.png)
-
-_What a Verkle tree looks like. In practice, you might give each node a width of 256 == 2⁸ for IPA-based trees, or 2²⁴ for KZG-based trees._
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/verkle.png"/></p>
+<p><em>What a Verkle tree looks like. In practice, you might give each node a width of 256 == 2⁸ for IPA-based trees, or 2²⁴ for KZG-based trees.</em></p>
+</div>
+<p><br/></p>
 <p>Proofs in Verkle trees are somewhat longer than KZG; they might be a few hundred bytes long. They are also difficult to verify, especially if you try to aggregate many proofs into one.</p>
 <p>Realistically, Verkle trees should be considered to be like Merkle trees, but more viable without SNARKing (because of the lower data costs), and cheaper with SNARKing (because of lower prover costs).</p>
 <p><strong>The largest advantage of Verkle trees is the possibility of harmonizing data structures: Verkle proofs could be used directly over L1 or L2 state, without overlay structures, and using the exact same mechanism for L1 and L2</strong>. Once quantum computers become an issue, or once proving Merkle branches becomes efficient enough, Verkle trees could be replaced in-place with a binary hash tree with a suitable SNARK-friendly hash function.</p>
@@ -184,14 +176,12 @@ _What a Verkle tree looks like. In practice, you might give each node a width of
 <p>In all three cases, the proofs would only cost a few hundred thousand gas each. The builder would need to make one of these <em>on each L2</em> for the users in that L2; hence, for this to be useful to build, the scheme as a whole needs to have enough usage that there are very often at least a few transactions within the same block <em>on multiple major L2s</em>.</p>
 <p>If ZK-SNARKs are used, the main marginal cost is simply "business logic" of passing numbers around between contracts, so perhaps a few thousand L2 gas per user. If KZG multi-proofs are used, the prover would need to add 48 gas for each keystore-holding L2 that is used within that block, so the marginal cost of the scheme per user would add another ~800 L1 gas per L2 (not per user) on top. But these costs are much lower than the costs of not aggregating, which inevitably involve over 10,000 L1 gas and hundreds of thousands of L2 gas <em>per user</em>. For Verkle trees, you can either use Verkle multi-proofs directly, adding around 100-200 bytes per user, or you can make a ZK-SNARK of a Verkle multi-proof, which has similar costs to ZK-SNARKs of Merkle branches but is significantly cheaper to prove.</p>
 <p>From an implementation perspective, it's probably best to have bundlers aggregate cross-chain proofs through the <a href="https://eips.ethereum.org/EIPS/eip-4337">ERC-4337</a> account abstraction standard. ERC-4337 already has a mechanism for builders to aggregate parts of UserOperations in custom ways. There is even an <a href="https://hackmd.io/@voltrevo/BJ0QBy3zi">implementation of this for BLS signature aggregation</a>, which could reduce gas costs on L2 by 1.5x to 3x depending on <a href="https://twitter.com/VitalikButerin/status/1554983955182809088">what other forms of compression are included</a>.</p>
-<center><br>
-
-![](../images/deeperdive/blswallet.png)
-
-_Diagram from a [BLS wallet implementation post](https://hackmd.io/@voltrevo/BJ0QBy3zi) showing the workflow of BLS aggregate signatures within an earlier version of ERC-4337. The workflow of aggregating cross-chain proofs will likely look very similar._
-
-<br></center>
-
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/blswallet.png"/></p>
+<p><em>Diagram from a <a href="https://hackmd.io/@voltrevo/BJ0QBy3zi">BLS wallet implementation post</a> showing the workflow of BLS aggregate signatures within an earlier version of ERC-4337. The workflow of aggregating cross-chain proofs will likely look very similar.</em></p>
+<p><br/></p>
+</div>
 <h3>Direct state reading</h3>
 <p>A final possibility, and one only usable for L2 reading L1 (and not L1 reading L2), is to <strong>modify L2s to let them make static calls to contracts on L1 directly</strong>.</p>
 <p>This could be done with an opcode or a precompile, which allows calls into L1 where you provide the destination address, gas and calldata, and it returns the output, though because these calls are static-calls they cannot actually <em>change</em> any L1 state. L2s have to be aware of L1 already to process deposits, so there is nothing fundamental stopping such a thing from being implemented; it is mainly a technical implementation challenge (see: <a href="https://github.com/ethereum-optimism/ecosystem-contributions/issues/76">this RFP from Optimism to support static calls into L1</a>).</p>
@@ -213,14 +203,12 @@ _Diagram from a [BLS wallet implementation post](https://hackmd.io/@voltrevo/BJ0
 </ul>
 <p>Some of these speeds for trustless cross-chain operations are unacceptably slow for many defi use cases; for those cases, you do need faster bridges with more imperfect security models. For the use case of updating wallet keys, however, longer delays are more acceptable: you're not <em>delaying transactions</em> by hours, you're delaying <em>key changes</em>. You'll just have to keep the old keys around longer. If you're changing keys because keys are stolen, then you do have a significant period of vulnerability, but this can be mitigated, eg. by wallets having a <code>freeze</code> function.</p>
 <p>Ultimately, the best latency-minimizing solution is for L2s to implement direct reading of L1 state roots in an optimal way, where each L2 block (or the state root computation log) contains a pointer to the most recent L1 block, so if L1 reverts, L2 can revert as well. Keystore contracts should be placed either on mainnet, or on L2s that are ZK-rollups and so can quickly commit to L1.</p>
-<center><br>
-
-![](../images/deeperdive/l2forkchoice.png)
-
-_Blocks of the L2 chain can have dependencies on not just previous L2 blocks, but also on an L1 block. If L1 reverts past such a link, the L2 reverts too. It's worth noting that this is also how an earlier (pre-Dank) version of sharding was envisioned to work; see [here](https://github.com/ethereum/research/blob/ddac715ee18a23d6198e3ae7bdeec61fd3bbfdb3/sharding_fork_choice_poc/beacon_chain_node.py) for code._
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/l2forkchoice.png"/></p>
+<p><em>Blocks of the L2 chain can have dependencies on not just previous L2 blocks, but also on an L1 block. If L1 reverts past such a link, the L2 reverts too. It's worth noting that this is also how an earlier (pre-Dank) version of sharding was envisioned to work; see <a href="https://github.com/ethereum/research/blob/ddac715ee18a23d6198e3ae7bdeec61fd3bbfdb3/sharding_fork_choice_poc/beacon_chain_node.py">here</a> for code.</em></p>
+</div>
+<p><br/></p>
 <h2>How much connection to Ethereum does another chain need to hold wallets whose keystores are rooted on Ethereum or an L2?</h2>
 <p>Surprisingly, not that much. It actually does not even need to be a rollup: if it's an L3, or a validium, then it's okay to hold wallets there, as long as you hold keystores either on L1 or on a ZK rollup. The thing that you <em>do</em> need is for the chain to have direct access to Ethereum state roots, and <strong>a technical and social commitment to be willing to reorg if Ethereum reorgs, and hard fork if Ethereum hard forks</strong>.</p>
 <p>One interesting research problem is identifying to what extent it is possible for a chain to have this form of connection to <em>multiple</em> other chains (eg. Ethereum and Zcash). Doing it naively is possible: your chain could agree to reorg if Ethereum <em>or</em> Zcash reorg (and hard fork if Ethereum <em>or</em> Zcash hard fork), but then your node operators and your community more generally have double the technical and political dependencies. Hence such a technique could be used to connect to a few other chains, but at increasing cost. Schemes based on <a href="https://zkvalidator.com/exploring-zk-bridges/">ZK bridges</a> have attractive technical properties, but they have the key weakness that they are not robust to 51% attacks or hard forks. There may be more clever solutions.</p>
@@ -238,12 +226,11 @@ _Blocks of the L2 chain can have dependencies on not just previous L2 blocks, bu
 <li>We can't use the "light version" (use cross-chain proofs only to update keys), because it creates a privacy leak: if many wallets get updated at the same time due to an update procedure, the timing leaks the information that those wallets are likely related. So we have to use the "heavy version" (cross-chain proofs for each transaction).</li>
 </ul>
 <p>With SNARKs, the solutions are conceptually easy: proofs are information-hiding by default, and the aggregator needs to produce a recursive SNARK to prove the SNARKs.</p>
-<center><br>
-
-![](../images/deeperdive/zk_keystore.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/deeperdive/zk_keystore.png"/></p>
+</div>
+<p><br/></p>
 <p>The main challenge of this approach today is that aggregation requires the aggregator to create a recursive SNARK, which is currently quite slow.</p>
 <p>With KZG, we can use <a href="https://notes.ethereum.org/@vbuterin/non_index_revealing_proof">this work on non-index-revealing KZG proofs</a> (see also: a more formalized version of that work in <a href="https://eprint.iacr.org/2022/621.pdf">the Caulk paper</a>) as a starting point. Aggregation of blinded proofs, however, is an open problem that requires more attention.</p>
 <p>Directly reading L1 from inside L2, unfortunately, does not preserve privacy, though implementing direct-reading functionality is still very useful, both to minimize latency and because of its utility for other applications.</p>

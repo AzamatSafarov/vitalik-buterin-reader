@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Different types of layer 2s — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Different types of layer 2s</h1><div class="meta-row"><span class="pill">2023-10-31</span><span class="pill">2446 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/10/31/l2types.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/l2types.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag">General</span><span class="tag">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch for feedback and review</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Different types of layer 2s — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Different types of layer 2s</h1><div class="meta-row"><span class="pill">2023-10-31</span><span class="pill">2446 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/10/31/l2types.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/l2types.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Karl Floersch for feedback and review</em></p>
 <p>The Ethereum layer 2 ecosystem has been expanding rapidly over the last year. The EVM rollup ecosystem, traditionally featuring <a href="https://arbitrum.io/">Arbitrum</a>, <a href="https://optimism.io">Optimism</a> and <a href="https://scroll.io/">Scroll</a>, and more recently <a href="https://www.kakarot.org/">Kakarot</a> and <a href="https://taiko.xyz/">Taiko</a>, has been progressing quickly, making great strides on improving their security; the <a href="https://l2beat.com/scaling/summary">L2beat page</a> does a good job of summarizing the state of each project. Additionally, we have seen teams building sidechains also starting to build rollups (<a href="https://polygon.technology/">Polygon</a>), layer 1 projects seeking to move toward being validiums (<a href="https://celo.org/">Celo</a>), and totally new efforts (<a href="https://linea.build/">Linea</a>, <a href="https://www.risczero.com/news/zeth-release">Zeth</a>...). Finally, there is the not-just-EVM ecosystem: "almost-EVMs" like <a href="https://zksync.io/">Zksync</a>, extensions like <a href="https://docs.arbitrum.io/stylus/stylus-gentle-introduction">Arbitrum Stylus</a>, and broader efforts like the <a href="https://www.starknet.io/en">Starknet ecosystem</a>, <a href="https://www.fuel.network/">Fuel</a> and others.</p>
 <p>One of the inevitable consequences of this is that we are seeing a trend of layer 2 projects becoming more heterogeneous. I expect this trend to continue, for a few key reasons:</p>
 <ul>
@@ -12,7 +12,7 @@
 <p>The first dimension of security vs scale that we will explore can be described as follows: <strong>if you have an asset that is issued on L1, then deposited into the L2, then transferred to you, what level of guarantee do you have that you will be able to take the asset back to the L1?</strong></p>
 <p>There is also a parallel question: what is the technology choice that is resulting in that level of guarantee, and what are the tradeoffs of that technology choice?</p>
 <p>We can describe this simply using a chart:</p>
-<p><br></p>
+<p><br/></p>
 <table>
 <thead>
 <tr>
@@ -43,7 +43,7 @@
 </tr>
 </tbody>
 </table>
-<p><br></p>
+<p><br/></p>
 <p>It's worth mentioning that <strong>this is a simplified schema, and there are lots of intermediate options</strong>. For example:</p>
 <ul>
 <li><strong>Between rollup and validium</strong>: a validium where anyone could make an on-chain payment to cover the cost of transaction fees, at which point the operator would be forced to provide some data onto the chain or else lose a deposit.</li>
@@ -55,22 +55,20 @@
 <li><strong>The application's own needs: how much would users suffer from high fees, versus from something in the application going wrong?</strong> Financial applications would lose more from application failures; games and social media involve lots of activity per user, and relatively low-value activity, so a different security tradeoff makes sense for them.</li>
 </ol>
 <p>Approximately, this tradeoff looks something like this:</p>
-<center><br>
-
-![](../images/l2types/rollup_vs_validium.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/l2types/rollup_vs_validium.png"/></p>
+</div>
+<p><br/></p>
 <p>Another type of partial guarantee worth mentioning is <strong>pre-confirmations</strong>. Pre-confirmations are messages signed by some set of participants in a rollup or validium that say "we attest that these transactions are included in this order, and the post-state root is this". These participants may well sign a pre-confirmation that does not match some later reality, but if they do, a deposit gets burned. This is useful for low-value applications like consumer payments, while higher-value applications like multimillion-dollar financial transfers will likely wait for a "regular" confirmation backed by the system's full security.</p>
 <p><strong>Pre-confirmations can be viewed as another example of a hybrid system</strong>, similar to the "plasma / validium hybrid" mentioned above, but this time hybridizing between a rollup (or validium) that has full security but high latency, and a system with a much lower security level that has low latency. Applications that need lower latency get lower security, but can live in the same ecosystem as applications that are okay with higher latency in exchange for maximum security.</p>
 <h2>Trustlessly <em>reading</em> Ethereum</h2>
 <p>Another less-thought-about, but still highly important, form of connection has to do with <strong>a system's ability to <em>read</em> the Ethereum blockchain</strong>. Particularly, this includes <strong>being able to revert if Ethereum reverts</strong>. To see why this is valuable, consider the following situation:</p>
-<center><br>
-
-![](../images/l2types/ethreverts.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/l2types/ethreverts.png"/></p>
+</div>
+<p><br/></p>
 <p>Suppose that, as shown in the diagram, the Ethereum chain reverts. This could be a temporary hiccup within an epoch, while the chain has not finalized, or it could be an <a href="https://eth2book.info/capella/part2/incentives/inactivity/">inactivity leak</a> period where the chain is not finalizing for an extended duration because too many validators are offline.</p>
 <p>The worst-case scenario that can arise from this is as follows. Suppose that the first block from the top chain reads some data from the leftmost block on the Ethereum chain. For example, someone on Ethereum deposits 100 ETH into the top chain. Then, Ethereum reverts. However, the top chain does not revert. As a result, future blocks of the top chain correctly follow new blocks from the newly correct Ethereum chain, but <em>the consequences of the now-erroneous older link</em> (namely, the 100 ETH deposit) are still part of the top chain. This exploit could allow printing money, turning the bridged ETH on the top chain into a fractional reserve.</p>
 <p>There are two ways to solve this problem:</p>
@@ -87,12 +85,11 @@
 <p>(1) is important, though arguably this need is already widely recognized. (2) is important too, because it means that you can have a wallet that allows easy key changes and that holds assets across a large number of different chains.</p>
 <h2>Does having a bridge make you a validium?</h2>
 <p>Suppose that the top chain starts out as a separate chain, and then someone puts onto Ethereum a bridge contract. A bridge contract is simply a contract that accepts block headers of the top chain, verifies that any header submitted to it comes with a valid certificate showing that it was accepted by the top chain's consensus, and adds that header to a list. Applications can build on top of this to implement functionality such as depositing and withdrawing tokens. Once such a bridge is in place, does that provide <em>any</em> of the asset security guarantees we mentioned earlier?</p>
-<center><br>
-
-![](../images/l2types/bridge.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/l2types/bridge.png"/></p>
+</div>
+<p><br/></p>
 <p>So far, not yet! For two reasons:</p>
 <ol>
 <li>We're validating that the blocks were <em>signed</em>, but not that the state transitions are correct. Hence, if you have an asset issued on Ethereum deposited to the top chain, and the top chain's validators go rogue, they can sign an invalid state transition that steals those assets.</li>
@@ -106,14 +103,12 @@
 <li>Put a bridge contract validating finalized Ethereum blocks inside the top chain.</li>
 <li>Have each block in the top chain contain a hash of a recent Ethereum block, and have a fork choice rule that enforces the hash linkings. That is, a top chain block that links to an Ethereum block that is not in the canonical chain is itself non-canonical, and if a top chain block links to an Ethereum block that was at first canonical, but then becomes non-canonical, the top chain block must also become non-canonical.</li>
 </ol>
-<center><br>
-
-![](../images/l2types/bridge2.png)
-
-_The purple links can be either hash links or a bridge contract that verifies Ethereum's consensus._
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/l2types/bridge2.png"/></p>
+<p><em>The purple links can be either hash links or a bridge contract that verifies Ethereum's consensus.</em></p>
+</div>
+<p><br/></p>
 <p>Is this enough? As it turns out, still no, because of a few small edge cases:</p>
 <ol>
 <li>What happens if Ethereum gets 51% attacked?</li>
@@ -130,11 +125,10 @@ _The purple links can be either hash links or a bridge contract that verifies Et
 <li>Security of reading Ethereum</li>
 </ol>
 <p>These are both important, and have different considerations. There is a spectrum in both cases:</p>
-<center><br>
-
-![](../images/l2types/4d.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/l2types/4d.png"/></p>
+</div>
+<p><br/></p>
 <p>Notice that both dimensions each have two distinct ways of measuring them (so really there's four dimensions?): <strong>security of withdrawing</strong> can be measured by (i) security level, and (ii) what percent of users or use cases benefit from the highest security level, and <strong>security of reading</strong> can be measured by (i) how quickly the chain can read Ethereum's blocks, particularly finalized blocks vs any blocks, and (ii) the strength of the chain's social commitment to handle edge cases such as 51% attacks and hard forks.</p>
 <p>There is value in projects in many regions of this design space. For some applications, high security and tight connectedness are important. For others, something looser is acceptable in exhcnage for greater scalability. In many cases, starting with something looser today, and moving to a tighter coupling over the next decade as technology improves, may well be optimal.</p></article></div></body></html>

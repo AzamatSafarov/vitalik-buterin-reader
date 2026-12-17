@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exploring circle STARKs — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Exploring circle STARKs</h1><div class="meta-row"><span class="pill">2024-07-23</span><span class="pill">2685 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/07/23/circlestarks.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/circlestarks.md">GitHub source</a></div><div><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag">General</span><span class="tag">Math</span><span class="tag">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>This article assumes familiarity with the basics of how SNARKs and STARKs work; if you are not familiar, I recommend the first few sections in <a href="https://vitalik.eth.limo/general/2024/04/29/binius.html">this article</a>. Special thanks to Eli ben-Sasson, Shahar Papini, Avihu Levy and others at starkware for feedback and discussion.</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exploring circle STARKs — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Exploring circle STARKs</h1><div class="meta-row"><span class="pill">2024-07-23</span><span class="pill">2685 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/07/23/circlestarks.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/circlestarks.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Math</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>This article assumes familiarity with the basics of how SNARKs and STARKs work; if you are not familiar, I recommend the first few sections in <a href="https://vitalik.eth.limo/general/2024/04/29/binius.html">this article</a>. Special thanks to Eli ben-Sasson, Shahar Papini, Avihu Levy and others at starkware for feedback and discussion.</em></p>
 <p>The most important trend in STARK protocol design over the last two years has been the switch to working over small fields. The earliest production implementations of STARKs worked over 256-bit fields - arithmetic modulo large numbers such as <code>21888...95617</code> $\approx 1.51 * 2^{253}$ - which made these protocols naturally compatible with verifying elliptic curve-based signatures, and made them easy to reason about. But this led to inefficiency: in most cases we don't actually have good ways to make use of these larger numbers, and so they ended up as mostly wasted space, and even more wasted computation, since arithmetic over 4x bigger numbers takes <a href="https://en.wikipedia.org/wiki/Karatsuba_algorithm">~9x more</a> computation time. To deal with this, STARKs have started working over smaller fields: first <a href="https://polygon.technology/blog/plonky2-a-deep-dive">Goldilocks</a> (modulus $2^{64} - 2^{32} + 1$) and then <a href="https://blog.icme.io/small-fields-for-zero-knowledge/">Mersenne31 and BabyBear</a> ($2^{31} - 1$ and $2^{31} - 2^{27} + 1$, respectively).</p>
 <p>This switch has already led to demonstrated massive improvements in proving speed, most notably Starkware being able to <a href="https://x.com/StarkWareLtd/status/1807776563188162562">prove 620,000 Poseidon2 hashes per second</a> on an M3 laptop. Particularly, this means that, provided we're willing to trust Poseidon2 as a hash function, one of the hardest parts of making an efficient <a href="https://vitalik.eth.limo/general/2022/08/04/zkevm.html">ZK-EVM</a> is effectively solved. But how do these techniques work, and how do cryptographic proofs, which typically require large numbers for security, get built over these fields? And how do these protocols compare to even more exotic <a href="https://vitalik.eth.limo/general/2024/04/29/binius.html">constructions</a> such as <a href="https://www.irreducible.com/posts/binius-hardware-optimized-snark">Binius</a>? This post will explore some of these nuances, with a particular eye to a construction called <a href="https://eprint.iacr.org/2024/278">Circle STARKs</a> (implemented in Starkware's <a href="https://github.com/starkware-libs/stwo">stwo</a>, Polygon's <a href="https://github.com/Plonky3/Plonky3">plonky3</a>, and <a href="https://github.com/ethereum/research/tree/master/circlestark">my own implementation in (sort of) python</a>), which has some unique properties designed to be compatible with the highly efficient Mersenne31 field.</p>
 <h2>Issues common to small fields</h2>
@@ -14,14 +14,12 @@
 </ul>
 <p>The approach of performing multiple random checks is intuitively appealing and simple: instead of checking at <em>one</em> coordinate, you repeat the check at each of <em>four</em> random coordinates. This is theoretically doable, but there is an efficiency issue. If you're dealing with degree &lt; $N$ polynomials over a size $p$ field, it's actually possible for an attacker to craft bad polynomials that "look" good in $N$ positions. Hence, their chance of breaking one round of the protocol is $\frac{N}{p}$. If eg. $p = 2^{31} - 1$ and $N = 2^{24}$, that means the attacker only gets seven bits of security per round, and so you need to do not four, but around 18 rounds, to be properly robust against such attackers. Ideally, we would have something where we do $k$ times more work but only have to subtract $N$ from the security level <em>once</em>.</p>
 <p>This gets us to the other solution: <strong>extension fields</strong>. Extension fields are like complex numbers, but over finite fields: we imagine into existence a new value, call it $i$, and declare that $i^2 = -1$. Multiplication <a href="https://www2.clarku.edu/faculty/djoyce/complex/mult.html">becomes</a>: $(a+bi) * (c+di) = (ac - bd) + (ad + bc)i$. We can now operate over <em>pairs</em> $(a,b)$ rather than just single numbers. Assuming we're working over size $\approx 2^{31}$ fields like Mersenne or BabyBear, this gets us up to having $\approx 2^{62}$ values from which to choose $r$. To go even higher, we apply the same technique again, except we already used $i$ so we need to define a new value differently: in Mersenne31, we pick $w$ where $w^2 = -2i-1$. Multiplication now becomes $(a + bi + cw + diw) * (e + fi + gw + hiw) = ...$</p>
-<center><br>
-
-[![](https://hackmd.io/_uploads/BJ5nW2i80.png)](https://github.com/ethereum/research/blob/master/circlestark/fields.py)
-
-<small><i>OK fine, here's the code implementation. It's not optimal (you can improve it with [Karatsuba](https://en.wikipedia.org/wiki/Karatsuba_algorithm)), but it shows the principles.</i></small>
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><a href="https://github.com/ethereum/research/blob/master/circlestark/fields.py"><figure class="missing-image" data-original-src="https://hackmd.io/_uploads/BJ5nW2i80.png"><figcaption>Изображение недоступно у исходного поставщика. <a href="https://hackmd.io/_uploads/BJ5nW2i80.png">Исходная ссылка</a></figcaption></figure></a></p>
+<p><small><i>OK fine, here's the code implementation. It's not optimal (you can improve it with <a href="https://en.wikipedia.org/wiki/Karatsuba_algorithm">Karatsuba</a>), but it shows the principles.</i></small></p>
+</div>
+<p><br/></p>
 <p>Now, we have $\approx 2^{124}$ values to choose $r$ from, which is high enough for our security needs: if we are dealing with degree &lt; $2^{20}$ polynomials, we get 104 bits of security from one round. If we want to be paranoid and go up to the more widely-accepted 128 bit security level, we can add some proof of work into the protocol.</p>
 <p>Note that we only actually use this extension field in the FRI protocol, and other cases where random linear combinations are required. The bulk of the math is done over only the "base field" (modulo $2^{31}-1$ or $15 * 2^{27} + 1$), and almost all of the data that is hashed is over the base field, so you only hash four bytes per value. This lets us both benefit from the efficiency of small fields, and retain the ability to dip into a larger field when we need to do so for security.</p>
 <h2>Regular FRI</h2>
@@ -36,57 +34,47 @@
 <p>We've reduced a "prove degree $&lt; 2^{20}$" problem into a "prove degree $&lt; 2^{19}$" problem. Repeat this 20 times, and you get the technique that is called "<a href="https://eccc.weizmann.ac.il/report/2017/134/">Fast Reed-Solomon Interactive Oracle Proofs of Proximity</a>", or "FRI". If someone tries to push something through this technique which is <em>not</em> a degree $&lt; 2^{20}$ polynomial, then the second-round output will (with probability $\approx 1 - \frac{1}{2^{124}}$) not be a degree $&lt; 2^{19}$ polynomial, the third-round output will not be degree $&lt; 2^{18}$, and so on, and the final check at the end will fail. A dataset which is equal to a degree $&lt; 2^{20}$ polynomial in <em>most</em> positions has some chance of passing through the scheme, but in order to construct such a dataset you need to know the underlying polynomial, so even such a slightly-defective proof is a convincing argument that the prover could generate a "real" proof if they wanted to. There are further technical complexities in proving that this holds for <em>all</em> possible inputs; understanding the fine details of this has been a major focus of academic STARK research over the last five years.</p>
 <p>Let's look into what's going on here in more detail, and what properties are necessary to make this all work. At each step, we're reducing the <em>degree</em> by a factor of 2, and we're also reducing the <em>domain</em> (the set of points we're looking at) by a factor of 2. The former is what makes FRI work at all. The latter is what makes it so blazing fast: because each round is 2x smaller than the previous, the total cost is $O(N)$ instead of $O(N*log(N))$.</p>
 <p>To do this domain reduction, we needed a <em>two-to-one map</em>: ${x, -x} \rightarrow x^2$. What's nice about this two-to-one map is that it's repeatable: if you start with a <em>multiplicative subgroup</em> (a set ${1, \omega, \omega^2 ... \omega^{n-1}}$), then you start off with a set where for any $x$ in the set, $-x$ is also in the set (as if $x = \omega^k$, $-x = \omega^{k\pm\frac{N}{2}}$), and if you then square it to get ${1, (\omega^2), (\omega^2)^2 ... (\omega^2)^{\frac{n}{2}-1}}$, then the exact same property applies, and so you can keep reducing all the way down to one value (though in practice we usually stop a little bit earlier).</p>
-<center><br>
-
-![](../images/circlestarks/HkRZnghIC.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/circlestarks/HkRZnghIC.png"/></p>
+</div>
+<p><br/></p>
 <p>You can think of this as being an operation of taking a line that goes around a circle, and stretching that line until it makes two rotations along that circle. A point at x degrees becomes a point at 2x degrees. Each point from 0...179 degrees has a corresponding point at 180...359 degrees that it ends up overlapping with. And you can repeat this procedure again and again.</p>
 <p>For this to work, you need the original multiplicative subgroup to have a size with a large power of 2 as a product. BabyBear has modulus $15 * 2^{27} + 1$, and so the largest possible subgroup is all nonzero values - hence, size $15 * 2^{27}$. This is very friendly to the above technique. You could take a subgroup of size $2^{27}$, or you could just take that full set, do the FRI to reduce the polynomial all the way down to degree 15, and then check tthe degree directly at the end. Mersenne31, however, does not work in this way. The modulus is $2^{31} - 1$, and so the multiplicative subgroup has size $2^{31} - 2$. This can be divided by 2 only once. From there forward, we have no way to do an FFT - at least not using the technique above.</p>
 <p>This is a tragedy, because Mersenne31 is a <em>super-convenient</em> field to do arithmetic in using existing 32-bit CPU/GPU operations. If you add two numbers, the result may be above $2^{31}-1$, but you can reduce it by doing $x \rightarrow x + (x &gt;&gt; 31)$, where $&gt;&gt;$ is a bit shift. For multiplication, you can do something similar, though you need to use a special (but commonly available) opcode that returns the "high-order bits" of a multiplication result (ie. $floor(\frac{xy}{2^{32}})$). This allows arithmetic to be around 1.3x more efficient than BabyBear. If we <em>could</em> do FRI over Mersenne31, it would make things significantly better for us.</p>
 <h2>Circle FRI</h2>
 <p>Here is where the clever trick of <a href="https://elibensasson.blog/why-im-excited-by-circle-stark-and-stwo/">circle STARKs</a> comes in. Given a prime $p$, it turns out that we also have easy access to a group of size $p+1$ that has similar two-to-one properties: the set of points $(x,y)$ where $x^2 + y^2 = 1$. Let's look at this structure modulo 31:</p>
-<center><br>
-
-![](../images/circlestarks/S19YGbh8C.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/circlestarks/S19YGbh8C.png"/></p>
+</div>
+<p><br/></p>
 <p>The points follow an addition law, which might feel very familiar if you've recently done either <a href="https://mathworld.wolfram.com/TrigonometricAdditionFormulas.html">trigonometry</a> or <a href="https://unacademy.com/content/cbse-class-11/study-material/mathematics/algebra-of-complex-numbers-multiplication/">complex multiplication</a>:</p>
 <p>$(x_1, y_1) + (x_2, y_2) = (x_1x_2 - y_1y_2, x_1y_2 + x_2y_1)$</p>
 <p>The doubling form is:</p>
 <p>$2 * (x, y) = (2x^2 - 1, 2xy)$</p>
 <p>Now, let's focus on <em>only</em> the points that are in "odd" positions on this circle:</p>
-<center><br>
-
-![](../images/circlestarks/SJBxN-3UR.png)
-
-</center>
-<p><bw></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/circlestarks/SJBxN-3UR.png"/></p>
+</div>
+<p><bw></bw></p>
 <p>Now, here is our FFT. First, we collapse all the points down to a single line. Our equivalent of the $B(x^2)$ and $C(x^2)$ formulas that we had in regular FRI is:</p>
-<center>
-
-$f_0(x) = \frac{F(x,y) + F(x,-y)}{2}$
-$f_1(x) = \frac{F(x,y) - F(x,-y)}{2y}$
-
-</center>
-
+<div class="source-center">
+<p>$f_0(x) = \frac{F(x,y) + F(x,-y)}{2}$
+$f_1(x) = \frac{F(x,y) - F(x,-y)}{2y}$</p>
+</div>
 <p>We can then take a random linear combination, and we get a one-dimensional $F$ that is over a subset of the x line:</p>
-<center><br>
-
-![](../images/circlestarks/HkGiSb28A.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/circlestarks/HkGiSb28A.png"/></p>
+</div>
+<p><br/></p>
 <p>From the second round onward, the map changes:</p>
-<center>
-
-$f_0(2x^2-1) = \frac{F(x) + F(-x)}{2}$
-$f_1(2x^2-1) = \frac{F(x) - F(-x)}{2x}$
-
-</center>
-
+<div class="source-center">
+<p>$f_0(2x^2-1) = \frac{F(x) + F(-x)}{2}$
+$f_1(2x^2-1) = \frac{F(x) - F(-x)}{2x}$</p>
+</div>
 <p>And this map actually takes the above set, and reduces its size in half each time! What is going on here is that each $x$ is in some sense "standing in" for two points: $(x,y)$ and $(x,-y)$. And $x \rightarrow 2x^2-1$ is the point doubling law above. Hence, we take the $x$ coordinate of two opposite points on the circle, and convert it into the $x$ coordinate of the doubled point.</p>
 <p>For example, if we take the second-rightmost value, $2$, and apply the map, we get $2(2^2) - 1 = 7$. If we go back to the original circle, $(2,11)$ is the third point going counterclockwise from the right, and so if we double it, we get the sixth point going counterclockwise from the right, which is... $(7, 13)$.</p>
 <p>This <em>could have</em> all been done two-dimensionally, but operating over one dimension makes things more efficient.</p>
@@ -101,66 +89,48 @@ $f_1(2x^2-1) = \frac{F(x) - F(-x)}{2x}$
 <h2>Quotienting</h2>
 <p>A common thing that you do in STARK protocols is you take quotients at specific points, either deliberately chosen or randomly chosen. For example, if you want to prove that $P(x) = y$, you do so by providing $Q = \frac{P - y}{X - x}$, and proving that $Q$ is a polynomial (as opposed to a fractional value). Randomly choosing evaluation points is used in the <a href="https://eprint.iacr.org/2019/336">DEEP-FRI protocol</a>, which lets FRI be secure with fewer Merkle branches.</p>
 <p>Here, we get to one subtle challenge: <em>in the circle group, there is no line function, analogous to $X - x$ for regular FRI, that passes through only one point</em>. This is visible geometrically:</p>
-<center><br>
-
-![](../images/circlestarks/S1E-mMnIR.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/circlestarks/S1E-mMnIR.png"/></p>
+</div>
+<p><br/></p>
 <p>You could make a line function <em>tangent</em> to one point $(P_x, P_y)$, but that would pass through the point "with multiplicity 2" - that is, for a polynomial to be a multiple of that line function, it would have to fulfill a much stricter condition than just being zero at that point. Hence, you can't prove an evaluation at only one point. So what do we do? Basically, we bite the bullet, and prove an evaluation at <em>two</em> points, adding a dummy point whose evaluation we don't need to care about.</p>
-<center><br>
-
-![](../images/circlestarks/SJaUNM2IC.png)
-
-<small><i>A line function: $ax + by + c$. If you turn it into an equation by forcing it to equal 0, then you might recognize it as a line in [what high school math calls "standard form"](https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:forms-of-linear-equations/x2f8bb11595b61c86:standard-form/v/standard-form-for-linear-equations).</i></small>
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/circlestarks/SJaUNM2IC.png"/></p>
+<p><small><i>A line function: $ax + by + c$. If you turn it into an equation by forcing it to equal 0, then you might recognize it as a line in <a href="https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:forms-of-linear-equations/x2f8bb11595b61c86:standard-form/v/standard-form-for-linear-equations">what high school math calls "standard form"</a>.</i></small></p>
+</div>
+<p><br/></p>
 <p>If we have a polynomial $P$ that equals $v_1$ at $P_1$, and $v_2$ at $P_2$, then we choose an <em>interpolant</em> $I$: a line function that equals $v_1$ at $P_1$, and $v_2$ at $P_2$. This can be as simple as $v_1 + (v_2 - v_1) * \frac{y - y_1}{(P_2)_y - (P_1)_y}$. We then prove that $P$ equals $v_1$ at $P_1$, and $v_2$ at $P_2$ by subtracting $I$ (so $P-I$ equals zero at both points), dividing by $L$ (the line function between $P_1$ and $P_2$), and proving that the quotient $\frac{P - I}{L}$ is a polynomial.</p>
 <h2>Vanishing polynomials</h2>
 <p>In a STARK, the polynomial equation you're trying to prove often looks like $C(P(x), P(next(x))) = Z(x) * H(x)$, where $Z(x)$ is a polynomial that equals zero across your entire original evaluation domain. In "regular" STARKs, that function is just $x^n - 1$. In circle STARKs, you the equivalent is:</p>
-<center>
-
-$Z_1(x,y) = y$
-
-$Z_2(x,y) = x$
-
-$Z_{n+1}(x,y) = (2 * Z_n(x,y)^2) - 1$
-
-</center>
-
+<div class="source-center">
+<p>$Z_1(x,y) = y$</p>
+<p>$Z_2(x,y) = x$</p>
+<p>$Z_{n+1}(x,y) = (2 * Z_n(x,y)^2) - 1$</p>
+</div>
 <p>Notice that you can derive the vanishing polynomial from the folding function: in regular STARKs, you're repeating $x \rightarrow x^2$, here you're repeating $x \rightarrow 2x^2-1$, though you're doing something different for the first round, because the first round is special.</p>
 <h2>Reverse bit order</h2>
 <p>In STARKs, evaluations of a polynomial are typically arranged not in the "natural" order ($P(1)$, $P(\omega)$, $P(\omega^2)$ ... $P(\omega^{n-1})$), but rather what I call "reverse bit order":</p>
-<center>
-
-$P(1)$, $P(\omega^{\frac{n}{2}})$, $P(\omega^{\frac{n}{4}})$, $P(\omega^{\frac{3n}{4}})$, $P(\omega^{\frac{n}{8}})$, $P(\omega^{\frac{5n}{8}})$, $P(\omega^{\frac{3n}{8}})$, $P(\omega^{\frac{7n}{8}})$, $P(\omega^{\frac{n}{16}})$...
-
-</center>
-
+<div class="source-center">
+<p>$P(1)$, $P(\omega^{\frac{n}{2}})$, $P(\omega^{\frac{n}{4}})$, $P(\omega^{\frac{3n}{4}})$, $P(\omega^{\frac{n}{8}})$, $P(\omega^{\frac{5n}{8}})$, $P(\omega^{\frac{3n}{8}})$, $P(\omega^{\frac{7n}{8}})$, $P(\omega^{\frac{n}{16}})$...</p>
+</div>
 <p>If we set $n = 16$, and we focus just on which powers of $\omega$ we're evaluating at, the list looks like this:</p>
-<center>
-
-$\{0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15\}$
-
-</center>
-
+<div class="source-center">
+<p>${0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15}$</p>
+</div>
 <p>This ordering has the key property that values which get grouped together early on in a FRI evaluation are put beside each other in the ordering. For example, the first step of FRI groups together $x$ and $-x$. In the $n=16$ case, $\omega^8 = -1$, so that means $P(\omega^i)$ and $P(-\omega^i) = P(\omega^{i+8})$. And, as we can see, those are exactly the pairs that are right beside each other. The second step of FRI groups together $P(\omega^i)$, $P(\omega^{i+4})$, $P(\omega^{i+8})$ and $P(\omega^{i+12})$. And, those are exactly the groups of four that we see. And so forth. This makes FRI much more space-efficient, because it lets you provide one Merkle proof for both of the values that get folded together (or, if you fold $k$ rounds at a time, all $2^k$ of the values) simultaneously.</p>
 <p>In circle STARKs, the folding structure is a bit different: in the first step we group together $(x, y)$ with $(x, -y)$, in the second step $x$ with $-x$, and in subsequent steps $p$ with $q$, selecting $p$ and $q$ such that $Q^i(p) = -Q^i(q)$ where $Q^i$ is the map $x \rightarrow 2x^2-1$ repeated $i$ times. If we think of the points in terms of their position along the circle, at each step this looks like the first point getting paired with the last, the second with the second last, etc.</p>
 <p>To adjust reverse bit order to reflect this folding structure, we reverse every bit <em>except the last</em>. We keep the last bit, and we also use it to determine whether or not to flip the other bits.</p>
-<center><br>
-
-![](../images/circlestarks/ryDRpDhuR.png)
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" src="/images/circlestarks/ryDRpDhuR.png"/></p>
+</div>
+<p><br/></p>
 <p>A size-16 folded reverse bit order looks as follows:</p>
-<center>
-
-$\{0, 15, 8, 7, 4, 11, 12, 3, 2, 13, 10, 5, 6, 9, 14, 1\}$
-
-</center>
-
+<div class="source-center">
+<p>${0, 15, 8, 7, 4, 11, 12, 3, 2, 13, 10, 5, 6, 9, 14, 1}$</p>
+</div>
 <p>If you look at the circle in the previous section, the 0th, 15th, 8th and 7th points (going counterclockwise, starting from the right) are of the form $(x, y)$, $(x, -y)$, $(-x, -y)$ and $(-x, y)$, which is exactly what we need.</p>
 <h2>Efficiency</h2>
 <p>Circle STARKs (and 31-bit-prime STARKs in general) are very efficient. A realistic computation that is being proven in a circle STARK would most likely involve a few types of computation:</p>

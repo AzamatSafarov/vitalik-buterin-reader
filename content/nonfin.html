@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Where to use a blockchain in non-financial applications? — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Where to use a blockchain in non-financial applications?</h1><div class="meta-row"><span class="pill">2022-06-12</span><span class="pill">4245 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/06/12/nonfin.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/nonfin.md">GitHub source</a></div><div><span class="tag theme">Voting and democracy</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Economics and public goods</span><span class="tag">General</span><span class="tag">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Shrey Jain and Puja Ohlhaver for substantial feedback and review</em></p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Where to use a blockchain in non-financial applications? — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Where to use a blockchain in non-financial applications?</h1><div class="meta-row"><span class="pill">2022-06-12</span><span class="pill">4245 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/06/12/nonfin.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/nonfin.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Shrey Jain and Puja Ohlhaver for substantial feedback and review</em></p>
 <p>Recently, there has been a growing amount of interest in using blockchains for not-just-financial applications. This is a trend that I <a href="https://www.youtube.com/watch?v=oLsb7clrXMQ">have been</a> strongly <a href="../index.html#limits">in favor</a> of, for <a href="../index.html#soulbound">various</a> <a href="../index.html#voting3">reasons</a>. In the last month, Puja Ohlhaver, Glen Weyl and I collaborated on a <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4105763">paper</a> describing a more detailed vision for what could be done with a richer ecosystem of soulbound tokens making claims describing various kinds of relationships. This has led to some discussion, particularly focused on whether or not it makes any sense to use a blockchain in a decentralized identity ecosystem:</p>
 <ul>
 <li>Kate Sills <a href="https://katelynsills.com/blockchain/soulbound-tokens/">argues for off-chain signed claims</a></li>
@@ -25,12 +25,11 @@
 <li>A year later, a hacker actually does steal key A. They sign a message saying with A saying "I use C now", where C is their own key</li>
 </ul>
 <p>From the point of view of someone coming in later who just receives these two messages, they see that A is no longer used, but they don't know whether "replace A with B" or "replace A with C" has higher priority.</p>
-<center><br>
-
-![](../images/nonfin/keychange.png){.padded}
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/nonfin/keychange.png"/></p>
+</div>
+<p><br/></p>
 <p>This is equivalent to the famous <a href="https://en.wikipedia.org/wiki/Double-spending">double-spend problem</a> in designing decentralized currencies, except instead of the goal being to prevent a previous owner of a coin from being able to send it again, here the goal is to prevent the previous key controlling an account from being able to change the key. <strong>Just like creating a decentralized currency, doing account management in a decentralized way requires something like a blockchain</strong>. A blockchain can timestamp the key change messages, providing common knowledge over whether B or C came first.</p>
 <p>[3] and [4] are harder. In general, my own preferred solution is <a href="../index.html#recovery">multisig and social recovery wallets</a>, where a group of friends, family members and other contacts can transfer control of your account to a new key if it gets lost or stolen. For critical operations (eg. transferring large quantities of funds, or signing an important contract), participation of this group can also be required.</p>
 <p>But this too requires a blockchain. Social recovery using <a href="https://en.wikipedia.org/wiki/Shamir%27s_Secret_Sharing">secret sharing</a> is possible, but it is more difficult in practice: if you no longer trust some of your contacts, or if they want to change their own keys, you have no way to revoke access without changing your key yourself. And so we're back to requiring some form of on-chain record.</p>
@@ -56,17 +55,14 @@
 <p>Another example of where blockchains are valuable is issuing attestations that have a provably limited quantity. If I want to make an endorsement for someone (eg. one might imagine a company looking for jobs or a government visa program looking at such endorsements), the third party looking at the endorsement would want to know whether I'm careful with endorsements or if I give them off to pretty much whoever is friends with me and asks nicely.</p>
 <p>The ideal solution to this problem would be to make endorsements public, so that endorsements become incentive-aligned: if I endorse someone who turns out to do something wrong, everyone can discount my endorsements in the future. But often, we also want to preserve privacy. So instead what I could do is publish hashes of each endorsement on-chain, so that anyone can see how many I have given out.</p>
 <p>An even more effective usecase is many-at-a-time issuance: if an artists wants to issue N copies of a "limited-edition" NFT, they could publish on-chain a <em>single</em> hash containing the Merkle root of the NFTs that they are issuing. The single issuance prevents them from issuing more after the fact, and you can publish the number (eg. 100) signifying the quantity limit along with the Merkle root, signifying that only the leftmost 100 Merkle branches are valid.</p>
-<center><br>
-
-![](../images/nonfin/merkle.png){.padded}
-<small><i>
-
-By publishing a single Merkle root and max count on-chain, you can commit issue a limited quantity of attestations. In this example, there are only five possible valid Merkle branches that could satisfy the proof check. Astute readers may notice a conceptual similarity to [Plasma chains](https://ethereum.org/en/developers/docs/scaling/plasma/).
-
-</i></small>
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<p><img alt="" class="padded" src="/images/nonfin/merkle.png"/>
+<small><i></i></small></p>
+<p>By publishing a single Merkle root and max count on-chain, you can commit issue a limited quantity of attestations. In this example, there are only five possible valid Merkle branches that could satisfy the proof check. Astute readers may notice a conceptual similarity to <a href="https://ethereum.org/en/developers/docs/scaling/plasma/">Plasma chains</a>.</p>
+<p></p>
+</div>
+<p><br/></p>
 <h2>Common knowledge</h2>
 <p>One of the powerful properties of blockchains is that they create <em><a href="https://en.wikipedia.org/wiki/Common_knowledge_(logic)">common knowledge</a></em>: if I publish something on-chain, then Alice can see it, Alice can see that Bob can see it, Charlie can see that Alice can see that Bob can see it, and so on.</p>
 <p>Common knowledge is often important for coordination. For example, a group of people might want to speak out about an issue, but only feel comfortable doing so if there's enough of them speaking out at the same time that they have safety in numbers. One possible way to do this is for one person to start a "commitment pool" around a particular statement, and invite others to publish hashes (which are private at first) denoting their agreement. Only if enough people participate within some period of time, all participants would be required to have their next on-chain message publicly reveal their position.</p>
@@ -76,20 +72,20 @@ By publishing a single Merkle root and max count on-chain, you can commit issue 
 <p>Sure, you <em>could</em> run an oracle off-chain and require the data to be imported only when it needs to be read, but in many cases that would actually be <em>more</em> expensive, and needlessly impose complexity and costs on developers.</p>
 <h2>Open-source metrics</h2>
 <p>One key goal of the <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4105763">Decentralized Society paper</a> is the idea that it should be possible to <em>make calculations</em> over the graph of attestations. A really important one is <strong>measuring decentralization</strong> and diversity. For example, many people <a href="https://twitter.com/VitalikButerin/status/1264948490834247681">seem</a> to <a href="https://twitter.com/VitalikButerin/status/1265252184813420544">agree</a> that an ideal voting mechanism would somehow keep diversity in mind, giving greater weight to projects that are supported not just by the largest number of <em>coins</em> or even <em>humans</em>, but by the largest number of <em>truly distinct perspectives</em>.</p>
-<center><br>
-
-<table class="transparent"><tr><td>
-
-![](../images/nonfin/tweet1.png)
-
-</td><td>
-
-![](../images/nonfin/tweet2.png)
-
-</td></tr></table>
-
-</center>
-<p><br></p>
+<div class="source-center">
+<p><br/></p>
+<table class="transparent">
+<tr>
+<td>
+<img alt="" src="/images/nonfin/tweet1.png"/>
+</td>
+<td>
+<img alt="" src="/images/nonfin/tweet2.png"/>
+</td>
+</tr>
+</table>
+</div>
+<p><br/></p>
 <p>Quadratic funding as implemented in <a href="https://gitcoin.co/grants">Gitcoin Grants</a> also includes some <a href="https://ethresear.ch/t/pairwise-coordination-subsidies-a-new-quadratic-funding-design/5553">explicitly diversity-favoring logic</a> to mitigate attacks.</p>
 <p>Another natural place where measurements and scores are going to be valuable is <strong>reputation systems</strong>. This already exists in a centralized form with ratings, but it can be done in a much more decentralized way where the algorithm is transparent while at the same time preserving more user privacy.</p>
 <p>Aside from tightly-coupled use cases like this, where attempts to measure to what extent some set of people is connected and feed that directly into a mechanism, there's also broader use case of helping a community understand itself. In the case of measuring decentralization, this might be a matter of identifying areas where concentration is getting too high, which might require a response. In all of these cases, running computerized algorithms over large bodies of attestations and commitments and doing actually important things with the outputs is going to be unavoidable.</p>

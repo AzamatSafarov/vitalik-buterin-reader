@@ -3,3 +3,7 @@
 Thumbs.db
 __pycache__/
 *.pyc
+.upstream/
+audit-before.json
+audit-browser-before.json
+text-diff-debug.json

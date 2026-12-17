@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>An Incomplete Guide to Rollups — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>An Incomplete Guide to Rollups</h1><div class="meta-row"><span class="pill">2021-01-05</span><span class="pill">4683 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/01/05/rollup.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/rollup.md">GitHub source</a></div><div><span class="tag theme">Governance and institutions</span><span class="tag theme">Validation and trust models</span><span class="tag theme">Privacy, identity, ZK</span><span class="tag theme">Ethereum protocol</span><span class="tag">General</span><span class="tag">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>Rollups are all the rage in the Ethereum community, and are <a href="https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698">poised to be the key scalability solution</a> for Ethereum for the foreseeable future. But what exactly is this technology, what can you expect from it and how will you be able to use it? This post will attempt to answer some of those key questions.</p>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>An Incomplete Guide to Rollups — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>An Incomplete Guide to Rollups</h1><div class="meta-row"><span class="pill">2021-01-05</span><span class="pill">4683 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/01/05/rollup.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/rollup.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>Rollups are all the rage in the Ethereum community, and are <a href="https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698">poised to be the key scalability solution</a> for Ethereum for the foreseeable future. But what exactly is this technology, what can you expect from it and how will you be able to use it? This post will attempt to answer some of those key questions.</p>
 <h2>Background: what is layer-1 and layer-2 scaling?</h2>
 <p><strong>There are two ways to scale a blockchain ecosystem. First, you can make the blockchain itself have a higher transaction capacity</strong>. The main challenge with this technique is that blockchains with "bigger blocks" are inherently more difficult to verify and likely to become more centralized. To avoid such risks, developers can either increase the efficiency of client software or, more sustainably, use techniques <a href="https://eth.wiki/sharding/Sharding-FAQs">such as sharding</a> to allow the work of building and verifying the chain to be split up across many nodes; the <a href="https://ethereum.org/en/eth2">effort known as "eth2"</a> is currently building this upgrade to Ethereum.</p>
 <p><strong>Second, you can change the way that you use the blockchain</strong>. Instead of putting <em>all</em> activity on the blockchain directly, users perform the bulk of their activity off-chain in a "layer 2" protocol. There is a smart contract on-chain, which only has two tasks: processing deposits and withdrawals, and verifying proofs that everything happening off-chain is following the rules. There are multiple ways to do these proofs, but they all share the property that verifying the proofs on-chain is much cheaper than doing the original computation off-chain.</p>
@@ -20,17 +20,17 @@
 <p>The fact that data is on-chain is key (note: putting data "on IPFS" does <em>not</em> work, because IPFS does not provide <em>consensus</em> on whether or not any given piece of data is available; the data <em>must</em> go on a blockchain). Putting data on-chain and having consensus on that fact allows anyone to locally process all the operations in the rollup if they wish to, allowing them to detect fraud, initiate withdrawals, or personally start producing transaction batches. The lack of data availability issues means that a malicious or offline operator can do <em>even less</em> harm (eg. they cannot cause a 1 week delay), opening up a much larger design space for who has the right to publish batches and making rollups vastly easier to reason about. And most importantly, the lack of data availability issues means that there is no longer any need to map assets to owners, leading to the key reason why the Ethereum community is so much more excited about rollups than previous forms of layer 2 scaling: <strong>rollups are fully general-purpose, and one can even run an EVM inside a rollup, allowing existing Ethereum applications to migrate to rollups with almost no need to write any new code</strong>.</p>
 <h2>OK, so how exactly does a rollup work?</h2>
 <p>There is a smart contract on-chain which maintains a <strong>state root</strong>: the Merkle root of the state of the rollup (meaning, the account balances, contract code, etc, that are "inside" the rollup).</p>
-<p><br></p>
-<center>
-<img src="../images/rollup-files/diag1.png" class="padded" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" src="/images/rollup-files/diag1.png"/></p>
+</div>
+<p><br/></p>
 <p>Anyone can publish a <strong>batch</strong>, a collection of transactions in a highly compressed form together with the previous state root and the new state root (the Merkle root <em>after</em> processing the transactions). The contract checks that the previous state root in the batch matches its current state root; if it does, it switches the state root to the new state root.</p>
-<p><br></p>
-<center>
-<img src="../images/rollup-files/diag2.png" class="padded" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" src="/images/rollup-files/diag2.png"/></p>
+</div>
+<p><br/></p>
 <p>To support depositing and withdrawing, we add the ability to have transactions whose input or output is "outside" the rollup state. If a batch has inputs from the outside, the transaction submitting the batch needs to also transfer these assets to the rollup contract. If a batch has outputs to the outside, then upon processing the batch the smart contract initiates those withdrawals.</p>
 <p>And that's it! Except for one major detail: <strong>how to do know that the post-state roots in the batches are correct?</strong> If someone can submit a batch with any post-state root with no consequences, they could just transfer all the coins inside the rollup to themselves. This question is key because there are two very different families of solutions to the problem, and these two families of solutions lead to the two flavors of rollups.</p>
 <h3>Optimistic rollups vs ZK rollups</h3>
@@ -84,11 +84,11 @@
 <p>In general, my own view is that in the short term, optimistic rollups are likely to win out for general-purpose EVM computation and ZK rollups are likely to win out for simple payments, exchange and other application-specific use cases, but in the medium to long term ZK rollups will win out in all use cases as ZK-SNARK technology improves.</p>
 <h3>Anatomy of a fraud proof</h3>
 <p>The security of an optimistic rollup depends on the idea that if someone publishes an invalid batch into the rollup, <em>anyone else</em> who was keeping up with the chain and detected the fraud can publish a fraud proof, proving to the contract that that batch is invalid and should be reverted.</p>
-<p><br></p>
-<center>
-<img src="../images/rollup-files/tree.png" class="padded" />
-</center>
-<p><br></p>
+<p><br/></p>
+<div class="source-center">
+<p><img class="padded" src="/images/rollup-files/tree.png"/></p>
+</div>
+<p><br/></p>
 <p>A fraud proof claiming that a batch was invalid would contain the data in green: the batch itself (which could be checked against a hash stored on chain) and the parts of the Merkle tree needed to prove just the specific accounts that were read and/or modified by the batch. The nodes in the tree in yellow can be reconstructed from the nodes in green and so do not need to be provided. This data is sufficient to execute the batch and compute the post-state root (note that this is exactly the same as how <a href="https://ethresear.ch/t/the-stateless-client-concept/172">stateless clients</a> verify individual blocks). If the computed post-state root and the provided post-state root in the batch are not the same, then the batch is fraudulent.</p>
 <p>It is guaranteed that if a batch was constructed incorrectly, <em>and all previous batches were constructed correctly</em>, then it is possible to create a fraud proof showing the the batch was constructed incorrectly. Note the claim about previous batches: if there was more than one invalid batch published to the rollup, then it is best to try to prove the earliest one invalid. It is also, of course, guaranteed that if a batch was constructed correctly, then it is never possible to create a fraud proof showing that the batch is invalid.</p>
 <h3>How does compression work?</h3>
