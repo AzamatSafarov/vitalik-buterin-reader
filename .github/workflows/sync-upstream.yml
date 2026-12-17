@@ -23,17 +23,37 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Install build dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
 
-      - name: Clone upstream blog
+      - name: Compare upstream head with the recorded snapshot
+        id: upstream
         run: |
-          git clone --depth 1 https://github.com/vbuterin/blog.git "$RUNNER_TEMP/upstream"
-          git -C "$RUNNER_TEMP/upstream" rev-parse HEAD > "$RUNNER_TEMP/upstream-sha.txt"
-          echo "upstream $(cat "$RUNNER_TEMP/upstream-sha.txt")"
+          sha=$(GIT_TERMINAL_PROMPT=0 git ls-remote https://github.com/vbuterin/blog.git HEAD | cut -f1)
+          current=$(tr -d '\r\n ' < data/upstream-commit.txt 2>/dev/null || true)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if [ "$sha" = "$current" ]; then
+            echo "changed=0" >> "$GITHUB_OUTPUT"
+            echo "upstream ${sha:0:8} already mirrored"
+          else
+            echo "changed=1" >> "$GITHUB_OUTPUT"
+            echo "upstream ${sha:0:8} differs from snapshot ${current:0:8}"
+          fi
 
-      - name: Sync posts and images from upstream
+      - name: Clone upstream blog (posts and images only)
+        if: steps.upstream.outputs.changed == '1'
+        run: |
+          GIT_TERMINAL_PROMPT=0 git clone --depth 1 --filter=blob:none --sparse \
+            https://github.com/vbuterin/blog.git "$RUNNER_TEMP/upstream"
+          git -C "$RUNNER_TEMP/upstream" sparse-checkout set posts images
+          git -C "$RUNNER_TEMP/upstream" rev-parse HEAD > "$RUNNER_TEMP/upstream-sha.txt"
+          echo "upstream posts $(ls "$RUNNER_TEMP/upstream/posts" | wc -l)"
+
+      - name: Mirror posts and images into the reader
+        if: steps.upstream.outputs.changed == '1'
         run: |
           UP="$RUNNER_TEMP/upstream"
           find source_posts -maxdepth 1 -name '*.md' -delete
@@ -41,19 +61,27 @@ jobs:
           mkdir -p images
           cp -a "$UP/images/." images/
           echo "$(cat "$RUNNER_TEMP/upstream-sha.txt")" > data/upstream-commit.txt
-          echo "posts $(ls source_posts | wc -l)"
+          echo "source posts $(ls source_posts | wc -l)"
 
       - name: Build reader
+        if: steps.upstream.outputs.changed == '1'
         env:
           VB_UPSTREAM: ${{ runner.temp }}/upstream
         run: |
           python build_reader.py
           python fix_images.py
 
-      - name: Check local images resolve
-        run: python check_images.py
+      - name: Verify build output
+        if: steps.upstream.outputs.changed == '1'
+        run: |
+          posts=$(ls source_posts | wc -l)
+          pages=$(ls content/*.html | wc -l)
+          echo "posts=$posts pages=$pages"
+          test "$posts" -eq "$pages"
+          python check_images.py
 
       - name: Commit and push
+        if: steps.upstream.outputs.changed == '1'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

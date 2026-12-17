@@ -1,7 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ethereum has blobs. Where do we go from here? — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Ethereum has blobs. Where do we go from here?</h1><div class="meta-row"><span class="pill">2024-03-28</span><span class="pill">2476 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/03/28/blobs.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/blobs.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>On March 13, the Dencun hard fork activated, enabling one of the long-awaited features of Ethereum: proto-danksharding (aka <a href="https://www.eip4844.com/">EIP-4844</a>, aka blobs). Initially, the fork reduced the transaction fees of rollups by a factor of over 100, as blobs were nearly free. In the last day, we finally saw blobs spike up in volume and the fee market activate as the blobscriptions protocol started to use them. Blobs are not free, but they remain much cheaper than calldata.</p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Ethereum has blobs. Where do we go from here? — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/blobs" rel="canonical"/><meta content="On March 13, the Dencun hard fork activated, enabling one of the long-awaited features of Ethereum: proto-danksharding (aka EIP-4844, aka blobs). Initially, the fork reduced the transaction fees of rollups by a factor of" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Ethereum has blobs. Where do we go from here? — Vitalik Reader" property="og:title"/><meta content="On March 13, the Dencun hard fork activated, enabling one of the long-awaited features of Ethereum: proto-danksharding (aka EIP-4844, aka blobs). Initially, the fork reduced the transaction fees of rollups by a factor of" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/blobs" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2024/03/28/blobs.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Ethereum has blobs. Where do we go from here?</h1><div class="meta-row"><span class="pill">2024-03-28</span><span class="pill">2476 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/03/28/blobs.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/blobs.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>On March 13, the Dencun hard fork activated, enabling one of the long-awaited features of Ethereum: proto-danksharding (aka <a href="https://www.eip4844.com/">EIP-4844</a>, aka blobs). Initially, the fork reduced the transaction fees of rollups by a factor of over 100, as blobs were nearly free. In the last day, we finally saw blobs spike up in volume and the fee market activate as the blobscriptions protocol started to use them. Blobs are not free, but they remain much cheaper than calldata.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/blobscriptions.png"/></p>
+<p><img alt="" src="../images/blobs/blobscriptions.png"/></p>
 <p><small><i>Left: blob usage finally spiking up to the 3-per-block target thanks to Blobscriptions. RIght: blob fees "entering price discovery mode" as a result. Source: <a href="https://dune.com/0xRob/blobs">https://dune.com/0xRob/blobs</a>.</i></small></p>
 </div>
 <p><br/></p>
@@ -11,7 +13,7 @@
 <p>From the very beginning, a key piece of the rollup-centric roadmap was the idea of <strong>separate data availability space</strong>: a special section of space in a block, which the EVM would <em>not</em> have access to, that could hold data for layer-2 projects such as rollups. Because this data space is not EVM-accessible, it can be broadcasted separately from a block and verified separately from a block. Eventually, it can be verified with a technology called <a href="https://www.paradigm.xyz/2022/08/das"><strong>data availability sampling</strong></a>, which allows each node to verify that the data was correctly published by only randomly checking a few small samples. Once this is implemented, the blob space could be greatly expanded; the eventual goal is 16 MB per slot (~1.33 MB per second).</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/das.png"/></p>
+<p><img alt="" src="../images/blobs/das.png"/></p>
 <p><small><i>Data availability sampling: each node only needs to download a small portion of the data to verify the availability of the whole thing.</i></small></p>
 </div>
 <p><br/></p>
@@ -25,7 +27,7 @@
 <p>The next stage is likely to be a simplified version of DAS called <a href="https://ethresear.ch/t/peerdas-a-simpler-das-approach-using-battle-tested-p2p-components/16541">PeerDAS</a>. In PeerDAS, each node stores a significant fraction (eg. 1/8) of all blob data, and nodes maintain connections to many peers in the p2p network. When a node needs to sample for a particular piece of data, it asks one of the peers that it knows is responsible for storing that piece.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/peerdas.png"/></p>
+<p><img alt="" src="../images/blobs/peerdas.png"/></p>
 </div>
 <p><br/></p>
 <p>If each node needs to download and store 1/8 of all data, then PeerDAS lets us theoretically scale blobs by 8x (well, actually 4x, because we lose 2x to the redundancy of erasure coding). PeerDAS can be rolled out over time: we can have a stage where professional stakers continue downloading full blobs, and solo stakers only download 1/8 of the data.</p>
@@ -35,7 +37,7 @@
 <p><strong>1. Using bytes more efficiently with data compression</strong></p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/compression.png"/></p>
+<p><img alt="" src="../images/blobs/compression.png"/></p>
 </div>
 <p><br/></p>
 <p>My outline-in-a-picture of data compression <a href="https://twitter.com/VitalikButerin/status/1554983955182809088">continues to be available here</a>;</p>
@@ -43,7 +45,7 @@
 <p><strong>2. Optimistic data techniques that secure L2s by only using the L1 in exceptional situations</strong></p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/plasmacash.png"/></p>
+<p><img alt="" src="../images/blobs/plasmacash.png"/></p>
 </div>
 <p><br/></p>
 <p><a href="https://vitalik.eth.limo/general/2023/11/14/neoplasma.html">Plasma</a> is a category of techniques that allows you to get rollup-equivalent security for some applications while keeping data on L2 in the normal case. For EVMs, plasma can't protect <em>all</em> coins. But Plasma-inspired constructions can protect <em>most</em> coins. And constructions much simpler than Plasma can improve greatly on the <a href="https://docs.zksync.io/zk-stack/concepts/validiums.html">validiums</a> of today. L2s that are not willing to put all of their data on-chain should explore such techniques.</p>
@@ -51,7 +53,7 @@
 <p>Once the Dencun hard fork activated, making rollups set up to use the blobs that it introduced 100x cheaper. usage on the <a href="https://www.base.org/">Base</a> rollup spiked up immediately:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/base.png"/></p>
+<p><img alt="" src="../images/blobs/base.png"/></p>
 </div>
 <p><br/></p>
 <p>This in turn led to Base hitting its own internal gas limit, causing <a href="https://cryptorank.io/news/feed/408a0-coinbases-base-network-struggles-with-surge-in-traffic-and-rising-fees">fees to unexpectedly surge</a>. This has led to a more widespread realization that Ethereum data space is not the only thing that needs to be scaled: rollups need to be scaled internally as well.</p>
@@ -60,7 +62,7 @@
 <p>We are still far from a world where rollups are truly protected by code. In fact, according to <a href="https://l2beat.com/scaling/summary?sort-by=stage&amp;sort-order=desc#active">l2beat</a> only these five, of which only Arbitrum is full-EVM, have even reached <a href="https://ethereum-magicians.org/t/proposed-milestones-for-rollups-taking-off-training-wheels/11571">what I have called "stage 1"</a>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/l2beat.png"/></p>
+<p><img alt="" src="../images/blobs/l2beat.png"/></p>
 </div>
 <p><br/></p>
 <p>This needs to be tackled head-on. While we are not currently at the point where we can be confident enough in the complex code of an optimistic or SNARK-based EVM verifier, we are absolutely at the point where we can go <em>halfway there</em>, and have security councils that can revert the behavior of the code only with a high threshold (eg. I proposed 6-of-8; Arbitrum is doing 9-of-12).</p>
@@ -70,7 +72,7 @@
 <p>In <a href="https://www.youtube.com/watch?v=kGjFTzRTH3Q">a presentation at ETHCC in summer 2022</a>, I made a presentation describing the current state of Ethereum development as an S-curve: we are entering a period of very rapid transition, and after that rapid transition, development will once again slow down as the L1 solidifies and development re-focuses on the user and application layer.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/scurve.png"/></p>
+<p><img alt="" src="../images/blobs/scurve.png"/></p>
 </div>
 <p><br/></p>
 <p><strong>Today, I would argue that we are decidedly on the decelerating, right side of this S-curve</strong>. As of two weeks ago, the two largest changes to the Ethereum blockchain - the switch to proof of stake, and the re-architecting to blobs - are behind us. Further changes are still significant (eg. <a href="https://verkle.info/">Verkle trees</a>, <a href="https://ethereum.org/fil/roadmap/single-slot-finality/">single-slot finality</a>, <a href="https://www.erc4337.io/">in-protocol account abstraction</a>), but they are not <em>drastic to the same extent</em> that proof of stake and sharding are. In 2022, Ethereum was like a plane replacing its engines mid-flight. In 2023, it was replacing its wings. The Verkle tree transition is the main remaining truly significant one (and we already have testnets for that); the others are more like replacing a tail fin.</p>
@@ -80,14 +82,14 @@
 <p>Now that we have blobs, this key constraint that has been holding us back all this time is starting to melt away. Fees are finally much lower; my statement from seven years ago that <a href="https://www.forbesindia.com/article/crypto-made-easy/vitalik-buterin-says-transaction-fees-need-to-reduce-to-5-cents-to-remain-acceptable/75941/1">the internet of money should not cost more than five cents per transaction</a> is finally <a href="https://l2fees.info/">coming true</a>. We are not entirely out of the woods: fees may still increase if usage grows too quickly, and we need to continue working hard to scale blobs (and separately scale rollups) further over the next few years. But we are seeing the light at the end of the... err..... dark forest.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/l2fees.png"/></p>
+<p><img alt="" src="../images/blobs/l2fees.png"/></p>
 </div>
 <p><br/></p>
 <p>What this means to developers is simple: <strong>we no longer have any excuse</strong>. Up until a couple of years ago, we were setting ourselves a low standard, building applications that were clearly not usable at scale, as long as they worked as prototypes and were reasonably decentralized. <strong>Today, we have all the tools we'll need, and indeed most of the tools we'll ever have, to build applications that are simultaneously <a href="https://vitalik.eth.limo/general/2023/12/28/cypherpunk.html">cypherpunk</a> and user-friendly</strong>. And so we should go out and do it.</p>
 <p>Many are rising to the challenge. The Daimo wallet is explicitly describing itself as <a href="https://www.youtube.com/watch?v=7O4Zp_nuRyg">Venmo on Ethereum</a>, aiming to combine Venmo's convenience with Ethereum's decentralization. In the decentralized social sphere, Farcaster is doing a good job of combining genuine decentralization (eg. see <a href="https://blog.thirdweb.com/guides/build-a-farcaster-client/">this guide</a> on how to build your own alternative client) with excellent user experience. Unlike the previous hype waves of "social fi", the average Farcaster user is not there to gamble - passing the key test for a crypto application to truly be sustainable.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/blobs/farcaster.png"/></p>
+<p><img alt="" src="../images/blobs/farcaster.png"/></p>
 <p><small><i>This post was sent on the main Farcaster client, <a href="https://warpcast.com/">Warpcast</a>, and this screenshot was taken from the alternative Farcaster + <a href="https://www.lens.xyz/">Lens</a> client <a href="https://firefly.mask.social/">Firefly</a>.</i></small></p>
 </div>
 <p><br/></p>
@@ -140,4 +142,4 @@
 <li>We still need to finish scaling. This work will be more in-the-background, but it remains important.</li>
 <li>Application developers are no longer building prototypes; we are building tools for many millions of people to use. Across the ecosystem, we need to fully readjust mindsets accordingly.</li>
 <li>Ethereum has upgraded from being "just" a financial ecosystem into a much more thorough independent decentralized tech stack. Across the ecosystem, we need to fully readjust mindsets accordingly to this too.</li>
-</ul></article></div></body></html>
+</ul><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

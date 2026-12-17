@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A GKR Tutorial — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>A GKR Tutorial</h1><div class="meta-row"><span class="pill">2025-10-19</span><span class="pill">3606 words</span><a class="pill" href="https://vitalik.eth.limo/general/2025/10/19/gkr.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/gkr.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Math</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Lev Soukhanov, Zhenfei Zhang, Zachary Williamson and Justin Drake for feedback and review</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>A GKR Tutorial — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/gkr" rel="canonical"/><meta content="_Special thanks to Lev Soukhanov, Zhenfei Zhang, Zachary Williamson and Justin Drake for feedback and review_ If you’re following the “cryptography side of crypto”, at this point you’ve likely heard a lot about ultra-fas" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="A GKR Tutorial — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Lev Soukhanov, Zhenfei Zhang, Zachary Williamson and Justin Drake for feedback and review_ If you’re following the “cryptography side of crypto”, at this point you’ve likely heard a lot about ultra-fas" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/gkr" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2025/10/19/gkr.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>A GKR Tutorial</h1><div class="meta-row"><span class="pill">2025-10-19</span><span class="pill">3606 words</span><a class="pill" href="https://vitalik.eth.limo/general/2025/10/19/gkr.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/gkr.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Math</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Lev Soukhanov, Zhenfei Zhang, Zachary Williamson and Justin Drake for feedback and review</em></p>
 <p>If you’re following the “cryptography side of crypto”, at this point you’ve likely heard a lot about ultra-fast ZK-provers: ZK-EVM provers <a href="https://x.com/drakefjustin/status/1978435449489158312">proving the Ethereum L1 in real-time</a> with only about fifty consumer GPUs, people <a href="https://x.com/dlubarov/status/1851667100542341155">proving</a> 2 million <a href="https://medium.com/polyhedra-network/expander-still-the-worlds-fastest-zk-prover-6aa5fd428609">Poseidon hashes per second</a> on consumer laptops, and <a href="https://arxiv.org/html/2502.18535v1">zk-ML systems proving LLM inference</a> with increasing speed.</p>
 <p>In this post, I will explain in detail a family of protocols that is behind the extreme speed of many of these proving systems: <strong>GKR</strong>.</p>
 <p>I will focus on a GKR implementation for proving Poseidon hashes (and other computations that follow a similar pattern). To see GKR in the context of more generic circuit evaluation, see <a href="https://people.cs.georgetown.edu/jthaler/GKRNote.pdf">Justin Thaler’s note</a> and <a href="https://blog.lambdaclass.com/gkr-protocol-a-step-by-step-example/">this Lambdaclass post</a>.</p>
@@ -6,7 +8,7 @@
 <p>Suppose that you have a computation that is “big” in two dimensions: it involves processing data through at least a medium number of (low-degree) “layers”, and it involves applying the same function to a large number of inputs. Something like this:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/5eeccb7eb54f6168dc6996086d14113d33f59abf58800d1877fbb3cb2ca7508d.png"/></p>
+<p><img alt="" src="../images/_embedded/5eeccb7eb54f6168dc6996086d14113d33f59abf58800d1877fbb3cb2ca7508d.png"/></p>
 </div>
 <p><br/></p>
 <p>As it turns out, <a href="https://vitalik.eth.limo/general/2024/09/02/gluecp.html">a lot of the biggest computation we do</a> fits into this kind of pattern. Cryptographers will notice that many computationally intensive proving operations involve proving lots of hashes, and each hash internally has that exact kind of internal structure. AI researchers will notice that a neural network, the core building block of an LLM, has exactly that internal structure (both because you can prove inference of many tokens in parallel, and because <em>within</em> each token, you have a structure mixing element-wise neural layers with global matrix multiplication layers, which technically violate the cross-input independence in the diagram above but in practice are very easy to put into a GKR system).</p>
@@ -16,7 +18,7 @@
 <p>Suppose you have a multivariate polynomial $P(x_1, x_2 … x_N)$, which is low-degree in each dimension. You want to prove the sum of evaluations of that polynomial across a hypercube - that is, you want to prove the value of $\sum_{i_k \in {0,1}} P(i_1, i_2 … i_N)$. There is a standard technique that reduces this problem to that of evaluating $P$ at a random coordinate. That is, you can convert an “obligation” to prove $\sum_{i_k \in {0,1}} P(i_1, i_2 … i_N)$ into an obligation to prove $P(c_1, c_2 ... c_N)$, for some $c_1, c_2 … c_N$ that get randomly generated as part of the proving process. Here is what it looks like for a <em>multilinear</em> polynomial (one that is linear in each variable; so $x_ix_j$ is allowed but not eg. $x_i^2$):</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/eaa512ab68c28db95236a19e6bd898556afef276e81150fef6814b3de464b05a.png"/></p>
+<p><img alt="" src="../images/_embedded/eaa512ab68c28db95236a19e6bd898556afef276e81150fef6814b3de464b05a.png"/></p>
 </div>
 <p><br/></p>
 <p>At each step, the prover provides a sum for each half of the current hypercube. These sums (and any previous randomness) get hashed together and used as randomness to choose an evaluation coordinate. The prover then uses a simple linear combination of the two halves of the (dimension N) hypercube to compute the half-size (dimension N-1) hypercube of evaluations <em>where the first coordinate is set to the evaluation coordinate that was just randomly chosen</em>. In the diagram above, the prover starts with evaluations at ((0,0,0), (0,0,1) … (1,1,1)), and takes the top half plus 6 times the difference between the top half and the bottom half to compute the half-sized hypercube of evaluations at ((6,0,0), (6,0,1), (6,1,0), (6,1,1)).</p>
@@ -25,7 +27,7 @@
 <p>Now, let’s get into GKR. For this post, we’ll focus on a single type of computation: proving a large number of hashes of the <a href="https://www.poseidon-hash.info/">Poseidon2 hash function</a>. The Poseidon2 hash function is quite simple; here’s a full graphical description of the core permutation function that it uses:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/d693846ac2ff34decf109d0d87f274ebac1a957652986b11553b01de7135de5e.png"/></p>
+<p><img alt="" src="../images/_embedded/d693846ac2ff34decf109d0d87f274ebac1a957652986b11553b01de7135de5e.png"/></p>
 </div>
 <p><br/></p>
 <p>Essentially, you do many rounds that alternate between multiplying the whole data by a matrix, and cubing and adding a constant to each element. The rounds in the middle are “partial rounds”, where both operations are simplified: the matrix is an “easy” matrix ($diag + J$ in the diagram above) that can be evaluated as $x_i \rightarrow x_i * d_i + sum(x_0, x_1 … x_{15})$, and only the first value gets cubed. This combination of full and partial rounds has been deemed optimal for the tradeoff between performance and security, but it’s not essential to the construction: you could do <em>just</em> full rounds with a random matrix if you wanted to.</p>
@@ -40,20 +42,20 @@
 <p>Here’s the top layer. For cleaner exposition (ie. to avoid the numbers blowing up in size), in this example we will do all the math modulo 89. In reality, $V$ is the outputs of the Poseidon computation and so it's numbers in a 32-bit prime field (often <a href="https://docs.rs/p3-koala-bear/latest/p3_koala_bear/">KoalaBear</a> ($2^{31} - 2^{24} + 1$)), and $p_i$ (and hence $W$ later on in this post) are over a degree-4 extension field (often represented as elements of the form $x = a_0 + a_1v + a_2v^2 + a_3v^3$ where $v^4 = 3$) to ensure (close to) 128-bit security.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/b93408cc47c1da6b423f69abfea2e5b8040f12941947fbbce20a423c34df470e.png"/></p>
+<p><img alt="" src="../images/_embedded/b93408cc47c1da6b423f69abfea2e5b8040f12941947fbbce20a423c34df470e.png"/></p>
 </div>
 <p><br/></p>
 <p>Note that <strong>we have not yet done any sumchecks</strong>. The first sumcheck we do will actually be on the <em>second-last layer</em> (ie. V<sub>31</sub>). And to do this we will need to introduce some extra machinery. Particularly, the goal is <em>not</em> to prove the basic sum $\sum_{i_k \in {0,1}} V_{31}(i_1, i_2 … i_N)$. Instead, we are proving $\sum_{i_k \in {0,1}} (V_{31}(i_1, i_2 … i_N)^3 + r_{31}) * W_{31}(i_1, i_2 … i_N)$.</p>
 <p>$W_{31}$ here is the “weights” that correspond to “evaluate at $p_{32}$”. Any evaluation of a multilinear polynomial can be represented by weights. For example, consider the 2D multilinear polynomial with evaluations [[1, 5], [3, 9]]:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/a9f1c88d86cf1061c59846d9dc219997732d2960caeee04e1ce6fb73bb77a7a9.png"/></p>
+<p><img alt="" src="../images/_embedded/a9f1c88d86cf1061c59846d9dc219997732d2960caeee04e1ce6fb73bb77a7a9.png"/></p>
 </div>
 <p><br/></p>
 <p>Now, let’s say we want the evaluation at (6, 4). We can compute this! An easy way is to take the difference (eg. $x_{01} - x_{00}$) along a horizontal or vertical line and re-apply it over and over to “extend” that line:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/943df5701345a443bb341faac4b1f69e73d42175b12f2767c5e2456c2d6f0d33.png"/></p>
+<p><img alt="" src="../images/_embedded/943df5701345a443bb341faac4b1f69e73d42175b12f2767c5e2456c2d6f0d33.png"/></p>
 </div>
 <p><br/></p>
 <p>Here, [[15, -18], [-20, 24]] is the “weights” corresponding to “evaluate at (6, 4)”. We can also compute the weights via a nice formula: $[[(1-4) * (1-6), (1-4) * 6], [4 * (1-6), 4 * 6]]$. A similar thing works in higher dimensions.</p>
@@ -61,7 +63,7 @@
 <p>This is all complex, so to avoid adding even more pain let’s just set $r_{31}$ to zero so we can just focus on the cubing. Here we go:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/361ce359214bdd7c44b220eff37828b6c7fe6ef4656c1255d138bf9b1d3e4119.png"/></p>
+<p><img alt="" src="../images/_embedded/361ce359214bdd7c44b220eff37828b6c7fe6ef4656c1255d138bf9b1d3e4119.png"/></p>
 </div>
 <p><br/></p>
 <p>As the bot loves to say, let’s go through this step by step. The prover starts off with the claim $sum(V_{31}^3 * W_{31}) = 83$ (remember: this is the same thing as saying $V_{32}(p_{32}) = 83$). The prover computes and provides the five partial sums of $sum(V_{31}^3(x, …) * W_{31}(x, …))$ for $x \in {0,1,2,3,4}$. The prover gets a random coordinate $c_0 = 9$, and computes half-sized hypercubes from $V_{31}^3(9, …)$ and $W_{31}(9, …)$. The prover then repeats.</p>
@@ -94,7 +96,7 @@
 <p>We then proceed and keep going, until we get to a claim $V_0(p_0) = y_0$. Because $V_0$ is just the inputs, and the verifier has the inputs, the verifier can just check this directly. Let us recap the entire flow in diagram form:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/44303493eff4af325b924341528dfa74425875fb8f0b8916a8e9dad0d58d16fd.png"/></p>
+<p><img alt="" src="../images/_embedded/44303493eff4af325b924341528dfa74425875fb8f0b8916a8e9dad0d58d16fd.png"/></p>
 </div>
 <p><br/></p>
 <p>Now, let’s get back to one thing I left out here: the matrix multiplication layers. It turns out that there is a fairly easy way to generate weights that represent the idea “multiply $V$ by a matrix $M$ that only combines values that are within the same batch of 16, and then evaluate $VM$ at point $p$”. There is also a fairly easy way to <em>evaluate</em> the polynomial generated by those weights at some other point $q$ without actually needing to compute $M$ (cryptographers seem to love Star Trek, so they sometimes say “<a href="https://chatgpt.com/share/68f16852-dda8-8012-a194-64fc3b6d7350">materialize</a>” $M$). This is important for the verifier to be able to check the link between $V_{i-1}(p_{i-1})$ and $V_i(p_{i-1})$.</p>
@@ -117,7 +119,7 @@
 <p>Here are the $W_{half}$ and $W$ for our example above (derived from $p = [2, 7, 18]$), side by side:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/db55ca0875e26c4e277fdafb0d9b03c407fc752491bd41ec416fed0a059a7b4c.png"/></p>
+<p><img alt="" src="../images/_embedded/db55ca0875e26c4e277fdafb0d9b03c407fc752491bd41ec416fed0a059a7b4c.png"/></p>
 </div>
 <p><br/></p>
 <p>As with our earlier example, this is just $[[(1-7) * (1-18), (1-7) * 18], [7 * (1-18), 7 * 18]]$, modulo 89. The evaluations of $W$ at some $x$ can be found by taking $W_{half}$ and multiplying in $x * c + (1-x) * (1-c)$ where $c$ is the current evaluation point (in this case, the $2$ from $[2, 7, 18]$). At $x=0$, this just means multiplying by $1 - 2 = -1$ (modulo 89), and you should be able to visually check that the front face of the right cube is exactly that.</p>
@@ -134,7 +136,7 @@
 <p>In a real-world protocol, no one is interested in the evaluations of lots of hashes in isolation. Instead, the idea is to prove the hashes, and then expose the set of hash inputs and hash outputs as a “<a href="https://eigenlab.medium.com/a-review-of-lookup-arguments-edecf6aa73cb">lookup table</a>” that can be used to prove some bigger computation that includes those hashes.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/64ae2b5edbaf7557417bf5f813c5532a0df801e41fbd03368b557967c94ded69.png"/></p>
+<p><img alt="" src="../images/_embedded/64ae2b5edbaf7557417bf5f813c5532a0df801e41fbd03368b557967c94ded69.png"/></p>
 </div>
 <p><br/></p>
 <p>For this, you <em>could</em> “just use <a href="https://vitalik.eth.limo/general/2017/11/22/starks_part_2.html">FRI</a>”. The verifier needs to get a proof of $V_{32}(p_{32})$ and $V_0(p_0)$, which would turn into a linear combination over the values encoded in the commitments. This can be done, and is certainly much faster than proving the hashes inside the FRI. An alternative is to use polynomial commitment schemes that are native to multilinear polynomials. A common one is <a href="https://eprint.iacr.org/2023/1705.pdf">BaseFold</a>, though there have been other more recent improvements (eg. <a href="https://eprint.iacr.org/2024/1586">WHIR</a>. Realistically, the choice depends on what proof system you are using for the non-hash part of your computation.</p>
@@ -143,7 +145,7 @@
 <p>Let’s continue to focus on the proving Poseidon hashes use case. Here is a spreadsheet I made that tallies up all the costs a <a href="https://github.com/ethereum/research/tree/master/gkr">demo implementation that I made</a>:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/ba5e78f5fda9a01004bef12ca18e389c653d447642320bd5e44ff46ec19937cb.png"/></p>
+<p><img alt="" src="../images/_embedded/ba5e78f5fda9a01004bef12ca18e389c653d447642320bd5e44ff46ec19937cb.png"/></p>
 </div>
 <p><br/></p>
 <p>Roughly a 15x theoretical overhead (!!). This compares to a ~100x theoretical overhead for proving Poseidon with traditional STARKs. The gains come from the fact that the largest costs of the traditional STARK proof (see <a href="https://github.com/ethereum/research/tree/master/circlestark">my prover here</a>, see the “regular STARK” tab of <a href="https://docs.google.com/spreadsheets/d/1vFf5lUPvJam2jOHzCDc4NaRbyFDI_Pk_Ul4MsSQy_CU">my theorycraft spreadsheet here</a>) come from hashing and <a href="https://vitalik.eth.limo/general/2019/05/12/fft.html">FFT</a>’ing the trace that consists of all intermediate values (though there is a clever trick that allows the proof to only require one trace value per inner round). Hence, we don’t have to do any of that at all: <strong>the prover is only committing to the input and the output, for everything in the middle the prover is only doing a (much lighter) sumcheck at each round, and for linear work (ie. matmul) the prover needs to do nothing at all</strong>.</p>
@@ -155,10 +157,10 @@
 <p>And on top of this, there is the possibility that one or the other just happens to be harder to optimize in a given software or hardware context. Does my implementation match up with the theory? Well, let’s see:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/0cba28be76cac0cc56bb643cdc8e9539c848f070348eb301c2ac001dd8e73fa8.png"/></p>
+<p><img alt="" src="../images/_embedded/0cba28be76cac0cc56bb643cdc8e9539c848f070348eb301c2ac001dd8e73fa8.png"/></p>
 </div>
 <p><br/></p>
 <p>Under 10x!!! Though I would not take this number as the “true overhead” either; it most likely means that my implementation of the raw execution is under-optimized.</p>
 <p>Now, there still are some optimizations we have not tried. Particularly, you can adjust the sumcheck so that the “hypercube” is an unbalanced prism, where the first dimension has a size larger than 2. This makes the first round larger, but makes all subsequent rounds smaller; the tradeoff is fine because in the first round $V$ is in the base KoalaBear prime field whereas in later rounds everything is in the extension field, which is much more expensive. If you’re hashing larger amounts of data, you could also give up on the 2→1 structure, and hash eg. 4→1 or even more; as the width increases, the overhead of GKR approaches zero (!!!).</p>
 <p>Hence, proving hashes with single-digit overhead is very possible.</p>
-<p><strong>In this post, hashes were just an example; GKR is a family of techniques that is well-suited for proving many kinds of computations</strong>. If a computation can be expressed in the “batch and layers” format, where each layer can be expressed as a low-degree polynomial, then GKR can be applied directly. But even if there are cross-interactions between different values in a large computation, there are often tricks that can be used. This is relevant for proving LLM inference, and many other situations. Most provers that strive for very high efficiency and very low overhead are going to use something like GKR in some form.</p></article></div></body></html>
+<p><strong>In this post, hashes were just an example; GKR is a family of techniques that is well-suited for proving many kinds of computations</strong>. If a computation can be expressed in the “batch and layers” format, where each layer can be expressed as a low-degree polynomial, then GKR can be applied directly. But even if there are cross-interactions between different values in a large computation, there are often tricks that can be used. This is relevant for proving LLM inference, and many other situations. Most provers that strive for very high efficiency and very low overhead are going to use something like GKR in some form.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

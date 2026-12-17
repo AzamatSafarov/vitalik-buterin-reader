@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prediction Markets: Tales from the Election — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Prediction Markets: Tales from the Election</h1><div class="meta-row"><span class="pill">2021-02-18</span><span class="pill">5209 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/02/18/election.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/election.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Economics</span><span class="tag theme">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Jeff Coleman, Karl Floersch and Robin Hanson for critical feedback and review.</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Prediction Markets: Tales from the Election — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/election" rel="canonical"/><meta content="_Special thanks to Jeff Coleman, Karl Floersch and Robin Hanson for critical feedback and review._ _Trigger warning: I express some political opinions._ Prediction markets are a subject that has interested me for many ye" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Prediction Markets: Tales from the Election — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Jeff Coleman, Karl Floersch and Robin Hanson for critical feedback and review._ _Trigger warning: I express some political opinions._ Prediction markets are a subject that has interested me for many ye" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/election" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2021/02/18/election.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Prediction Markets: Tales from the Election</h1><div class="meta-row"><span class="pill">2021-02-18</span><span class="pill">5209 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/02/18/election.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/election.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Economics</span><span class="tag theme">Philosophy</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Jeff Coleman, Karl Floersch and Robin Hanson for critical feedback and review.</em></p>
 <p><em>Trigger warning: I express some political opinions.</em></p>
 <p><br/></p>
 <p>Prediction markets are a subject that has interested me for many years. The idea of allowing anyone in the public to make bets about future events, and using the odds at which these bets are made as a <a href="https://nakamoto.com/credible-neutrality/">credibly</a> <a href="https://www.overcomingbias.com/2013/01/hail-scott.html">neutral</a> source of predicted probabilities of these events, is a fascinating application of mechanism design. Closely related ideas, like <a href="https://blog.ethereum.org/2014/08/21/introduction-futarchy/">futarchy</a>, have always interested me as innovative tools that could improve governance and decision-making. And as <a href="https://augur2.eth.link/">Augur</a> and <a href="https://omen.eth.link/">Omen</a>, and more recently <a href="https://polymarket.com/">PolyMarket</a>, have shown, prediction markets are a fascinating application of blockchains (in all three cases, Ethereum) as well.</p>
@@ -7,7 +9,7 @@
 <h2>Before the Election</h2>
 <p><br/></p>
 <div class="source-center">
-<p><img class="padded" src="/images/election-files/neoliberal.png"/>
+<p><img class="padded" src="../images/election-files/neoliberal.png"/>
 <br/></p>
 </div>
 <p><br/></p>
@@ -28,8 +30,8 @@
 <p><td markdown="1">Augur</td></p>
 </tr>
 <tr>
-<td><img src="/images/election-files/predictit_prices.png"/></td>
-<td><img src="/images/election-files/augur_prices.png"/></td>
+<td><img src="../images/election-files/predictit_prices.png"/></td>
+<td><img src="../images/election-files/augur_prices.png"/></td>
 </tr>
 </table>
 </div>
@@ -39,7 +41,7 @@
 <p>Then the election happened. After an initial scare where Trump at first won more seats than we expected, Biden turned out to be the eventual winner. Whether or not the election itself validated or refuted the efficiency of prediction markets is a topic that, as far as I can tell, is quite open to interpretation. On the one hand, by a standard <a href="https://arbital.com/p/bayes_rule_guide/">Bayes rule</a> application, I should decrease my confidence of prediction markets, at least relative to Nate Silver. Prediction markets gave a 60% chance of Biden winning, Nate Silver gave a <a href="https://projects.fivethirtyeight.com/2020-election-forecast/">90% chance of Biden winning</a>. Since Biden in fact won, this is one piece of evidence that I live in a world where Nate gives the more correct answers.</p>
 <p>But on the other hand, you can make a case that the prediction markets bettter estimated the <em>margin</em> of victory. The median of Nate's probability distribution was somewhere around 370 of 538 electoral college votes going to Biden:</p>
 <div class="source-center">
-<p><img src="/images/election-files/nate_biden.png"/></p>
+<p><img src="../images/election-files/nate_biden.png"/></p>
 </div>
 <p><br/></p>
 <p>The Trump markets didn't give a probability distribution, but if you <em>had to</em> guess a probability distribution from the statistic "40% chance Trump will win", you would probably give one with a median somewhere around 300 EC votes for Biden. The actual result: 306. So the net score for prediction markets vs Nate seems to me, on reflection, ambiguous.</p>
@@ -60,7 +62,7 @@
 <p>Recapping the above, here's the pipeline in diagram form:</p>
 <p><br/></p>
 <div class="source-center">
-<p><img class="padded" src="/images/election-files/pipeline.png"/></p>
+<p><img class="padded" src="../images/election-files/pipeline.png"/></p>
 </div>
 <p><br/><br/></p>
 <p>I did this many times; the slippage on Catnip meant that I could normally make trades only up to about $5,000 to $10,000 at a time without prices becoming too unfavorable (when I had skipped Foundry and bought NTRUMP with DAI directly, the limit was closer to $1,000). And after two months, I had accumulated over 367,000 NTRUMP.</p>
@@ -81,7 +83,7 @@
 <p>Capital costs - the inconvenience and opportunity cost of locking up large amounts of money - are a challenge that I have come to appreciate much more than I did before. Just looking at the Augur side of things, I needed to lock up 308,249 DAI for an average of about two months to make a $56,803 profit. This works out to about a 175% annualized interest rate; so far, quite a good deal, even compared to the various yield farming crazes of the summer of 2020. But this becomes worse when you take into account what I needed to do on MakerDAO. Because I wanted to keep my exposure to ETH the same, I needed to get my DAI through a CDP, and safely using a CDP required a collateral ratio of over 3x. Hence, the total amount of capital I <em>actually</em> needed to lock up was somewhere around a million dollars.</p>
 <p><br/></p>
 <div class="source-center">
-<p><img class="padded" src="/images/election-files/winnings.png" style="width:50%"/><br/></p>
+<p><img class="padded" src="../images/election-files/winnings.png" style="width:50%"/><br/></p>
 </div>
 <p><br/><br/></p>
 <p>Now, the interest rates are looking less favorable. And if you add to that the possibility, however remote, that a smart contract hack, or a truly unprecedented political event, actually <em>will</em> happen, it looks less favorable still.</p>
@@ -97,7 +99,7 @@
 <p>Of course, not everyone suffers from excessive modesty. Many of the people making predictions <em>in favor</em> of Trump winning the election were arguably fooled by their own excessive contrarianism. Ethereum benefited from my youthful suppression of my own modesty and fears, but there are plenty of other projects that could have benefited from more intellectual humility and avoided failures.</p>
 <p><br/></p>
 <div class="source-center">
-<p><img src="/images/election-files/q.jpg" style="width:50%"/><br/><br/>
+<p><img src="../images/election-files/q.jpg" style="width:50%"/><br/><br/>
 <i>Not a sufferer of excessive modesty.</i></p>
 </div>
 <p><br/></p>
@@ -142,7 +144,7 @@
 <p>Crypto is a young ecosystem. It is an ecosystem that is still quite disconnected from the mainstream, Elon's recent tweets notwithstanding, and that does not yet have much expertise in the minutiae of electoral politics. Those who <em>are</em> experts in electoral politics have a hard time getting into crypto, and crypto has a large presence of not-always-correct forms of contrarianism especially when it comes to politics. But what happened this year is that within the crypto space, prediction market users who correctly expected Biden to win got an 18% increase to their capital, and prediction market users who incorrectly expected Trump to win got a 100% decrease to their capital (or at least the portion they put into the bet).</p>
 <p><br/></p>
 <div class="source-center">
-<p><img class="padded" src="/images/election-files/chartovertime.png"/><br/></p>
+<p><img class="padded" src="../images/election-files/chartovertime.png"/><br/></p>
 </div>
 <p><br/></p>
 <p>Thus, there is a <em>selection pressure</em> in favor of the type of people who make bets that turn out to be correct. After ten rounds of this, good predictors will have more capital to bet with, and bad predictors will have less capital to bet with. This does <em>not</em> rely on anyone "getting wiser" or "learning their lesson" or any other assumption about humans' capacity to reason and learn. It is simply a result of selection dynamics that over time, participants that are good at making correct guesses will come to dominate the ecosystem.</p>
@@ -154,4 +156,4 @@
 <h2>Conclusion</h2>
 <p>This whole saga has proven to be an incredibly interesting direct trial-by-first test of prediction markets and how they collide with the complexities of individual and social psychology. It shows a lot about how market efficiency actually works in practice, what are the limits of it and what could be done to improve it.</p>
 <p>It has also been an excellent demonstration of the power of blockchains; in fact, it is one of the Ethereum applications that have provided to me the most concrete value. Blockchains are often criticized for being speculative toys and not doing anything meaningful except for self-referential games (tokens, with yield farming, whose returns are powered by... the launch of other tokens). There are certainly exceptions that the critics fail to recognize; I personally have benefited from ENS and even from using ETH for payments on several occasions where all credit card options failed. But over the last few months, it seems like we have seen a rapid burst in Ethereum applications being concretely useful for people and interacting with the real world, and prediction markets are a key example of this.</p>
-<p>I expect prediction markets to become an increasingly important Ethereum application in the years to come. The 2020 election was only the beginning; I expect more interest in prediction markets going forward, not just for elections but for conditional predictions, decision-making and other applications as well. The amazing promises of what prediction markets could bring if they work mathematically optimally will, of course, continue to collide with the limits of human reality, and hopefully, over time, we will get a much clearer view of exactly where this new social technology can provide the most value.</p></article></div></body></html>
+<p>I expect prediction markets to become an increasingly important Ethereum application in the years to come. The 2020 election was only the beginning; I expect more interest in prediction markets going forward, not just for elections but for conditional predictions, decision-making and other applications as well. The amazing promises of what prediction markets could bring if they work mathematically optimally will, of course, continue to collide with the limits of human reality, and hopefully, over time, we will get a much clearer view of exactly where this new social technology can provide the most value.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

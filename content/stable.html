@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Two thought experiments to evaluate automated stablecoins — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Two thought experiments to evaluate automated stablecoins</h1><div class="meta-row"><span class="pill">2022-05-25</span><span class="pill">2515 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/05/25/stable.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/stable.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span><span class="tag theme">Economics</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Dan Robinson, Hayden Adams and Dankrad Feist for feedback and review.</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Two thought experiments to evaluate automated stablecoins — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/stable" rel="canonical"/><meta content='_Special thanks to Dan Robinson, Hayden Adams and Dankrad Feist for feedback and review._ The recent LUNA crash, which led to tens of billions of dollars of losses, has led to a storm of criticism of "algorithmic stablec' name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Two thought experiments to evaluate automated stablecoins — Vitalik Reader" property="og:title"/><meta content='_Special thanks to Dan Robinson, Hayden Adams and Dankrad Feist for feedback and review._ The recent LUNA crash, which led to tens of billions of dollars of losses, has led to a storm of criticism of "algorithmic stablec' property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/stable" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2022/05/25/stable.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Two thought experiments to evaluate automated stablecoins</h1><div class="meta-row"><span class="pill">2022-05-25</span><span class="pill">2515 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/05/25/stable.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/stable.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span><span class="tag theme">Economics</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Dan Robinson, Hayden Adams and Dankrad Feist for feedback and review.</em></p>
 <p>The recent LUNA crash, which led to tens of billions of dollars of losses, has led to a <a href="https://rollcall.com/2022/05/03/critics-see-risk-in-algorithmic-stablecoins/">storm</a> of <a href="https://www.coindesk.com/learn/algorithmic-stablecoins-what-they-are-and-how-they-can-go-terribly-wrong/">criticism</a> of "<a href="https://twitter.com/CBarraford/status/1527309591226163200">algorithmic stablecoins</a>" as a <a href="https://blockworks.co/congress-mulling-stablecoin-regulation-after-terra-crash/">category</a>, with many <a href="(https://twitter.com/satofishi/status/1525394442118647810)">considering</a> them to be a "<a href="https://twitter.com/jp_koning/status/1524343011639013381">fundamentally flawed product</a>". The greater level of scrutiny on defi financial mechanisms, especially those that try very hard to optimize for "capital efficiency", is highly welcome. The greater acknowledgement that present performance is no guarantee of future returns (or even future lack-of-total-collapse) is even more welcome. Where the sentiment goes very wrong, however, is in painting all automated pure-crypto stablecoins with the same brush, and dismissing the entire category.</p>
 <p>While there are plenty of automated stablecoin designs that are fundamentally flawed and doomed to collapse eventually, and plenty more that can survive theoretically but are highly risky, there are also many stablecoins that are highly robust in theory, and have survived <a href="https://blog.makerdao.com/the-market-collapse-of-march-12-2020-how-it-impacted-makerdao/">extreme tests of crypto market conditions</a> in practice. Hence, what we need is not stablecoin boosterism <em>or</em> stablecoin doomerism, but rather a return to <em>principles-based thinking</em>. So what <em>are</em> some good principles for evaluating whether or not a particular automated stablecoin is a truly stable one? For me, the test that I start from is asking how the stablecoin responds to two thought experiments.</p>
 <p><em>Click <a href="#analysis">here</a> to skip straight to the thought experiments.</em></p>
@@ -17,7 +19,7 @@
 </ul>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/stable-files/stablecoin.drawio.png"/></p>
+<p><img alt="" class="padded" src="../images/stable-files/stablecoin.drawio.png"/></p>
 </div>
 <p><br/></p>
 <p>Now what is the price of the volcoin? The volcoin's value could be purely speculative, backed by an assumption of greater stablecoin demand in the future (which would require burning volcoins to issue). Alternatively, the value could come from fees: either trading fees on stablecoin &lt;-&gt; volcoin exchange, or holding fees charged per year to stablecoin holders, or both. But in all cases, <strong>the price of the volcoin comes from the expectation of future activity in the system</strong>.</p>
@@ -41,7 +43,7 @@
 </ul>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/stable-files/rai.drawio.png"/></p>
+<p><img alt="" class="padded" src="../images/stable-files/rai.drawio.png"/></p>
 </div>
 <p><br/></p>
 <p><a id="analysis"></a></p>
@@ -56,9 +58,9 @@
 <td><small> LUNA price, May 8-12 </small></td>
 <td><small> UST price, May 8-12 </small></td>
 <p><tr markdown="1"><td markdown="1"></td></tr></p>
-<p><img alt="" src="/images/stable-files/lunachart.png"/></p>
+<p><img alt="" src="../images/stable-files/lunachart.png"/></p>
 <p><td markdown="1"></td></p>
-<p><img alt="" src="/images/stable-files/ustchart.png"/></p>
+<p><img alt="" src="../images/stable-files/ustchart.png"/></p>
 <p><small></small></p>
 <p><em>First, the volcoin price drops. Then, the stablecoin starts to shake. The system attempts to shore up stablecoin demand by issuing more volcoins. With confidence in the system low, there are few buyers, so the volcoin price rapidly falls. Finally, once the volcoin price is near-zero, the stablecoin too collapses.</em></p>
 <p></p>
@@ -66,11 +68,11 @@
 <p><br/></p>
 <p>In principle, if demand decreases extremely slowly, the volcoin's expected future fees and hence its market cap could still be large relative to the stablecoin, and so the system would continue to be stable at every step of its decline. <strong>But this kind of successful slowly-decreasing managed decline is very unlikely. What's more likely is a rapid drop in interest followed by a bang.</strong></p>
 <p><br/><div class="source-center" markdown="1"></div></p>
-<p><img alt="" src="/images/stable-files/collapse.drawio.png"/></p>
+<p><img alt="" src="../images/stable-files/collapse.drawio.png"/></p>
 <p><small></small></p>
 <p><em>Safe wind-down: at every step, there's enough expected future revenue to justify enough volcoin market cap to keep the stablecoin safe at its current level.</em></p>
 <p></p>
-<p><img alt="" src="/images/stable-files/collapse2.drawio.png"/></p>
+<p><img alt="" src="../images/stable-files/collapse2.drawio.png"/></p>
 <p><small></small></p>
 <p><em>Unsafe wind-down: at some point, there's not enough expected future revenue to justify enough volcoin market cap to keep the stablecoin safe. Collapse is likely.</em></p>
 <p><br/></p>
@@ -84,10 +86,9 @@
 <div class="source-center">
 <table class="transparent">
 <tr>
-<p><img alt="" src="/images/stable-files/ponzi1.png"/></p>
+<p><img alt="" src="../images/stable-files/ponzi1.png"/></p>
 <p><td markdown="1"></td></p>
-<p><img alt="" src="/images/stable-files/ponzi2.png"/></p>
-
+<p><img alt="" src="../images/stable-files/ponzi2.png"/></p>
 </tr>
 </table>
 </div>
@@ -107,4 +108,4 @@
 <p>Option (1) has the user-experience flaw that the stablecoin no longer cleanly tracks "1 USD". Option (2) has the developer-experience flaw that developers aren't used to dealing with assets where receiving N coins does not unconditionally mean that you can later send N coins. But choosing one of the two seems unavoidable - unless you go the MakerDAO route of being a <em>hybrid</em> stablecoin that uses both pure cryptoassets and centralized assets like USDC as collateral.</p>
 <h2>What can we learn?</h2>
 <p>In general, the crypto space needs to move away from the attitude that it's okay to achieve safety by relying on endless growth. It's certainly not acceptable to maintain that attitude by saying that "the fiat world works in the same way", because the fiat world is not attempting to offer anyone returns that go up much faster than the regular economy, outside of isolated cases that certainly should be criticized with the same ferocity.</p>
-<p>Instead, while we certainly should hope for growth, we should evaluate how safe systems are by looking at their steady state, and even the pessimistic state of how they would fare under extreme conditions and ultimately whether or not they can safely wind down. If a system passes this test, that does not mean it's safe; it could still be fragile for other reasons (eg. insufficient collateral ratios), or have bugs or <a href="../index.html#voting3">governance vulnerabilities</a>. But steady-state and extreme-case soundness should always be one of the first things that we check for.</p></article></div></body></html>
+<p>Instead, while we certainly should hope for growth, we should evaluate how safe systems are by looking at their steady state, and even the pessimistic state of how they would fare under extreme conditions and ultimately whether or not they can safely wind down. If a system passes this test, that does not mean it's safe; it could still be fragile for other reasons (eg. insufficient collateral ratios), or have bugs or <a href="../index.html#voting3">governance vulnerabilities</a>. But steady-state and extreme-case soundness should always be one of the first things that we check for.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

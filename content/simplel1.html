@@ -1,10 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Simplifying the L1 — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Simplifying the L1</h1><div class="meta-row"><span class="pill">2025-05-03</span><span class="pill">2580 words</span><a class="pill" href="https://vitalik.eth.limo/general/2025/05/03/simplel1.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/simplel1.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Fede, Danno Ferrin, Justin Drake, Ladislaus and Tim Beiko for feedback and review</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Simplifying the L1 — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/simplel1" rel="canonical"/><meta content="_Special thanks to Fede, Danno Ferrin, Justin Drake, Ladislaus and Tim Beiko for feedback and review_ Ethereum aims to be the world ledger: the platform that stores civilization's assets and records, the base layer for f" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Simplifying the L1 — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Fede, Danno Ferrin, Justin Drake, Ladislaus and Tim Beiko for feedback and review_ Ethereum aims to be the world ledger: the platform that stores civilization's assets and records, the base layer for f" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/simplel1" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2025/05/03/simplel1.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Simplifying the L1</h1><div class="meta-row"><span class="pill">2025-05-03</span><span class="pill">2580 words</span><a class="pill" href="https://vitalik.eth.limo/general/2025/05/03/simplel1.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/simplel1.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Fede, Danno Ferrin, Justin Drake, Ladislaus and Tim Beiko for feedback and review</em></p>
 <p>Ethereum aims to be the world ledger: the platform that stores civilization's assets and records, the base layer for finance, governance, high-value data authentication, and more. This requires two things: <strong>scalability</strong> and <strong>resilience</strong>. The Fusaka hard fork aims to increase the amount of data space available to L2 data by 10x, and the <a href="https://x.com/nero_eth/status/1916740828376006820">current proposed 2026 roadmap</a> includes a similarly large increase for the L1. Meanwhile, the merge upgraded Ethereum to proof of stake, Ethereum’s <a href="https://clientdiversity.org/#distribution">client diversity has improved</a> rapidly, work on <a href="https://ethproofs.org/">ZK verifiability</a>, work quantum resistance is progressing, and applications are getting <a href="https://x.com/VitalikButerin/status/1911772858579337374">more and more robust</a>.</p>
 <p>The goal of this post will be to shine the light on an aspect of resilience (and ultimately scalability) that is just as important, and easy to undervalue: <strong>the protocol’s simplicity</strong>.</p>
 <p><strong>One of the best things about Bitcoin is how <em>beautifully simple</em> the protocol is</strong>:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/ad1b221a59505c6ecf7a09cf2aaafe6120adc7b7a4d666004d81eee3674f17b8.png"/></p>
+<p><img alt="" src="../images/_embedded/ad1b221a59505c6ecf7a09cf2aaafe6120adc7b7a4d666004d81eee3674f17b8.png"/></p>
 </div>
 <p><br/></p>
 <p>There is a chain, which is made up of a series of blocks. Each block is connected to the previous block by a hash. Each block’s validity is verified by proof of work, which means… checking that the first few bytes of its hash are zeroes. Each block contains transactions. Transactions spend coins that were either created through the mining process, or outputted by previous transactions. And that’s pretty much it. Even a smart high school student is capable of fully wrapping their head around and understanding the Bitcoin protocol. A programmer is capable of writing a client as a hobby project.</p>
@@ -20,7 +22,7 @@
 <h2>Simplifying the consensus layer</h2>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/7414319102a9e470fc8c55c2369e4601d6479c59f4bdf2f242ba112827c937a7.png"/></p>
+<p><img alt="" src="../images/_embedded/7414319102a9e470fc8c55c2369e4601d6479c59f4bdf2f242ba112827c937a7.png"/></p>
 <p><em>Simulation of 3-slot finality in</em> <a href="https://github.com/ethereum/research/tree/master/3sf-mini"><em>3sf-mini</em></a></p>
 </div>
 <p><br/></p>
@@ -51,7 +53,7 @@
 <p>The first thing that is important to understand is: <strong>there isn’t <em>one single</em> way to delineate what is the “Ethereum codebase” (even within a single client)</strong>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/87e7a5da8d527d1f368bd20c3d645c7b262119616ff4e204f723ad9a2fa8b5de.png"/></p>
+<p><img alt="" src="../images/_embedded/87e7a5da8d527d1f368bd20c3d645c7b262119616ff4e204f723ad9a2fa8b5de.png"/></p>
 </div>
 <p><br/></p>
 <p><strong>The goal is to minimize the green area</strong>: the logic that nodes <em>have</em> to run in order to participate in Ethereum consensus: computing the current state, proving, verifying, FOCIL, “vanilla” block building.</p>
@@ -68,7 +70,7 @@
 </ol>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/b166451a9c3428da2d1bf631c0d08c296519db3ca3730f9c53f3e586081e7671.png"/></p>
+<p><img alt="" src="../images/_embedded/b166451a9c3428da2d1bf631c0d08c296519db3ca3730f9c53f3e586081e7671.png"/></p>
 </div>
 <p><br/></p>
 <p>Once step 4 is done, many “implementations of the EVM” will remain and be used for optimized block building, developer tooling and chain analysis purposes, but they will no longer need to be part of the <em>critical consensus spec.</em> <strong>Ethereum consensus would “natively” understand only RISC-V</strong>.</p>
@@ -77,7 +79,7 @@
 <h3>One single shared erasure code</h3>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/83cc6758dcd59465ce186e75881bf49bac27d1f1e232b8571857fe8731095955.png"/></p>
+<p><img alt="" src="../images/_embedded/83cc6758dcd59465ce186e75881bf49bac27d1f1e232b8571857fe8731095955.png"/></p>
 </div>
 <p><br/></p>
 <p>We need an erasure code in three places:</p>
@@ -96,7 +98,7 @@
 <h3>One single shared serialization format</h3>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/bde500bc61c51ea7d922b10cf4e1a412844ceeee03ad7fc016145ebb6a6fae1c.png"/></p>
+<p><img alt="" src="../images/_embedded/bde500bc61c51ea7d922b10cf4e1a412844ceeee03ad7fc016145ebb6a6fae1c.png"/></p>
 </div>
 <p><br/></p>
 <p>Ethereum’s serialization format is today arguably only semi-enshrined, because the data can be re-serialized and broadcasted in any format. The only exception is signature hashes for transactions, as there a canonical format is required for hashing. In the future, however, the degree of enshrinement of serialization formats will increase further, for two reasons:</p>
@@ -115,11 +117,11 @@
 <h3>One single shared tree</h3>
 <div class="source-center">
 <p><br/></p>
-<p><img src="/images/_embedded/6aebaedc94f9803f6ec893875bd9cd145d2cd2742ba7d2ce4767ca93b2d0f8c1.png" style="width: 400px"/></p>
+<p><img src="../images/_embedded/6aebaedc94f9803f6ec893875bd9cd145d2cd2742ba7d2ce4767ca93b2d0f8c1.png" style="width: 400px"/></p>
 </div>
 <p><br/></p>
 <p>Once we migrate from EVM to RISC-V (or an alternative minimal VM), the hexary Merkle Patricia tree will become by far the largest bottleneck to proving block execution, even in the average case. Migrating to a <a href="https://ethereum-magicians.org/t/eip-7864-ethereum-state-using-a-unified-binary-tree/22611">binary tree</a> based on a much more optimal hash function will greatly improve prover efficiency, in addition to reducing data costs for light clients and other use cases.</p>
 <p>When we do this, we should also use the same tree structure for the consensus layer. This ensures that all of Ethereum, consensus and execution alike, can be accessed and interpreted using the same code.</p>
 <h2>From here to there</h2>
 <p>Simplicity is in many ways similar to decentralization. Both are upstream of a goal of resilience. Explicitly valuing simplicity requires some cultural change. The benefits are often illegible, and the cost of extra effort and turning away some shiny features is felt immediately. However, as time goes on, the benefits become more and more evident - and Bitcoin itself is an excellent example.</p>
-<p><strong>I propose that we</strong> <a href="https://x.com/__tinygrad__/status/1863898910387003694"><strong>follow the lead of tinygrad</strong></a><strong>, and have an explicit max line of code target for the long-term Ethereum specification</strong>, with the goal of making Ethereum consensus-critical code close to as simple as Bitcoin. Code that has to do with processing Ethereum’s historical rules will continue to exist, but it should stay outside of consensus-critical code paths. Alongside this, we should have a general ethos of choosing the simpler option where possible, favoring encapsulated complexity over systemic complexity, and making design choices that provide clearly legible properties and guarantees.</p></article></div></body></html>
+<p><strong>I propose that we</strong> <a href="https://x.com/__tinygrad__/status/1863898910387003694"><strong>follow the lead of tinygrad</strong></a><strong>, and have an explicit max line of code target for the long-term Ethereum specification</strong>, with the goal of making Ethereum consensus-critical code close to as simple as Bitcoin. Code that has to do with processing Ethereum’s historical rules will continue to exist, but it should stay outside of consensus-critical code paths. Alongside this, we should have a general ethos of choosing the simpler option where possible, favoring encapsulated complexity over systemic complexity, and making design choices that provide clearly legible properties and guarantees.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

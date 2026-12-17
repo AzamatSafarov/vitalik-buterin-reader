@@ -1,8 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Updating my blog: a quick GPT chatbot coding experiment — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Updating my blog: a quick GPT chatbot coding experiment</h1><div class="meta-row"><span class="pill">2022-12-06</span><span class="pill">1650 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/12/06/gpt3.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/gpt3.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>The <a href="https://chat.openai.com/">GPT chatbot</a> has been all the rage the last few days. Along with many important use cases like <a href="https://twitter.com/VitalikButerin/status/1598313413389819905">writing song lyrics</a>, acting as a <a href="https://twitter.com/VitalikButerin/status/1597631275942445057">language learning buddy</a> and coming up with convincing-sounding arguments <a href="https://twitter.com/Psythor/status/1599011573296599041">for arbitrary political opinions</a>, one of the things that many people are excited about is the possibility of using the chatbot to write code.</p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Updating my blog: a quick GPT chatbot coding experiment — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/gpt3" rel="canonical"/><meta content="The GPT chatbot has been all the rage the last few days. Along with many important use cases like writing song lyrics, acting as a language learning buddy and coming up with convincing-sounding arguments for arbitrary po" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Updating my blog: a quick GPT chatbot coding experiment — Vitalik Reader" property="og:title"/><meta content="The GPT chatbot has been all the rage the last few days. Along with many important use cases like writing song lyrics, acting as a language learning buddy and coming up with convincing-sounding arguments for arbitrary po" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/gpt3" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2022/12/06/gpt3.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Updating my blog: a quick GPT chatbot coding experiment</h1><div class="meta-row"><span class="pill">2022-12-06</span><span class="pill">1650 words</span><a class="pill" href="https://vitalik.eth.limo/general/2022/12/06/gpt3.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/gpt3.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p>The <a href="https://chat.openai.com/">GPT chatbot</a> has been all the rage the last few days. Along with many important use cases like <a href="https://twitter.com/VitalikButerin/status/1598313413389819905">writing song lyrics</a>, acting as a <a href="https://twitter.com/VitalikButerin/status/1597631275942445057">language learning buddy</a> and coming up with convincing-sounding arguments <a href="https://twitter.com/Psythor/status/1599011573296599041">for arbitrary political opinions</a>, one of the things that many people are excited about is the possibility of using the chatbot to write code.</p>
 <p>In a lot of cases, it can succeed and write some pretty good code especially for common tasks. In cases that cover less well-trodden ground, however, it can fail: witness its hilariously broken attempt to <a href="https://twitter.com/VitalikButerin/status/1598419299638644740">write a PLONK verifier</a>:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/plonk.png"/></p>
+<p><img alt="" src="../images/gpt3/plonk.png"/></p>
 </div>
 <p><br/></p>
 <p>(In case you want to know how to do it kinda-properly, <a href="https://github.com/ethereum/research/blob/master/py_plonk/verifier.py">here is a PLONK verifier</a> written by me)</p>
@@ -15,7 +17,7 @@
 <p>This hash format is often called a "bafyhash", because the hashes all begin with "bafy". But there is a problem: the format of the hash that is saved in Ethereum is <em>not</em> a bafyhash. Here's the calldata of the transaction that made one of the update operations:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i1.png"/></p>
+<p><img alt="" src="../images/gpt3/i1.png"/></p>
 <p><small><i>Yes, I checked, that is <strong>not</strong> hexadecimalized ASCII.</i></small></p>
 </div>
 <p><br/></p>
@@ -23,7 +25,7 @@
 <p>So what do I do to convert from a bafyhash into a binary IPFS content hash? Well, let me try asking the GPT3 chatbot!</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i2.png"/></p>
+<p><img alt="" src="../images/gpt3/i2.png"/></p>
 </div>
 <p><br/></p>
 <p>Noooo!!!!!!!!!! Many issues. First, two things that are my fault:</p>
@@ -39,65 +41,65 @@
 <p>That said, at this part of the story I did not even realize that bafyhashes are base 32. I fixed the two issues that <em>were</em> my fault first:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i3.png"/></p>
+<p><img alt="" src="../images/gpt3/i3.png"/></p>
 </div>
 <p><br/></p>
 <p>BAAAAAAAAAAAAAD, the AI trainer said sheepishly! The <code>atob</code> function is for <a href="https://developer.mozilla.org/en-US/docs/Web/API/atob#:~:text=See%20also-,atob(),to%20decode%20the%20data%20again.">base 64, not base 58</a>.</p>
 <p>OK, let's keep going. A few rounds later...</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i4.png"/></p>
+<p><img alt="" src="../images/gpt3/i4.png"/></p>
 </div>
 <p><br/></p>
 <p>It's hard to see what's going on at first, but it's incredibly wrong. Basically, instead of converting the whole string from base 58 to base 16, it's converting <em>each individual digit</em> to base 16. Not what I want to do!</p>
 <p>Guess I'll have to tell it what strategy it should use:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i5.png"/></p>
+<p><img alt="" src="../images/gpt3/i5.png"/></p>
 </div>
 <p><br/></p>
 <p>Better! I soon start to realize that I don't need base 58, I need base 32, and furthermore I need the <em>lowercase</em> version of base 32. I also want the code wrapped in a function. For these simpler steps, it gets much more cooperative:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i6.png"/></p>
+<p><img alt="" src="../images/gpt3/i6.png"/></p>
 </div>
 <p><br/></p>
 <p>At this point, I try actually passing the bafyhashes I have into this function, and I get unrecognizably different outputs. Looks like I can't just assume this is generic base 32, and I have to poke into the details. Hmm, can I perhaps ask the GPT3 chatbot?</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i7.png"/></p>
+<p><img alt="" src="../images/gpt3/i7.png"/></p>
 </div>
 <p><br/></p>
 <p>OK, this is not helpful. Let me try to be more specific.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i8.png"/></p>
+<p><img alt="" src="../images/gpt3/i8.png"/></p>
 </div>
 <p><br/></p>
 <p>This is an.... interesting guess, but it's totally wrong. After this point, I give up on the GPT3 for a while, and keep poking at the generated hex and the actual hex in python until I find similarities. Eventually, I figure it out: I actually do convert both hexes to literal binary, and search from a binary substring of one in the other. I discover that there is an offset of 2 bits.</p>
 <p>I just edit the code manually, compensating for the offset by dividing the bigint by 4:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i9.png"/></p>
+<p><img alt="" src="../images/gpt3/i9.png"/></p>
 </div>
 <p><br/></p>
 <p>Because I already know what to do, I also just code the part that generates the entire calldata myself:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i10.png"/></p>
+<p><img alt="" src="../images/gpt3/i10.png"/></p>
 </div>
 <p><br/></p>
 <p>Anyway, then I switch to the next task: the portion of the Javascript that actually sends a transaction. I go back to the GPT3.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i11.png"/></p>
+<p><img alt="" src="../images/gpt3/i11.png"/></p>
 </div>
 <p><br/></p>
 <p>NOOOOO! I SAID NO LIBRARIES!!!!1!1!</p>
 <p>I tell it what to use directly:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/gpt3/i12.png"/></p>
+<p><img alt="" src="../images/gpt3/i12.png"/></p>
 </div>
 <p><br/></p>
 <p>This is more successful. Two errors though:</p>
@@ -181,4 +183,4 @@ async function setBafyhash(bafyString) {
 <p>At this point, AI is quite far from being a substitute for human programmers. In this particular case, it only sped me up by a little bit: I could have figured things out with Google eventually, and indeed in one or two places I <em>did</em> go back to googling. That said, it did introduce me to some coding patterns I had not seen before, and it wrote the base converter faster than I would have on my own. For the boilerplate operation of writing the Javascript to send a simple transaction, it did quite well.</p>
 <p>That said, AI is improving quickly and I expect it to keep improving further and ironing out bugs like this over time.</p>
 <p><br/></p>
-<p><em>Addendum: while writing the part of this post that involved more copy-paste than thinking, I put on my music playlist on shuffle. The first song that started playing was, coincidentally, <a href="https://www.youtube.com/watch?v=1XK5-n4rR7Q">Basshunter's Boten Anna</a> ("Anna The Bot").</em></p></article></div></body></html>
+<p><em>Addendum: while writing the part of this post that involved more copy-paste than thinking, I put on my music playlist on shuffle. The first song that started playing was, coincidentally, <a href="https://www.youtube.com/watch?v=1XK5-n4rR7Q">Basshunter's Boten Anna</a> ("Anna The Bot").</em></p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My self-sovereign / local / private / secure LLM setup, April 2026 — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>My self-sovereign / local / private / secure LLM setup, April 2026</h1><div class="meta-row"><span class="pill">2026-04-02</span><span class="pill">4223 words</span><a class="pill" href="https://vitalik.eth.limo/general/2026/04/02/secure_llms.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/secure_llms.md">GitHub source</a></div><div><span class="tag theme">General</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><div style="border: 2px solid black; padding-left: 10px; padding-right: 10px">
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>My self-sovereign / local / private / secure LLM setup, April 2026 — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/secure_llms" rel="canonical"/><meta content="_Warning: please do not simply copy the tools and techniques described in this post, and assume that they are secure. This post is meant as a starting point for a space that desperately needs to exist, not as a descripti" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="My self-sovereign / local / private / secure LLM setup, April 2026 — Vitalik Reader" property="og:title"/><meta content="_Warning: please do not simply copy the tools and techniques described in this post, and assume that they are secure. This post is meant as a starting point for a space that desperately needs to exist, not as a descripti" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/secure_llms" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2026/04/02/secure_llms.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>My self-sovereign / local / private / secure LLM setup, April 2026</h1><div class="meta-row"><span class="pill">2026-04-02</span><span class="pill">4223 words</span><a class="pill" href="https://vitalik.eth.limo/general/2026/04/02/secure_llms.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/secure_llms.md">GitHub source</a></div><div><span class="tag theme">General</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><div style="border: 2px solid black; padding-left: 10px; padding-right: 10px">
 <p><b><small></small></b></p>
 <p><em>Warning: please do not simply copy the tools and techniques described in this post, and assume that they are secure. This post is meant as a starting point for a space that desperately needs to exist, not as a description of a finished product.</em></p>
 <p></p>
@@ -69,7 +71,7 @@
 <p>I have also tried image and video generation models, particularly <a href="https://huggingface.co/Qwen/Qwen-Image">Qwen-Image</a> and <a href="https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5">Hunyuan Video 1.5</a>, through <a href="https://www.comfy.org/">ComfyUI</a>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/1518065eaaa674f6266e6feb9ec1f450bdff5c89f11d4a9aed2942db69118e9d.jpg"/></p>
+<p><img alt="" src="../images/_embedded/1518065eaaa674f6266e6feb9ec1f450bdff5c89f11d4a9aed2942db69118e9d.jpg"/></p>
 <p><small> <em>Prompt executed in 57.95 seconds (on my 5090 laptop)</em> </small></p>
 </div>
 <p><br/></p>
@@ -83,26 +85,26 @@
 <p>llama-server is basically a daemon (ie. an invisible program running in the background) on your computer that exposes a port on localhost, that any other process on your machine can call into via HTTP requests to access an LLM. Any software that depends on an OpenAI or Anthropic model, you can generally point to your local daemon instead (even Claude Code; I tested this). llama-server also gives you for free a web UI:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/e929789c139a50f02224884121d24f67e4e32bf913a8685f2a14b033ecc83938.png"/></p>
+<p><img alt="" src="../images/_embedded/e929789c139a50f02224884121d24f67e4e32bf913a8685f2a14b033ecc83938.png"/></p>
 </div>
 <p><br/></p>
 <p>But this is just AI as a chatbot, and a primitive one (eg. if you ask Claude or ChatGPT questions, its answers take into account internet searches; this UI does not do any of that). If you want to go further, and use AI as an agent, you need other software.</p>
 <p>Many people use Claude Code for this. I have been using <a href="https://shittycodingagent.ai/">pi</a>. Basically, it is a piece of software that wraps around calling the LLM, and gives it access to tools (in fact, OpenClaw is built around pi). Here’s what pi looks like when I give it one simple task:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/c6b0215eeb6ba43ca97a6ee27d4f60f5bc937917334fbdd6981f8fcfacc79dd3.png"/></p>
+<p><img alt="" src="../images/_embedded/c6b0215eeb6ba43ca97a6ee27d4f60f5bc937917334fbdd6981f8fcfacc79dd3.png"/></p>
 </div>
 <p><br/></p>
 <p>As soon as it gets the task, it goes off and does stuff:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/aad221a18aaabd320d24439f661b49506b50f6afd96446e6bed360d355d72360.png"/></p>
+<p><img alt="" src="../images/_embedded/aad221a18aaabd320d24439f661b49506b50f6afd96446e6bed360d355d72360.png"/></p>
 </div>
 <p><br/></p>
 <p>It figures out on its own how to parse the file, and it responds:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/cbe431b0036833d941d4cc859a51fa814943318bb76bde5742aec648247943d9.png"/></p>
+<p><img alt="" src="../images/_embedded/cbe431b0036833d941d4cc859a51fa814943318bb76bde5742aec648247943d9.png"/></p>
 </div>
 <p><br/></p>
 <p>Of course, AI, especially small models like Qwen3.5:35B, can make mistakes: the walking distance from Paris to Rome and back is 2768 km, not 312.5 km.</p>
@@ -133,7 +135,7 @@
 <h3>Local audio transcription</h3>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/eefecbb927a185df4ed1383aac64d2e578a27f4e39e5da7574053c325a4c5fb8.png"/></p>
+<p><img alt="" src="../images/_embedded/eefecbb927a185df4ed1383aac64d2e578a27f4e39e5da7574053c325a4c5fb8.png"/></p>
 <p><small> <em>(notice that</em> <a href="https://github.com/vbuterin/stt-daemon"><em>this</em></a> <em>did not even use my GPU)</em> </small></p>
 </div>
 <p><br/></p>
@@ -147,19 +149,19 @@
 <p>Here’s what the manual confirmation flow looks like. First, my request:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/52a77e58ca19856ef3b36aac7fe53bb314cf3254a2ec00ca7648850f7139a063.png"/></p>
+<p><img alt="" src="../images/_embedded/52a77e58ca19856ef3b36aac7fe53bb314cf3254a2ec00ca7648850f7139a063.png"/></p>
 </div>
 <p><br/></p>
 <p>Then, here’s what the agent outputs:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/e54bbb28648a932dbc00bfe920a3e812e51e248afe3120dd34109d7508aed01a.png"/></p>
+<p><img alt="" src="../images/_embedded/e54bbb28648a932dbc00bfe920a3e812e51e248afe3120dd34109d7508aed01a.png"/></p>
 </div>
 <p><br/></p>
 <p>And here’s the confirmation window:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/9487d1d6f136de59b6b595ecb95ae03d4b89dd99fa91eec937df49112314eaf7.png"/></p>
+<p><img alt="" src="../images/_embedded/9487d1d6f136de59b6b595ecb95ae03d4b89dd99fa91eec937df49112314eaf7.png"/></p>
 </div>
 <p><br/></p>
 <p>If the email was a send-to-self, there would not have been any confirmation required.</p>
@@ -192,4 +194,4 @@
 <p>Given this, it likely makes sense to push to make <em>every</em> paid API a ZK-API, or at least have an easily available ZK-API proxy. If individual API providers are worried about abuse, the <a href="https://ethresear.ch/t/zk-api-usage-credits-llms-and-beyond/24104">ZK-API proposal</a> incorporates a slashing mechanism by which abusive requests can be penalized; if desired, the rules could be mediated by some <em>other</em> pre-agreed LLM, and enforced via a smart contract onchain. And it also makes sense to make mixnets much more default as a way of talking to the internet.</p>
 <h3>The future</h3>
 <p>If done well, AI can actually create a future with much stronger privacy and security. Locally-generated code can replace the need for downloading large complicated external libraries, allowing much more software to be minimalistic and self-contained. Everything could be written in <a href="https://lean-lang.org/">Lean</a>, with as many claims as possible formally-verified by default. If we eliminate the browser, entire classes of user fingerprinting attacks that break privacy can be eliminated overnight. The battle against “UX dark patterns” could tip radically in favor of the defender, because the more sophisticated software would live on the user’s machine and be aligned with the user, instead of being aligned with a corporation intent on extracting attention and value from the user. LLMs can help users identify and resist scam attempts. Ideally, we would have a pluralistic ecosystem with many groups maintaining open-source scam-detection LLMs, operating from different sets of principles and values so that users have a meaningful choice of which ones to use. The user should be empowered and kept meaningfully in control as much as possible.</p>
-<p>This future stands in contrast to <em>both</em> the corporate-controlled centralized AI future, <em>and</em> the nominally “local open source” AI future that creates a large number of vulnerabilities and maximizes risks that arise from the AI itself. But it’s a future that’s worth building for, and so I hope more people pick this up and keep building secure, open-source, local, privacy-friendly AI tooling that is safe for the user and leaves the control and power in the user’s hands.</p></article></div></body></html>
+<p>This future stands in contrast to <em>both</em> the corporate-controlled centralized AI future, <em>and</em> the nominally “local open source” AI future that creates a large number of vulnerabilities and maximizes risks that arise from the AI itself. But it’s a future that’s worth building for, and so I hope more people pick this up and keep building secure, open-source, local, privacy-friendly AI tooling that is safe for the user and leaves the control and power in the user’s hands.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

@@ -1,8 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Possible futures of the Ethereum protocol, part 2: The Surge — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Possible futures of the Ethereum protocol, part 2: The Surge</h1><div class="meta-row"><span class="pill">2024-10-17</span><span class="pill">6446 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/10/17/futures2.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/futures2.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Justin Drake, Francesco, Hsiao-wei Wang, @antonttc and Georgios Konstantopoulos</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Possible futures of the Ethereum protocol, part 2: The Surge — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/futures2" rel="canonical"/><meta content="_Special thanks to Justin Drake, Francesco, Hsiao-wei Wang, @antonttc and Georgios Konstantopoulos_ At the beginning, Ethereum had two scaling strategies in its roadmap. One (eg. see this early paper from 2015) was “**sh" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Possible futures of the Ethereum protocol, part 2: The Surge — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Justin Drake, Francesco, Hsiao-wei Wang, @antonttc and Georgios Konstantopoulos_ At the beginning, Ethereum had two scaling strategies in its roadmap. One (eg. see this early paper from 2015) was “**sh" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/futures2" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2024/10/17/futures2.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Possible futures of the Ethereum protocol, part 2: The Surge</h1><div class="meta-row"><span class="pill">2024-10-17</span><span class="pill">6446 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/10/17/futures2.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/futures2.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Justin Drake, Francesco, Hsiao-wei Wang, @antonttc and Georgios Konstantopoulos</em></p>
 <p>At the beginning, Ethereum had two scaling strategies in its roadmap. One (eg. see <a href="https://github.com/vbuterin/scalability_paper/blob/master/scalability.pdf">this early paper</a> from 2015) was “<strong>sharding</strong>”: instead of verifying and storing all of the transactions in the chain, each node would only need to verify and store <em>a small fraction</em> of the transactions. This is how any other peer-to-peer network (eg. BitTorrent) works too, so surely we could make blockchains work the same way. Another was <strong>layer 2 protocols</strong>: networks that would sit on top of Ethereum in a way that allow them to fully benefit from its security, while keeping most data and computation off the main chain. “Layer 2 protocols” meant <a href="https://ethereum.org/en/developers/docs/scaling/state-channels">state channels</a> in 2015, <a href="https://plasma.io/plasma-deprecated.pdf">Plasma</a> in 2017, and then <a href="https://vitalik.eth.limo/general/2021/01/05/rollup.html">rollups</a> in 2019. Rollups are more powerful than state channels or Plasma, but they require a large amount of on-chain data bandwidth. Fortunately, by 2019 sharding research had solved <a href="https://github.com/ethereum/research/wiki/A-note-on-data-availability-and-erasure-coding">the problem of verifying “data availability” at scale</a>. As a result, the two paths converged, and we got the <a href="https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698">rollup-centric roadmap</a> which continues to be Ethereum’s scaling strategy today.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/7b12665451d8b04cb077be77b05c1345d419952778a711613ec16771baf2e191.png"/></p>
+<p><img alt="" src="../images/_embedded/7b12665451d8b04cb077be77b05c1345d419952778a711613ec16771baf2e191.png"/></p>
 <p><em>The Surge, 2023 roadmap edition.</em></p>
 </div>
 <p><br/></p>
@@ -16,7 +18,6 @@
 <li>At least some L2s fully inherit Ethereum’s core properties (trustless, open, censorship resistant)</li>
 <li>Maximum interoperability between L2s. Ethereum should feel like one ecosystem, not 34 different blockchains.</li>
 </ul>
-
 <h2>In this chapter</h2>
 <ul>
 <li><a href="#1">Aside: the scalability trilemma</a></li>
@@ -32,7 +33,7 @@
 <p>The scalability trilemma was an idea <a href="https://vitalik.eth.limo/general/2017/12/31/sharding_faq.html">introduced in 2017</a>, which argued that there is a tension between three properties of a blockchain: <strong>decentralization</strong> (more specifically: low cost to run a node), <strong>scalability</strong> (more specifically: high number of transactions processed), and <strong>security</strong> (more specifically: an attacker needing to corrupt a large portion of the nodes in the whole network to make even a single transaction fail).</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/4404c187e257b23a37b01e29bd11b10859d7c80f46576ed5f71335d38d5b8491.png"/></p>
+<p><img alt="" src="../images/_embedded/4404c187e257b23a37b01e29bd11b10859d7c80f46576ed5f71335d38d5b8491.png"/></p>
 </div>
 <p><br/></p>
 <p>Notably, the <strong>trilemma is not a theorem, and the post introducing the trilemma did not come with a mathematical proof</strong>. It did give a heuristic mathematical argument: if a decentralization-friendly node (eg. consumer laptop) can verify N transactions per second, and you have a chain that processes k*N transactions per second, then either (i) each transaction is only seen by 1/k of nodes, which implies an attacker only needs to corrupt a few nodes to push a bad transaction through, or (ii) your nodes are going to be beefy and your chain not decentralized. The <strong>purpose of the post was never to show that breaking the trilemma is impossible; rather, it was to show that breaking the trilemma is hard</strong> - it requires somehow thinking outside of the box that the argument implies.</p>
@@ -50,7 +51,7 @@
 <p>PeerDAS is a relatively simple implementation of “1D sampling”. Each blob in Ethereum is a degree-4096 polynomial over a 253-bit prime field. We broadcast “shares” of the polynomial, where each share consists of 16 evaluations at an adjacent 16 coordinates taken from a total set of 8192 coordinates. Any 4096 of the 8192 evaluations (with current proposed parameters: any 64 of the 128 possible samples) can recover the blob.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/83cc6758dcd59465ce186e75881bf49bac27d1f1e232b8571857fe8731095955.png"/></p>
+<p><img alt="" src="../images/_embedded/83cc6758dcd59465ce186e75881bf49bac27d1f1e232b8571857fe8731095955.png"/></p>
 </div>
 <p><br/></p>
 <p>PeerDAS works by having each client listen on a small number of subnets, where the i’th subnet broadcasts the i’th sample of any blob, and additionally asks for blobs on other subnets that it needs by asking its peers in the global p2p network (who would be listening to different subnets). A more conservative version, <a href="https://ethresear.ch/t/subnetdas-an-intermediate-das-approach/17169">SubnetDAS</a>, uses <em>only</em> the subnet mechanism, without the additional layer of asking peers. A current proposal is for nodes participating in proof of stake to use SubnetDAS, and for other nodes (ie. "clients") to use PeerDAS.</p>
@@ -58,7 +59,7 @@
 <p>And so ultimately we want to go further, and do <strong><a href="https://ethresear.ch/t/2d-data-availability-with-kate-commitments/8081">2D sampling</a></strong>, which works by random sampling not just <em>within</em> blobs, but also <em>between</em> blobs. The linear properties of KZG commitments are used to “extend” the set of blobs in a block with a list of new “virtual blobs” that redundantly encode the same information.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/b82598c46702038be914f5b89daffa2abe9c92838a28d2733ae3f382266a4014.png"/></p>
+<p><img alt="" src="../images/_embedded/b82598c46702038be914f5b89daffa2abe9c92838a28d2733ae3f382266a4014.png"/></p>
 <p><small> <em>2D sampling. <a href="https://a16zcrypto.com/posts/article/an-overview-of-danksharding-and-a-proposal-for-improvement-of-das/">Source: a16z crypto</a></em> </small></p>
 </div>
 <p><br/></p>
@@ -87,7 +88,7 @@
 <p>We can view these along a tradeoff spectrum:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/e1c3527d431bc230d7235146eba7fea5ed74b052fd9197c27c3736bb86f34875.png"/></p>
+<p><img alt="" src="../images/_embedded/e1c3527d431bc230d7235146eba7fea5ed74b052fd9197c27c3736bb86f34875.png"/></p>
 </div>
 <p><br/></p>
 <p><strong>Note that this choice exists even if we decide to scale execution on L1 directly</strong>. This is because if L1 is to process lots of TPS, L1 blocks will become very big, and clients will want an efficient way to verify that they are correct, so we would have to use the same technology that powers rollups (ZK-EVM and DAS) at L1.</p>
@@ -139,14 +140,14 @@
 <p>Plasma is a scaling solution that involves an operator publishing blocks offchain, and putting the Merkle roots of those blocks onchain (as opposed to rollups, where the full block is put onchain). For each block, the operator sends to each user a Merkle branch proving what happened, or did not happen, to that user’s assets. Users can withdraw their assets by providing a Merkle branch. Importantly, this branch does <em>not</em> have to be rooted in the latest state - for this reason, even if data availability fails, the user can still recover their assets by withdrawing the latest state they have that is available. If a user submits an invalid branch (eg. exiting an asset that they already sent to someone else, or the operator themselves creating an asset out of thin air), an onchain challenge mechanism can adjudicate who the asset rightfully belongs to.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/2b2e93b25ede2023a7e02b06c39c160b11b0f7166d015d1dbd580ff71a01d243.png"/></p>
+<p><img alt="" src="../images/_embedded/2b2e93b25ede2023a7e02b06c39c160b11b0f7166d015d1dbd580ff71a01d243.png"/></p>
 <p><small> <em>A diagram of a Plasma Cash chain. Transactions spending coin</em> <code>i</code> <em>are put into the</em> <code>i</code><em>’th position in the tree. In this example, assuming all previous trees are valid, we know that Eve currently owns coin 1, David owns coin 4 and George owns coin 6.</em> </small></p>
 </div>
 <p><br/></p>
 <p>Early versions of Plasma were only able to handle the payments use case, and were not able to effectively generalize further. If we require each root to be verified with a SNARK, however, Plasma becomes much more powerful. Each challenge game can be simplified significantly, because we take away most possible paths for the operator to cheat. New paths also open up to allow Plasma techniques to be extended to a much more general class of assets. Finally, in the case where the operator does not cheat, users can withdraw their funds instantly, without needing to wait for a one-week challenge period.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/81f123fd8056be300b421f53ae61de14c88c4bb86ff769afd72449b62807eedb.png"/></p>
+<p><img alt="" src="../images/_embedded/81f123fd8056be300b421f53ae61de14c88c4bb86ff769afd72449b62807eedb.png"/></p>
 <p><small> <em>One way (not the only way) to make an EVM plasma chain: use a ZK-SNARK to construct a parallel UTXO tree that reflects the balance changes made by the EVM, and defines a unique mapping of what is “the same coin” at different points in history. A Plasma construction can then be built on top of that.</em> </small></p>
 </div>
 <p><br/></p>
@@ -206,7 +207,7 @@
 <p>One major challenge with the L2 ecosystem today is that it is difficult for users to navigate. Furthermore, the easiest ways of doing so often re-introduce trust assumptions: centralized bridges, RPC clients, and so forth. If we are serious about the idea that L2s are part of Ethereum, we need to make using the L2 ecosystem feel like using a unified Ethereum ecosystem.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/ae7ce8c1b498d6b36d8df2d3478485053a37148818702044a50a0d79e637ea63.jpg"/></p>
+<p><img alt="" src="../images/_embedded/ae7ce8c1b498d6b36d8df2d3478485053a37148818702044a50a0d79e637ea63.jpg"/></p>
 <p><small> <em>An example of pathologically bad (and even dangerous: I personally lost $100 to a chain-selection mistake here) cross-L2 UX - though this is not Polymarket’s fault, cross-L2 interoperability should be the responsibility of wallets and the Ethereum standards (ERC) community. In a well-functioning Ethereum ecosystem, sending coins from L1 to L2, or from one L2 to another, should feel just like sending coins within the same L1.</em> </small></p>
 </div>
 <p><br/></p>
@@ -219,7 +220,7 @@
 <li><strong>Light clients</strong>: users should be able to actually verify the chains that they are interacting with, and not just trust RPC providers. A16z crypto’s <a href="https://github.com/a16z/helios">Helios</a> does this for Ethereum itself, but we need to extend this trustlessness to L2s. <a href="https://eips.ethereum.org/EIPS/eip-3668">ERC-3668 (CCIP-read)</a> is one strategy for doing this.</li>
 </ul>
 <div class="source-center">
-<p><br/> <img alt="" src="/images/_embedded/d43fc107d56e82c7cf40049caade57e2110a3c8c06678e2284e0949568442f41.png"/></p>
+<p><br/> <img alt="" src="../images/_embedded/d43fc107d56e82c7cf40049caade57e2110a3c8c06678e2284e0949568442f41.png"/></p>
 <p><small> <em>How a light client can update its view of the Ethereum header chain. Once you have the header chain, you can use Merkle proofs to validate any state object. And once you have the right L1 state objects, you can use Merkle proofs (and possibly signatures, if you want to check preconfirmations) to validate any state object on L2. Helios does the former already. Extending to the latter is a standardization challenge.</em> </small></p>
 </div>
 <p><br/></p>
@@ -228,7 +229,7 @@
 </ul>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/2b911a606dfa9d43351dc12b95f31c41ed0178b8f5f37c6f65ccc806eb9535c5.png"/></p>
+<p><img alt="" src="../images/_embedded/2b911a606dfa9d43351dc12b95f31c41ed0178b8f5f37c6f65ccc806eb9535c5.png"/></p>
 <p><small> <em>A stylized diagram of how keystore wallets work.</em> </small></p>
 </div>
 <p><br/></p>
@@ -303,9 +304,9 @@
 <p>A big question that any L1 scaling roadmap needs to answer is: <strong>what is the ultimate vision for what belongs on L1 and what belongs on L2</strong>? Clearly, it’s absurd for <em>everything</em> to go on L1: the potential use cases go into the hundreds of thousands of transactions per second, and that would make the L1 completely unviable to verify (unless we go the native rollup route). But we do need <em>some</em> guiding principle, so that we can make sure that we are not creating a situation where we increase the gas limit 10x, heavily damage the Ethereum L1’s decentralization, and find that we’ve only gotten to a world where instead of 99% of activity being on L2, 90% of activity is on L2, and so the result otherwise looks almost the same, except for an irreversible loss of much of what makes Ethereum L1 special.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/8cd5e36958ce1b336b22563b16d07470379f320a5beab8d80cb196ede7813a21.jpg"/></p>
+<p><img alt="" src="../images/_embedded/8cd5e36958ce1b336b22563b16d07470379f320a5beab8d80cb196ede7813a21.jpg"/></p>
 <p><small> <em>One proposed view of a “division of labor” between L1 and L2s,</em> <a href="https://x.com/0xBreadguy/status/1831419606143267218"><em>source</em></a><em>.</em> </small></p>
 </div>
 <p><br/></p>
 <h3>How does it interact with other parts of the roadmap?</h3>
-<p>Bringing more users onto L1 implies improving not just scale, but also other aspects of L1. It means that more MEV will remain on L1 (as opposed to becoming a problem just for L2s), and so will be even more of a pressing need to handle it explicitly. It greatly increases the value of having fast slot times on L1. And it’s also heavily dependent on verification of L1 (“the Verge”) going well.</p></article></div></body></html>
+<p>Bringing more users onto L1 implies improving not just scale, but also other aspects of L1. It means that more MEV will remain on L1 (as opposed to becoming a problem just for L2s), and so will be even more of a pressing need to handle it explicitly. It greatly increases the value of having fast slot times on L1. And it’s also heavily dependent on verification of L1 (“the Verge”) going well.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

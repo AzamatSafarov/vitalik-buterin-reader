@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Halo and more: exploring incremental verification and SNARKs without pairings — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Halo and more: exploring incremental verification and SNARKs without pairings</h1><div class="meta-row"><span class="pill">2021-11-05</span><span class="pill">4154 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/11/05/halo.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/halo.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Justin Drake and Sean Bowe for wonderfully pedantic and thoughtful feedback and review, and to Pratyush Mishra for discussion that contributed to the original IPA exposition.</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Halo and more: exploring incremental verification and SNARKs without pairings — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/halo" rel="canonical"/><meta content="_Special thanks to Justin Drake and Sean Bowe for wonderfully pedantic and thoughtful feedback and review, and to Pratyush Mishra for discussion that contributed to the original IPA exposition._ Readers who have been fol" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Halo and more: exploring incremental verification and SNARKs without pairings — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Justin Drake and Sean Bowe for wonderfully pedantic and thoughtful feedback and review, and to Pratyush Mishra for discussion that contributed to the original IPA exposition._ Readers who have been fol" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/halo" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2021/11/05/halo.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Halo and more: exploring incremental verification and SNARKs without pairings</h1><div class="meta-row"><span class="pill">2021-11-05</span><span class="pill">4154 words</span><a class="pill" href="https://vitalik.eth.limo/general/2021/11/05/halo.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/halo.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Justin Drake and Sean Bowe for wonderfully pedantic and thoughtful feedback and review, and to Pratyush Mishra for discussion that contributed to the original IPA exposition.</em></p>
 <p>Readers who have been <a href="../index.html#plonk">following</a> the <a href="../index.html#zk_snarks">ZK-SNARK</a> space <a href="../index.html#starks_part_1">closely</a> should by now be familiar with the high level of how ZK-SNARKs work. ZK-SNARKs are based on checking equations where the elements going into the equations are mathematical abstractions like <a href="../index.html#snarks">polynomials</a> (or in <a href="../index.html#qap">rank-1 constraint systems</a> matrices and vectors) that can hold a lot of data. There are three major families of cryptographic technologies that allow us to represent these abstractions succinctly: Merkle trees (for <a href="../index.html#starks_part_1">FRI</a>), regular elliptic curves (for <a href="https://twitter.com/VitalikButerin/status/1371844878968176647">inner product arguments (IPAs)</a>), and elliptic curves with pairings and trusted setups (for <a href="https://dankradfeist.de/ethereum/2020/06/16/kate-polynomial-commitments.html">KZG commitments</a>). These three technologies lead to the three types of proofs: FRI leads to STARKs, KZG commitments lead to "regular" SNARKs, and IPA-based schemes lead to bulletproofs. These three technologies have very distinct tradeoffs:</p>
 <p><br/></p>
 <table>
@@ -41,7 +43,7 @@
 <p>To commit to a polynomial $P(x) = \sum_i c_i x^i$, the prover computes $com(P) = \sum_i c_i G_i$. For example, $com(x^2 + 4)$ would equal $G_2 + 4 * G_0$ (remember, the $+$ and $*$ here are <a href="https://hackernoon.com/what-is-the-math-behind-elliptic-curve-cryptography-f61b25253da3">elliptic curve addition</a> and multiplication). Cryptographers will also often add an extra $r \cdot H$ hiding parameter for privacy, but for simplicity of exposition we'll ignore privacy for now; in general, it's not that hard to add privacy into all of these schemes.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/halo/commitments1.png"/></p>
+<p><img alt="" class="padded" src="../images/halo/commitments1.png"/></p>
 <p><small></small></p>
 <p><em>Though it's not really mathematically accurate to think of elliptic curve points as being like real numbers that have sizes, area is nevertheless a good intuition for thinking about linear combinations of elliptic curve points like we use in these commitments. The blue area here is the value of the Pedersen commitment $C = \sum_i c_i G_i$ to the polynomial $P = \sum_i c_i x^i$.</em></p>
 <p></p>
@@ -52,14 +54,14 @@
 <p>The prover <em>could</em>, of course, just provide ${c_0 ... c_{n-1}}$ directly and let the verifier check the commitment. But this takes too much space. So instead, we try to reduce the problem to a smaller problem of half the size. The prover provides two points, $L$ and $R$, representing the yellow and green areas in this diagram:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/halo/commitments2.png"/></p>
+<p><img alt="" class="padded" src="../images/halo/commitments2.png"/></p>
 </div>
 <p><br/></p>
 <p>You may be able to see where this is going: if you add $C + L + R$ together (remember: $C$ was the original commitment, so the blue area), the new combined point can be expressed as a sum of <em>four</em> squares instead of eight. And so now, the prover could finish by providing only four sums, the widths of each of the new squares. Repeat this protocol two more times, and we're down to a single full square, which the prover can prove by sending a single value representing its width.</p>
 <p>But there's a problem: if $C$ is incorrect in some way (eg. the prover added some extra point $H$ into it), then the prover could just subtract $H$ from $L$ or $R$ to compensate for it. We plug this hole by randomly scaling our points after the prover provides $L$ and $R$:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/halo/commitments3.png"/></p>
+<p><img alt="" class="padded" src="../images/halo/commitments3.png"/></p>
 </div>
 <p><br/></p>
 <p>Choose a random factor $\alpha$ (typically, we set $\alpha$ to be the hash of all data added to the proof so far, including the $L$ and $R$, to ensure the verifier can also compute $\alpha$). Every even $G_i$ point gets scaled by $\alpha$, every odd $G_i$ point gets scaled <em>down</em> by the same factor. Every odd coefficient gets scaled up by $\alpha$ (notice the flip), and every even coefficient gets scaled down by $\alpha$. Now, notice that:</p>
@@ -70,18 +72,18 @@
 </ul>
 <p>Hence, we can generate our new half-size instance of the problem with some simple transformations:</p>
 <ul>
-<li>$G'<em 2i="">{i} = \alpha G</em>$} + \frac{G_{2i+1}}{\alpha</li>
-<li>$c'<em 2i="">{i} = \frac{c</em>$}}{\alpha} + \alpha c_{2i+1</li>
+<li>$G'<em 2i="2i">{i} = \alpha G</em>$} + \frac{G_{2i+1}}{\alpha</li>
+<li>$c'<em 2i="2i">{i} = \frac{c</em>$}}{\alpha} + \alpha c_{2i+1</li>
 <li>$C' = C + \alpha^2 L + \frac{R}{\alpha^2}$</li>
 </ul>
-<p>(Note: in some implementations you instead do $G'<em 2i="">i = \alpha G</em>$ and $c'} + G_{2i+1<em 2i="">i = c</em>$ without dividing the odd points by $\alpha$. This makes the equation $C' = \alpha C + \alpha^2 L + R$, which is less symmetric, but ensures that the function to compute any $G'$ in any round of the protocol becomes a polynomial without any division. } + \alpha c_{2i+1<a href="https://hackmd.io/yA9DlU5YQ3WtiFxC_2LAlg">Yet <em>another</em> alternative</a> is to do $G'<em 2i="">i = \alpha G</em>$ and $c'} + G_{2i+1<em 2i="">i = c</em>$, which avoids any $\alpha^2$ terms.)} + \frac{c_{2i+1}}{\alpha</p>
+<p>(Note: in some implementations you instead do $G'<em 2i="2i">i = \alpha G</em>$ and $c'} + G_{2i+1<em 2i="2i">i = c</em>$ without dividing the odd points by $\alpha$. This makes the equation $C' = \alpha C + \alpha^2 L + R$, which is less symmetric, but ensures that the function to compute any $G'$ in any round of the protocol becomes a polynomial without any division. } + \alpha c_{2i+1<a href="https://hackmd.io/yA9DlU5YQ3WtiFxC_2LAlg">Yet <em>another</em> alternative</a> is to do $G'<em 2i="2i">i = \alpha G</em>$ and $c'} + G_{2i+1<em 2i="2i">i = c</em>$, which avoids any $\alpha^2$ terms.)} + \frac{c_{2i+1}}{\alpha</p>
 <p>And then we repeat the process until we get down to one point:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/halo/commitments4.png"/></p>
+<p><img alt="" class="padded" src="../images/halo/commitments4.png"/></p>
 </div>
 <p><br/></p>
-<p>Finally, we have a size-1 problem: prove that the final modified $C^<em>$ (in this diagram it's $C'''$ because we had to do three iterations, but it's $log(n)$ iterations generally) equals the final modified $G^</em>_0$ and $c^<em>_0$. Here, the prover just provides $c^</em>_0$ in the clear, and the verifier checks $c^<em>_0 G^</em>_0 = C^<em>$. Computing $c^</em><em n-1="">0$ required being able to compute a linear combination of ${c_0 ... c</em>}$ that was not known ahead of time, so providing it and verifying it convinces the verifier that the prover actually does know all the coefficients that go into the commitment. This concludes the proof.</p>
+<p>Finally, we have a size-1 problem: prove that the final modified $C^<em>$ (in this diagram it's $C'''$ because we had to do three iterations, but it's $log(n)$ iterations generally) equals the final modified $G^</em><em n-1="n-1">0$ and $c^<em>_0$. Here, the prover just provides $c^</em>_0$ in the clear, and the verifier checks $c^<em>_0 G^</em>_0 = C^<em>$. Computing $c^</em>_0$ required being able to compute a linear combination of ${c_0 ... c</em>}$ that was not known ahead of time, so providing it and verifying it convinces the verifier that the prover actually does know all the coefficients that go into the commitment. This concludes the proof.</p>
 <h3>Recapping:</h3>
 <ul>
 <li>The statement we are proving is that $C$ is a commitment to <em>some</em> polynomial $P(x) = \sum_i c_i x^i$ committed to using the agreed-upon base points ${G_0 ... G_{n-1}}$</li>
@@ -96,7 +98,7 @@
 <p>We can make a Pedersen commitment using this extended base!</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/halo/commitments5.png"/></p>
+<p><img alt="" class="padded" src="../images/halo/commitments5.png"/></p>
 </div>
 <p><br/></p>
 <p>Now, here's a puzzle. Suppose $P(x) = \sum_i c_i x^i$, where $P(z) = a$, would have a commitment $C = \sum_i c_i G_i$ if we were to use the regular elliptic curve points we used before as a base. If we use the pairs $(G_i, z^i)$ as a base instead, the commitment would be $(C, y)$ for some $y$. What must be the value of $y$?</p>
@@ -112,9 +114,9 @@
 </ul>
 <p>Verifying each proof takes linear time. We want to make a proof that proves that both proofs are correct. This will still take linear time, but the verifier will only have to make <em>one</em> round of linear time verification instead of two.</p>
 <p>We start off with an observation. The only linear-time step in performing the verification of the proofs is computing the $G'_i$ values. This is $O(n)$ work because you have to combine $\frac{n}{2}$ pairs of $G_i$ values into $G'_i$ values, then $\frac{n}{4}$ pairs of $G'_i$ values into $G''_i$ values, and so on, for a total of $n$ combinations of pairs. But if you look at the algorithm carefully, you will notice that _we don't actually need any of the intermediate $G'_i$ values; we only need the final $G^<em><em>0$</em>. This $G^</em>_0$ is a linear combination of the initial $G_i$ values. What are the coefficients to that linear combination? It turns out that the $G_i$ coefficient is the $X^i$ term of this polynomial:</p>
-<p>$$(X + \alpha_1) * (X^2 + \alpha_2)\ *\ ...\ *\ (X^{\frac{n}{2}} + \alpha_{log(n)}) $$</p>
+<p>$$(X + \alpha_1) * (X^2 + \alpha_2)\ <em>\ ...\ </em>\ (X^{\frac{n}{2}} + \alpha_{log(n)}) $$</p>
 <p>This is using the $C' = \alpha C + \alpha^2 L + R$ version we mentioned above. The ability to directly compute $G^*_0$ as a linear combination already cuts down our work to $O(\frac{n}{log(n)})$ due to <a href="https://ethresear.ch/t/simple-guide-to-fast-linear-combinations-aka-multiexponentiations/7238">fast linear combination algorithms</a>, but we can go further.</p>
-<p>The above polynomial has degree $n - 1$, with $n$ nonzero coefficients. But its un-expanded form has size $log(n)$, and so you can <em>evaluate</em> the polynomial at any point in $O(log(n))$ time. Additionally, you might notice that $G^*_0$ is a commitment to this polynomial, so we can directly <em>prove</em> evaluations! So here is what we do:</p>
+<p>The above polynomial has degree $n - 1$, with $n$ nonzero coefficients. But its un-expanded form has size $log(n)$, and so you can <em>evaluate</em> the polynomial at any point in $O(log(n))$ time. Additionally, you might notice that $G^*<em>0$ is a commitment to this polynomial, so we can directly _prove</em> evaluations! So here is what we do:</p>
 <ul>
 <li>The prover computes the above polynomial for each proof; we'll call these polynomials $K_1$ with $com(K_1) = D_1$ and $K_2$ with $com(K_2) = D_2$. In a "normal" verification, the verifier would be computing $D_1$ and $D_2$ themselves as these are just the $G^*_0$ values for their respective proofs. Here, the prover provides $D_1$ and $D_2$ and the rest of the work is proving that they're correct.</li>
 <li>To prove the correctness of $D_1$ and $D_2$ we'll prove that they're correct at a random point. We choose a random point $t$, and evaluate both $e_1 = K_1(t)$ and $e_2 = K_2(t)$</li>
@@ -122,7 +124,7 @@
 </ul>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/halo/proof_combining.png"/></p>
+<p><img alt="" class="padded" src="../images/halo/proof_combining.png"/></p>
 </div>
 <p><br/></p>
 <p>The verifier still needs to do a bunch of extra steps, but all of those steps take either $O(1)$ or $O(log(n))$ work: evaluate $e_1 = K_1(t)$ and $e_2 = K_2(t)$, calculate the $\alpha_i$ coefficients of both $K_i$ polynomials in the first place, do the elliptic curve addition $com(L) = D_1 + rD_2$. But this all takes vastly less than linear time, so all in all we still benefit: the verifier only needs to do the linear-time step of computing a $G^*_0$ point themselves once.</p>
@@ -132,11 +134,11 @@
 <p>IPA-based proofs by themselves cannot do this, because a proof of a statement takes longer to verify than checking the statement itself, so a proof of a proof will take even longer to verify than both proofs separately. But proof merging can do it!</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" class="padded" src="/images/halo/recursion.png"/></p>
+<p><img alt="" class="padded" src="../images/halo/recursion.png"/></p>
 </div>
 <p><br/></p>
 <p>Essentially, we use the usual "recursive SNARK" technique to verify the proofs, except the "proof of a proof" part is only proving the logarithmic part of the work. We add an extra chain of aggregate proofs, using a trick similar to the proof merging scheme above, to handle the linear part of the work. To verify the whole chain, the verifier need only verify one linear-time proof at the very tip of the chain.</p>
-<p>The precise details are somewhat different from the exact proof-combining trick in the previous section for efficiency reasons. Instead of using the proof-combining trick to combine multiple proofs, we use it on a <em>single</em> proof, just to re-randomize the point that the polynomial committed to by $G^*_0$ needs to be evaluated at. We then use the <em>same</em> newly chosen evaluation point to evaluate the polynomials in the proof of the block's correctness, which allows us to prove the polynomial evaluations together in a single IPA.</p>
+<p>The precise details are somewhat different from the exact proof-combining trick in the previous section for efficiency reasons. Instead of using the proof-combining trick to combine multiple proofs, we use it on a <em>single</em> proof, just to re-randomize the point that the polynomial committed to by $G^*<em>0$ needs to be evaluated at. We then use the _same</em> newly chosen evaluation point to evaluate the polynomials in the proof of the block's correctness, which allows us to prove the polynomial evaluations together in a single IPA.</p>
 <p>Expressed in math:</p>
 <ul>
 <li>Let $P(z) = a$ be the previous statement that needs to be proven</li>
@@ -190,7 +192,7 @@
 <p>In R1CS (see a more detailed description <a href="../index.html#qap">here</a>), an instance of the game consists of three matrices $A$, $B$, $C$, and a solution is a vector $Z$ such that $(A \cdot Z) \circ (B \cdot Z) = C \cdot Z$ (the problem is often in practice restricted further by requiring the prover to make part of $Z$ public and requiring the last entry of $Z$ to be 1).</p>
 <div class="source-center">
 <p><br/></p>
-<p><img class="padded" src="/images/halo/r1cs.png" style="width:450px"/></p>
+<p><img class="padded" src="../images/halo/r1cs.png" style="width:450px"/></p>
 <p><br/></p>
 <p><em>An R1CS instance with a single constraint (so $A$, $B$ and $C$ have width 1), with a satisfying $Z$ vector, though notice that here the $Z$ appears on the left and has 1 in the top position instead of the bottom.</em></p>
 </div>
@@ -218,4 +220,4 @@
 <li>It's not just about polynomials; other games used in SNARKs like R1CS can also be aggregated in similar clever ways.</li>
 <li>No pairings or trusted setups required!</li>
 </ul>
-<p>The march toward faster and more efficient and safer ZK-SNARKs just keeps going...</p></article></div></body></html>
+<p>The march toward faster and more efficient and safer ZK-SNARKs just keeps going...</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

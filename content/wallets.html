@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What I would love to see in a wallet — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>What I would love to see in a wallet</h1><div class="meta-row"><span class="pill">2024-12-03</span><span class="pill">4084 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/12/03/wallets.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/wallets.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Liraz Siri, Yoav Weiss, and ImToken, Metamask and OKX developers for feedback and review.</em> </p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>What I would love to see in a wallet — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/wallets" rel="canonical"/><meta content="_Special thanks to Liraz Siri, Yoav Weiss, and ImToken, Metamask and OKX developers for feedback and review._ One critical layer of the Ethereum infrastructure stack, often underappreciated by core L1 researchers and dev" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="What I would love to see in a wallet — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Liraz Siri, Yoav Weiss, and ImToken, Metamask and OKX developers for feedback and review._ One critical layer of the Ethereum infrastructure stack, often underappreciated by core L1 researchers and dev" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/wallets" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2024/12/03/wallets.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>What I would love to see in a wallet</h1><div class="meta-row"><span class="pill">2024-12-03</span><span class="pill">4084 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/12/03/wallets.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/wallets.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Liraz Siri, Yoav Weiss, and ImToken, Metamask and OKX developers for feedback and review.</em> </p>
 <p>One critical layer of the Ethereum infrastructure stack, often underappreciated by core L1 researchers and developers, is the wallet. Wallets are the window between a user and the Ethereum world, and a user only benefits from any decentralization, censorship resistance, security, privacy, or other properties that Ethereum and its applications offer to the extent that the wallet itself also has these properties.</p>
 <p>Recently, we have seen a lot of progress on improving user experience, security and functionality of Ethereum wallets. The goal of this post is to give my own views of some of the properties that an ideal Ethereum wallet would have. This is not intended to be a complete list; reflecting my cypherpunk leanings, it focuses on security and privacy, and it is almost certainly incomplete on the user experience front. However, I would argue that wishlists are less effective for optimizing user experience than simply deploying and iterating based on feedback, and so I think it is most valuable to focus on the security and privacy properties.</p>
 <h2>User experience of cross-L2 transactions</h2>
@@ -15,7 +17,7 @@
 </ul>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/4c60556bb85c5481d855ca191a88969f8fae38041846cdf679365dd4b56d802b.png"/></p>
+<p><img alt="" src="../images/_embedded/4c60556bb85c5481d855ca191a88969f8fae38041846cdf679365dd4b56d802b.png"/></p>
 <p><small> <em>Mockup of possible wallet interface with cross-chain address support</em> </small></p>
 </div>
 <p><br/></p>
@@ -26,7 +28,7 @@
 <p>One way that I conceptualize the account security challenge is that a good wallet should simultaneously be good in two areas: <strong>(i) protecting the user from the wallet developer being hacked or malicious, and (ii) protecting the user from their own mistakes</strong>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img src="/images/_embedded/388569b96144e9e440b3eb3c5121530ce07d3ab11ee3fe79d04a406c4f69f759.png" style="width:450px"/></p>
+<p><img src="../images/_embedded/388569b96144e9e440b3eb3c5121530ce07d3ab11ee3fe79d04a406c4f69f759.png" style="width:450px"/></p>
 <p><small> <em>The typo “mistakles” on the left was unintentional. However, upon seeing it I realized that it’s perfectly appropriate for the context, so I decided to keep it.</em> </small></p>
 </div>
 <p><br/></p>
@@ -40,14 +42,14 @@
 <p>Fortunately, with ZK-SNARKs, we have a fourth option: <strong>ZK-wrapped centralized ID</strong>. This genre includes <a href="https://prove.email/">zk-email</a>, <a href="https://github.com/anon-aadhaar/anon-aadhaar">Anon Aadhaar</a>, <a href="https://a42x.co.jp/news/2023/12/14/mynawallet-zkp-ef-grant-update-02-en/">Myna Wallet</a>, and many others. Basically, you can take many forms of (corporate or governmental) centralized ID, and turn it into an Ethereum address, which you can only send transactions from by generating a ZK-SNARK proving possession of the centralized ID.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/567ef6833780fa9267203c359e4074ec3e9e90405ead92bd6a9ae87ceecbe1c1.png"/></p>
+<p><img alt="" src="../images/_embedded/567ef6833780fa9267203c359e4074ec3e9e90405ead92bd6a9ae87ceecbe1c1.png"/></p>
 </div>
 <p><br/></p>
 <p>With this addition, we now have a wide array of options, and ZK-wrapped centralized ID is uniquely “noob-friendly”.</p>
 <p>For this to work, it needs to be implemented with a streamlined and integrated UI: you should be able to just specify that you want “example@gmail.com” as a guardian, and it should automatically generate the corresponding zk-email Ethereum address under the hood. Advanced users should be able to enter their email (along with perhaps a salt value for privacy, that would be saved in that email) into an open-source third-party application, and confirm that the address generated is correct. The same should be true for any other supported guardian type.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/49a3ec14e0addc77025ba191d27faba7f975dbf3c96e2c92c60fbbfa3c2902ca.png"/></p>
+<p><img alt="" src="../images/_embedded/49a3ec14e0addc77025ba191d27faba7f975dbf3c96e2c92c60fbbfa3c2902ca.png"/></p>
 <p><small> <em>Mockup of possible Safe interface</em> </small></p>
 </div>
 <p><br/></p>
@@ -57,7 +59,7 @@
 <p><strong>Wallets integrated in applications</strong> are inevitable, because applications trying to appeal to non-crypto users do not want the confusing user experience of asking their users to download <em>two new applications</em> (the app itself, plus an Ethereum wallet) at the same time. However, a user of many application wallets should be able to link all of their wallets together, so that they only have one “access control thing” to worry about. The simplest way to do this is a hierarchical scheme, where there is a fast “linking” process that allows a user to set their primary wallet to be the guardian of all of their in-app wallets. The Farcaster client Warpcast supports this already:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img src="/images/_embedded/95345678d6728d85c8899d9b0d95c5937d710315fd464661a0a7060d8c34a70f.jpg" style="width:350px"/></p>
+<p><img src="../images/_embedded/95345678d6728d85c8899d9b0d95c5937d710315fd464661a0a7060d8c34a70f.jpg" style="width:350px"/></p>
 <p><small> <em>By default, your Warpcast account’s recovery is controlled by the Warpcast team. However, you can “take sovereignty over” your Farcaster account, and change the recovery to your own address.</em> </small></p>
 </div>
 <p><br/></p>
@@ -69,7 +71,7 @@
 <p>Additionally, a wallet could automatically generate a new address for each application that a user participates in (eg. a defi protocol). Deposits would come from the privacy pool, and withdrawals would go straight into the privacy pool. This allows a user’s activity in any one application to be unlinked from their activity in other applications.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/74cdc92f4a33786371b858b9c64f9d74c6cac0faa071bfe1828ed44b180e62e1.png"/></p>
+<p><img alt="" src="../images/_embedded/74cdc92f4a33786371b858b9c64f9d74c6cac0faa071bfe1828ed44b180e62e1.png"/></p>
 </div>
 <p><br/></p>
 <p>One advantage of this technique is that it is a natural pathway to not just privacy-preserving <em>asset transfer</em>, but also privacy-preserving <em>identity</em>. Identity happens onchain already: any application that uses proof-of-personhood gating (eg. Gitcoin Grants), any token-gated chat, the <a href="https://x.com/efp">Ethereum Follow Protocol</a>, and much more are all onchain identity. We want this ecosystem to also be privacy-preserving. This means that a user’s activity onchain should not be collected in one place: each item should be stored separately, and the user’s wallet should be the only thing with a “global view” that sees all of your attestations at the same time. A natively many-accounts-per-user ecosystem helps accomplish this, as do offchain attestation protocols like <a href="https://attest.org/">EAS</a> and <a href="https://zupass.org/">Zupass</a>.</p>
@@ -87,7 +89,7 @@
 <p>For privacy, today the only realistic approach is to run your own full node. However, now that L2s are entering the picture, running a full node of everything is getting increasingly hard. The equivalent to a light client here is <a href="https://en.wikipedia.org/wiki/Private_information_retrieval">private information retrieval (PIR)</a>. PIR involves a server holding a copy of all the data, and a client sending the server an encrypted request. The server performs a computation over all the data, which returns the client’s desired data, encrypted to the client’s key, without revealing to the server which piece of data the client accessed.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/074f2a25fad2f4689421b9bb782db98971a64f66bb30967b738f8684f7919ba0.png"/></p>
+<p><img alt="" src="../images/_embedded/074f2a25fad2f4689421b9bb782db98971a64f66bb30967b738f8684f7919ba0.png"/></p>
 </div>
 <p><br/></p>
 <p>To keep the server honest, the individual database items would themselves be Merkle branches, so the client could verify them using their light client.</p>
@@ -108,7 +110,7 @@
 </ol>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/2b911a606dfa9d43351dc12b95f31c41ed0178b8f5f37c6f65ccc806eb9535c5.png"/></p>
+<p><img alt="" src="../images/_embedded/2b911a606dfa9d43351dc12b95f31c41ed0178b8f5f37c6f65ccc806eb9535c5.png"/></p>
 </div>
 <p><br/></p>
 <p>Solution (3) is particularly powerful because it stacks well with <strong>privacy</strong>. In a normal “privacy solution”, a user has a secret <code>s</code> , a “leaf value” <code>L</code> is published on chain, and a user proves that <code>L = hash(s, 1)</code> and <code>N = hash(s, 2)</code> for some (never-revealed) secret that they control. The <em>nullifier</em> <code>N</code> gets published, making sure that future spends of the same leaf fail, without ever revealing <code>L</code>. This depends on the user keeping <code>s</code> safe. A <em>recovery-friendly</em> privacy solution would instead say: <code>s</code> is a <em>location</em> (eg. address and storage slot) onchain, and the user must prove a state query: <code>L = hash(sload(s), 1)</code> .</p>
@@ -118,7 +120,7 @@
 <p>For privacy-conscious users, wallets can also add a <em>paranoid mode</em>, which requires users to clickthrough accept HTTP requests, and not just web3 operations:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/dd1f9b01e30852d94399a21fa05ab8c9d7a5a5323f941d494451096dc94d0ac8.png"/></p>
+<p><img alt="" src="../images/_embedded/dd1f9b01e30852d94399a21fa05ab8c9d7a5a5323f941d494451096dc94d0ac8.png"/></p>
 <p><small> <em>Mockup of possible interface for paranoid mode</em> </small></p>
 </div>
 <p><br/></p>
@@ -132,4 +134,4 @@
 <li><strong>Clients engaging in active defense</strong>: the Brave browser <a href="https://brave.com/shields/">actively protects users against ads, trackers and many other undesirable objects</a>. Many browsers, plugins and crypto wallets have entire teams actively working to protect users against all kinds of security and privacy threats. These kinds of “active guardians” will become only more powerful in the coming decade.</li>
 </ul>
 <p>These three trends together will lead to much deeper rethinking of how interfaces work. Through natural language input, eye tracking, or eventually more direct BCI, together with knowledge of your history (perhaps including text messages, as long as all data is processed locally), a “wallet” could get a clear intuitive idea of what you want to do. AI could then translate that intuition into a concrete “action plan”: a series of onchain and offchain interactions that accomplish what you want. This could greatly reduce the need for third-party user interfaces entirely. If a user <em>does</em> interact with a third-party application (or another user), the AI should think adversarially on the user’s behalf, and identify any threats and suggest action plans for avoiding them. Ideally, there would be an open ecosystem of these AIs, produced by different groups with different biases and incentive structures.</p>
-<p>These more radical ideas depend on technology that is <em>extremely</em> immature today, and so I would not put my assets today into a wallet that relies on them. However, something like this seems to be pretty clearly the future, and so it’s worth starting to more actively explore in that direction.</p></article></div></body></html>
+<p>These more radical ideas depend on technology that is <em>extremely</em> immature today, and so I would not put my assets today into a wallet that relies on them. However, something like this seems to be pretty clearly the future, and so it’s worth starting to more actively explore in that direction.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

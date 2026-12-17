@@ -1,9 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The promise and challenges of crypto + AI applications — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>The promise and challenges of crypto + AI applications</h1><div class="meta-row"><span class="pill">2024-01-30</span><span class="pill">4515 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/01/30/cryptoai.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/cryptoai.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to the Worldcoin and Modulus Labs teams, Xinyuan Sun, Martin Koeppelmann and Illia Polosukhin for feedback and discussion.</em> </p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>The promise and challenges of crypto + AI applications — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/cryptoai" rel="canonical"/><meta content="_Special thanks to the Worldcoin and Modulus Labs teams, Xinyuan Sun, Martin Koeppelmann and Illia Polosukhin for feedback and discussion._ Many people over the years have asked me a similar question: what are the _inter" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="The promise and challenges of crypto + AI applications — Vitalik Reader" property="og:title"/><meta content="_Special thanks to the Worldcoin and Modulus Labs teams, Xinyuan Sun, Martin Koeppelmann and Illia Polosukhin for feedback and discussion._ Many people over the years have asked me a similar question: what are the _inter" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/cryptoai" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2024/01/30/cryptoai.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>The promise and challenges of crypto + AI applications</h1><div class="meta-row"><span class="pill">2024-01-30</span><span class="pill">4515 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/01/30/cryptoai.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/cryptoai.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to the Worldcoin and Modulus Labs teams, Xinyuan Sun, Martin Koeppelmann and Illia Polosukhin for feedback and discussion.</em> </p>
 <p>Many people over the years have asked me a similar question: what are the <em>intersections</em> between crypto and AI that I consider to be the most fruitful? It's a reasonable question: crypto and AI are the two main deep (software) technology trends of the past decade, and it just feels like there <em>must</em> be some kind of connection between the two. It's easy to come up with synergies at a superficial vibe level: crypto decentralization can <a href="https://im0xalpha.notion.site/AI-to-the-Left-Crypto-to-the-Right-914c101cfc314659a18dbbabc89d152b">balance out AI centralization</a>, AI is opaque and crypto brings transparency, AI needs data and blockchains are good for storing and tracking data. But over the years, when people would ask me to dig a level deeper and talk about specific applications, my response has been a disappointing one: "yeah there's a few things but not that much".</p>
 <p>In the last three years, with the rise of much more powerful AI in the form of modern <a href="https://en.wikipedia.org/wiki/Large_language_model">LLMs</a>, and the rise of much more powerful crypto in the form of not just blockchain scaling solutions but also <a href="../index.html#snarks">ZKPs</a>, <a href="../index.html#homomorphic">FHE</a>, (two-party and N-party) <a href="https://en.wikipedia.org/wiki/Secure_multi-party_computation">MPC</a>, I am starting to see this change. There are indeed some promising applications of AI inside of blockchain ecosystems, or <a href="https://www.lesswrong.com/posts/DvmDgpKmd3ftPDtzr/cryptographic-and-auxiliary-approaches-relevant-for-ai">AI together with cryptography</a>, though it is important to be careful about how the AI is applied. A particular challenge is: in cryptography, open source is the only way to make something truly secure, but in AI, a model (or even its training data) being open <em>greatly increases</em> its vulnerability to <a href="https://en.wikipedia.org/wiki/Adversarial_machine_learning">adversarial machine learning</a> attacks. This post will go through a classification of different ways that crypto + AI could intersect, and the prospects and challenges of each category.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/ueth.png"/></p>
+<p><img alt="" src="../images/cryptoai/ueth.png"/></p>
 <p><em>A high-level summary of crypto+AI intersections from a <a href="https://blog.ueth.org/p/when-giants-collide-exploring-the">uETH blog post</a>. But what does it take to actually realize any of these synergies in a concrete application?</em></p>
 </div>
 <p><br/></p>
@@ -22,7 +24,7 @@
 <p>But AI arbitrage bots are only the first example of a much bigger category, which I expect will soon start to include many other applications. Meet AIOmen, a <a href="https://aiomen.eth.limo/">demo of a prediction market where AIs are players</a>:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/aiomen.png"/></p>
+<p><img alt="" src="../images/cryptoai/aiomen.png"/></p>
 </div>
 <p><br/></p>
 <p>Prediction markets have been a holy grail of epistemics technology for a long time; I was excited about using prediction markets as an input for governance ("futarchy") <a href="https://blog.ethereum.org/2014/08/21/introduction-futarchy">back in 2014</a>, and <a href="../index.html#election">played around with them extensively</a> in the last election as well as <a href="https://warpcast.com/vitalik.eth/0xec367991">more recently</a>. But so far prediction markets have not taken off <em>too much</em> in practice, and there is a series of commonly given reasons why: the largest participants are often irrational, people with the right knowledge are not willing to take the time and bet unless <em>a lot</em> of money is involved, markets are often thin, etc.</p>
@@ -44,13 +46,13 @@
 <p>One idea that I brought up in my <a href="../index.html#techno_optimism#dacc">writings on <d acc=""></d></a> is the idea that there is a market opportunity to write user-facing software that would protect users' interests by interpreting and identifying dangers in the online world that the user is navigating. One already-existing example of this is Metamask's scam detection feature:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/scamblock.png"/></p>
+<p><img alt="" src="../images/cryptoai/scamblock.png"/></p>
 </div>
 <p><br/></p>
 <p>Another example is the <a href="https://rabby.io/">Rabby wallet's</a> simulation feature, which shows the user the expected consequences of the transaction that they about to sign.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/rabby.png"/></p>
+<p><img alt="" src="../images/cryptoai/rabby.png"/></p>
 <p><em>Rabby explaining to me the consequences of signing a transaction to trade all of my "BITCOIN" (the ticker of an ERC20 memecoin whose full name is apparently "<a href="https://hpos10i.com/">HarryPotterObamaSonic10Inu</a>") for ETH.</em></p>
 <p><em>Edit 2024.02.02: an earlier version of this post referred to this token as a scam trying to impersonate bitcoin. It is not; it is a memecoin. Apologies for the confusion.</em></p>
 </div>
@@ -68,7 +70,7 @@
 </blockquote>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/adverselearning.png"/></p>
+<p><img alt="" src="../images/cryptoai/adverselearning.png"/></p>
 <p><br/></p>
 <p><em>Adversarial machine learning example. Source: <a href="https://www.researchgate.net/figure/An-example-of-the-adversarial-effect-in-machine-learning_fig4_361645628">researchgate.net</a></em></p>
 </div>
@@ -85,7 +87,7 @@
 <p>Fortunately, though, <strong>AI is a <em>very specific type</em> of computation, which makes it amenable to all kinds of optimizations</strong> that more "unstructured" types of computation like ZK-EVMs cannot benefit from. Let us examine the basic structure of an AI model:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/ainets.png"/></p>
+<p><img alt="" src="../images/cryptoai/ainets.png"/></p>
 </div>
 <p><br/></p>
 <p>Usually, an AI model mostly consists of a series of matrix multiplications interspersed with per-element non-linear operations such as the <a href="https://en.wikipedia.org/wiki/Rectifier_(neural_networks)">ReLU</a> function (<code>y = max(x, 0)</code>). Asymptotically, matrix multiplications take up most of the work: multiplying two <code>N*N</code> matrices <a href="https://en.wikipedia.org/wiki/Strassen_algorithm">takes $O(N^{2.8})$ time</a>, whereas the number of non-linear operations is much smaller. <strong>This is really convenient for cryptography, because many forms of cryptography can do linear operations (which matrix multiplications are, at least if you encrypt the model but not the inputs to it) almost "for free"</strong>.</p>
@@ -94,8 +96,8 @@
 <p>But for many applications, we don't just want to <em>prove</em> that an AI output was computed correctly, we also want to <em>hide the model</em>. There are naive approaches to this: you can split up the model so that a different set of servers redundantly store each layer, and hope that some of the servers leaking some of the layers doesn't leak too much data. But there are also surprisingly effective forms of <a href="https://eprint.iacr.org/2018/403.pdf">specialized multi-party computation</a>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/mpcnets.png"/></p>
-<p><em>A simplified diagram of one of these approaches, keeping the model private but making the inputs public. If we want to keep the model <em>and</em> the inputs private, we can, though it gets a bit more complicated: see pages 8-9 of <a href="https://eprint.iacr.org/2018/403.pdf">the paper</a>.</em></p>
+<p><img alt="" src="../images/cryptoai/mpcnets.png"/></p>
+<p><em>A simplified diagram of one of these approaches, keeping the model private but making the inputs public. If we want to keep the model _and</em> the inputs private, we can, though it gets a bit more complicated: see pages 8-9 of <a href="https://eprint.iacr.org/2018/403.pdf">the paper</a>._</p>
 </div>
 <p><br/></p>
 <p>In both cases, the moral of the story is the same: <strong>the greatest part of an AI computation is matrix multiplications, for which it is possible to make <em>very efficient</em> ZK-SNARKs or MPCs (or even FHE), and so the total overhead of putting AI inside cryptographic boxes is surprisingly low</strong>. Generally, it's the non-linear layers that are the greatest bottleneck despite their smaller size; perhaps newer techniques like <a href="https://hackernoon.com/exploring-lookup-arguments">lookup arguments</a> can help.</p>
@@ -106,7 +108,7 @@
 </blockquote>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/inferredclassifier.png"/></p>
+<p><img alt="" src="../images/cryptoai/inferredclassifier.png"/></p>
 <p><em>Use black-box access to a "target classifier" to train and refine your own locally stored "inferred classifier". Then, locally generate optimized attacks against the inferred classifier. It turns out these attacks will often also work against the original target classifier. <a href="https://arxiv.org/pdf/1811.01811.pdf">Diagram source</a>.</em></p>
 </div>
 <p><br/></p>
@@ -120,7 +122,7 @@
 <p>This approach is not guaranteed to work: it turns out that you can make adversarial attacks against biometric AI that come in the form of <em>physical patches or jewelry that you can put on your face</em>:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/facemask.png"/></p>
+<p><img alt="" src="../images/cryptoai/facemask.png"/></p>
 <p><em>Wear an extra thing on your forehead, and evade detection or even impersonate someone else. <a href="https://arxiv.org/pdf/2109.09320.pdf">Source</a>.</em></p>
 </div>
 <p><br/></p>
@@ -128,7 +130,7 @@
 <p>And this gets us to the second part: how can we hide the training data? This is where <strong>"DAOs to democratically govern AI" might actually make sense</strong>: we can create an on-chain DAO that governs the process of who is allowed to submit training data (and what attestations are required on the data itself), who is allowed to make queries, and how many, and use cryptographic techniques like MPC to encrypt the entire pipeline of creating and running the AI from each individual user's training input all the way to the final output of each query. This DAO could simultaneously satisfy the highly popular objective of compensating people for submitting data.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/cryptoai/hiddennets.png"/></p>
+<p><img alt="" src="../images/cryptoai/hiddennets.png"/></p>
 </div>
 <p><br/></p>
 <p>It is important to re-state that this plan is super-ambitious, and there are a number of ways in which it could prove impractical:</p>
@@ -151,4 +153,4 @@
 <h2>Conclusions</h2>
 <p>Now that both blockchains and AIs are becoming more powerful, there is a growing number of use cases in the intersection of the two areas. However, some of these use cases make much more sense and are much more robust than others. In general, use cases where the underlying mechanism continues to be designed roughly as before, but the individual <em>players</em> become AIs, allowing the mechanism to effectively operate at a much more micro scale, are the most immediately promising and the easiest to get right.</p>
 <p>The most challenging to get right are applications that attempt to use blockchains and cryptographic techniques to create a "singleton": a single decentralized trusted AI that some application would rely on for some purpose. These applications have promise, both for functionality and for improving AI safety in a way that avoids the centralization risks associated with more mainstream approaches to that problem. But there are also many ways in which the underlying assumptions could fail; hence, it is worth treading carefully, especially when deploying these applications in high-value and high-risk contexts.</p>
-<p>I look forward to seeing more attempts at constructive use cases of AI in all of these areas, so we can see which of them are truly viable at scale.</p></article></div></body></html>
+<p>I look forward to seeing more attempts at constructive use cases of AI in all of these areas, so we can see which of them are truly viable at scale.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

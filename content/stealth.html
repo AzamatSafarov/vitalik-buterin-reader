@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>An incomplete guide to stealth addresses — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>An incomplete guide to stealth addresses</h1><div class="meta-row"><span class="pill">2023-01-20</span><span class="pill">3276 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/01/20/stealth.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/stealth.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Ben DiFrancesco, Matt Solomon, Toni Wahrstätter and Antonio Sanso for feedback and review</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>An incomplete guide to stealth addresses — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/stealth" rel="canonical"/><meta content="_Special thanks to Ben DiFrancesco, Matt Solomon, Toni Wahrstätter and Antonio Sanso for feedback and review_ One of the largest remaining challenges in the Ethereum ecosystem is privacy. By default, anything that goes o" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="An incomplete guide to stealth addresses — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Ben DiFrancesco, Matt Solomon, Toni Wahrstätter and Antonio Sanso for feedback and review_ One of the largest remaining challenges in the Ethereum ecosystem is privacy. By default, anything that goes o" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/stealth" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2023/01/20/stealth.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>An incomplete guide to stealth addresses</h1><div class="meta-row"><span class="pill">2023-01-20</span><span class="pill">3276 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/01/20/stealth.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/stealth.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Ben DiFrancesco, Matt Solomon, Toni Wahrstätter and Antonio Sanso for feedback and review</em></p>
 <p>One of the largest remaining challenges in the Ethereum ecosystem is privacy. By default, anything that goes onto a public blockchain is public. Increasingly, this means not just money and financial transactions, but also ENS names, POAPs, NFTs, <a href="../index.html#soulbound">soulbound tokens</a>, and much more. In practice, using the entire suite of Ethereum applications involves making a significant portion of your life public for anyone to see and analyze.</p>
 <p>Improving this state of affairs is an important problem, and this is widely recognized. So far, however, discussions on improving privacy have largely centered around one specific use case: privacy-preserving transfers (and usually self-transfers) of ETH and mainstream ERC20 tokens. This post will describe the mechanics and use cases of a different category of tool that could improve the state of privacy on Ethereum in a number of other contexts: <strong>stealth addresses</strong>.</p>
 <h2>What is a stealth address system?</h2>
@@ -6,7 +8,7 @@
 <p>Note that this is a different kind of privacy than what is provided by eg. Tornado Cash. Tornado Cash can hide transfers of mainstream fungible assets such as ETH or major ERC20s (though it's most easily useful for privately <em>sending to yourself</em>), but it's very weak at adding privacy to transfers of obscure ERC20s, and it cannot add privacy to NFT transfers at all.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/stealth/payment_workflow.png"/></p>
+<p><img alt="" src="../images/stealth/payment_workflow.png"/></p>
 <p><small><i>The ordinary workflow of making a payment with cryptocurrency. We want to add privacy
     (no one can tell that it was Bob who received the asset), but keep the workflow the same.</i></small></p>
 </div>
@@ -15,7 +17,7 @@
 <p>Another way to look at it is: stealth addresses give the same privacy properties as Bob generating a fresh address for each transaction, but without requiring any interaction from Bob.</p>
 <p>The full workflow of a stealth address scheme can be viewed as follows:</p>
 <p><br/></p>
-<p><img alt="" src="/images/stealth/stealth_workflow.png"/></p>
+<p><img alt="" src="../images/stealth/stealth_workflow.png"/></p>
 <p><br/></p>
 <ol>
 <li>Bob generates his <strong>root spending key</strong> (<code>m</code>) and <strong>stealth meta-address</strong> (<code>M</code>).</li>
@@ -44,7 +46,7 @@
 <p>Suppose that someone sends you an NFT. Mindful of your privacy, they send it to a stealth address that you control. After scanning the ephem pubkeys on-chain, your wallet automatically discovers this address. You can now freely prove ownership of the NFT or transfer it to someone else. But there's a problem! That account has 0 ETH in it, and so there is no way to pay transaction fees. Even <a href="https://eips.ethereum.org/EIPS/eip-4337">ERC-4337 token paymasters</a> won't work, because those only work for fungible ERC20 tokens. And you can't send ETH into it from your main wallet, because then you're creating a publicly visible link.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/stealth/meme.png"/></p>
+<p><img alt="" src="../images/stealth/meme.png"/></p>
 <p><small><i>Inserting memes of 2017-era (or older) crypto scams is an important technique that writers can use to signal erudition and respectableness, because it shows that they have been around for a long time and have refined tastes, and are not easily swayed by current-thing scam figures like SBF.</i></small></p>
 </div>
 <p><br/></p>
@@ -69,14 +71,14 @@
 <p>The main weakness of isogeny-based cryptography is its highly complicated underlying mathematics, and the risk that possible attacks are hidden under this complexity. Some isogeny-based protocols <a href="https://ellipticnews.wordpress.com/2022/07/31/breaking-supersingular-isogeny-diffie-hellman-sidh/">were broken last year</a>, though <a href="https://issikebrokenyet.github.io/">others remain safe</a>. The main strength of isogenies is the relatively small key sizes, and the ability to port over many kinds of elliptic curve-based approaches directly.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/stealth/isogeny.png"/></p>
+<p><img alt="" src="../images/stealth/isogeny.png"/></p>
 <p><small><i>A 3-isogeny in CSIDH, <a href="https://simons.berkeley.edu/sites/default/files/docs/15466/simons.pdf">source here.</a></i></small></p>
 </div>
 <p><br/></p>
 <p><a href="https://eprint.iacr.org/2015/938.pdf">Lattices</a> are a very different cryptographic construction that relies on far simpler mathematics than elliptic curve isogenies, and is capable of some very powerful things (eg. <a href="../index.html#homomorphic">fully homomorphic encryption</a>). Stealth address schemes could be built on lattices, though designing the best one is an open problem. However, lattice-based constructions tend to have much larger key sizes.</p>
 <div class="source-center">
 <p><br/><a href="../../../2020/07/20/homomorphic.html"></a></p>
-<p><img alt="" src="/images/stealth/homomorphic.png"/></p>
+<p><img alt="" src="../images/stealth/homomorphic.png"/></p>
 <p><small><i>Fully homomorphic encryption, an application of lattices. FHE could also be used to help stealth address protocols in a different way: to help Bob outsource the computation of checking the entire chain for stealth addresses containing assets without revealing his view key.</i></small></p>
 </div>
 <p><br/></p>
@@ -85,7 +87,7 @@
 <p>Here is one approach that does use relatively simple ingredients: zero knowledge proofs, which can be made out of hashes, and (key-hiding) public key encryption. Bob's meta-address is a public encryption key plus a hash <code>h = hash(x)</code>, and his spending key is the corresponding decryption key plus <code>x</code>. To create a stealth address, Alice generates a value <code>c</code>, and publishes as her ephemeral pubkey an encryption of <code>c</code> readable by Bob. The address itself is an <a href="https://eips.ethereum.org/EIPS/eip-4337">ERC-4337 account</a> whose code verifies transactions by requiring them to come with a zero-knowledge proof proving ownership of values <code>x</code> and <code>c</code> such that <code>k = hash(hash(x), c)</code> (where <code>k</code> is part of the account's code). Knowing <code>x</code> and <code>c</code>, Bob can reconstruct the address and its code himself.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/stealth/zk_stealth.png"/></p>
+<p><img alt="" src="../images/stealth/zk_stealth.png"/></p>
 </div>
 <p><br/></p>
 <p>The encryption of <code>c</code> tells no one other than Bob anything, and <code>k</code> is a hash, so it reveals almost nothing about <code>c</code>. The wallet code itself only contains <code>k</code>, and <code>c</code> being private means that <code>k</code> cannot be traced back to <code>h</code>.</p>
@@ -96,7 +98,7 @@
 <p>A similar concern exists with the interaction of social recovery and a world of multiple layer-2 protocols: if you have an account on Optimism, and on Arbitrum, and on Starknet, and on Scroll, and on Polygon, and possibly some of these rollups have a dozen parallel instances for scaling reasons and you have an account on each of those, then changing keys may be a really complex operation.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img src="/images/stealth/panda.png" style="width:70%"/></p>
+<p><img src="../images/stealth/panda.png" style="width:70%"/></p>
 <p><br/><small><i>Changing the keys to many accounts across many chains is a huge effort.</i></small></p>
 </div>
 <p><br/></p>
@@ -105,4 +107,4 @@
 <p>This allows many accounts, even across many layer-2 protocols, to be controlled by a single <code>k</code> value somewhere (on the base chain or on some layer-2), where changing that one value is enough to change the ownership of all your accounts, all without revealing the link between your accounts and each other.</p>
 <h2>Conclusions</h2>
 <p>Basic stealth addresses can be implemented fairly quickly today, and could be a significant boost to practical user privacy on Ethereum. They do require some work on the wallet side to support them. That said, it is my view that wallets should start moving toward a more natively multi-address model (eg. creating a new address for each application you interact with could be one option) for other privacy-related reasons as well.</p>
-<p>However, stealth addresses do introduce some longer-term usability concerns, such as difficulty of social recovery. It is probably okay to simply accept these concerns for now, eg. by accepting that social recovery will involve either a loss of privacy or a two-week delay to slowly release the recovery transactions to the various assets (which could be handled by a third-party service). In the longer term, these problems can be solved, but the stealth address ecosystem of the long term is looking like one that would really heavily depend on zero-knowledge proofs.</p></article></div></body></html>
+<p>However, stealth addresses do introduce some longer-term usability concerns, such as difficulty of social recovery. It is probably okay to simply accept these concerns for now, eg. by accepting that social recovery will involve either a loss of privacy or a two-week delay to slowly release the recovery transactions to the various assets (which could be handled by a third-party service). In the longer term, these problems can be solved, but the stealth address ecosystem of the long term is looking like one that would really heavily depend on zero-knowledge proofs.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

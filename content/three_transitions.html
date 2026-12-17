@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Three Transitions — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>The Three Transitions</h1><div class="meta-row"><span class="pill">2023-06-09</span><span class="pill">3777 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/06/09/three_transitions.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/three_transitions.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Dan Finlay, Karl Floersch, David Hoffman, and the Scroll and SoulWallet teams for feedback and review and suggestions.</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>The Three Transitions — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/three_transitions" rel="canonical"/><meta content="_Special thanks to Dan Finlay, Karl Floersch, David Hoffman, and the Scroll and SoulWallet teams for feedback and review and suggestions._ As Ethereum transitions from a young experimental technology into a mature tech s" name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="The Three Transitions — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Dan Finlay, Karl Floersch, David Hoffman, and the Scroll and SoulWallet teams for feedback and review and suggestions._ As Ethereum transitions from a young experimental technology into a mature tech s" property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/three_transitions" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2023/06/09/three_transitions.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>The Three Transitions</h1><div class="meta-row"><span class="pill">2023-06-09</span><span class="pill">3777 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/06/09/three_transitions.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/three_transitions.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Dan Finlay, Karl Floersch, David Hoffman, and the Scroll and SoulWallet teams for feedback and review and suggestions.</em></p>
 <p>As Ethereum transitions from a young experimental technology into a mature tech stack that is capable of actually bringing an open, global and permissionless experience to average users, there are three major technical transitions that the stack needs to undergo, roughly simultaneously:</p>
 <ul>
 <li><strong>The L2 scaling transition</strong> - everyone <a href="https://ethereum-magicians.org/t/a-rollup-centric-ethereum-roadmap/4698">moving to rollups</a></li>
@@ -6,7 +8,7 @@
 <li><strong>The privacy transition</strong> - making sure privacy-preserving funds transfers are available, and making sure all of the <em>other</em> gadgets that are being developed (social recovery, identity, reputation) are privacy-preserving</li>
 </ul>
 <div class="source-center">
-<p><img alt="" src="/images/three_transitions/triangle.png"/></p>
+<p><img alt="" src="../images/three_transitions/triangle.png"/></p>
 <p><em>The ecosystem transition triangle. <strong>You can only pick 3 out of 3.</strong></em></p>
 </div>
 <p><br/></p>
@@ -18,7 +20,7 @@
 <p>In an L2 scaling world, users are going to exist on lots of L2s. Are you a member of ExampleDAO, which lives on Optimism? Then you have an account on Optimism! Are you holding a CDP in a stablecoin system on ZkSync? Then you have an account on ZkSync! Did you <em>once</em> go try some application that happened to live on Kakarot? Then you have an account on Kakarot! The days of a user having only one address will be gone.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/three_transitions/braveview.png"/></p>
+<p><img alt="" src="../images/three_transitions/braveview.png"/></p>
 <p><em>I have ETH in four places, according to my Brave Wallet view. And yes, Arbitrum and Arbitrum Nova are different. Don't worry, it will get more confusing over time!</em></p>
 </div>
 <p><br/></p>
@@ -43,7 +45,7 @@
 <p><a href="../index.html#stealth">Stealth address protocols</a> rely on a concept of <strong>meta-addresses</strong>, which work in this way: one part of the meta-address is a blinded version of the sender's spending key, and another part is the sender's encryption key (though a minimal implementation could set those two keys to be the same).</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/three_transitions/zk_stealth.png"/></p>
+<p><img alt="" src="../images/three_transitions/zk_stealth.png"/></p>
 <p><em>Schematic overview of an abstract stealth address scheme based on encryption and ZK-SNARKs.</em></p>
 </div>
 <p><br/></p>
@@ -58,7 +60,7 @@
 <p>Solving these problems is hard. Fortunately, there is a somewhat elegant solution that performs reasonably well: <strong>an architecture that separates verification logic and asset holdings</strong>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/three_transitions/keystore.png"/></p>
+<p><img alt="" src="../images/three_transitions/keystore.png"/></p>
 </div>
 <p><br/></p>
 <p>Each user has a <strong>keystore contract</strong>, which exists in <em>one location</em> (could either be mainnet or a specific L2). Users then have addresses on different L2s, where the verification logic of each of those addresses is <em>a pointer to the keystore contract</em>. Spending from those addresses would require a proof going into the keystore contract showing the <em>current</em> (or, more realistically, <em>very recent</em>) spending public key.</p>
@@ -71,12 +73,12 @@
 </ul>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/three_transitions/proofs.png"/></p>
+<p><img alt="" src="../images/three_transitions/proofs.png"/></p>
 </div>
 <p><br/></p>
 <p>If we want to avoid making one proof per transaction, we can implement a lighter scheme that only requires a cross-L2 proof for recovery. <em>Spending</em> from an account would depend on a spending key whose corresponding pubkey is stored within that account, but <em>recovery</em> would require a transaction that copies over the current <code>spending_pubkey</code> in the keystore. Funds in counterfactual addresses are safe even if your old keys are not: "activating" a counterfactual address to turn it into a working contract would require making a cross-L2 proof to copy over the current <code>spending_pubkey</code>. <a href="https://forum.safe.global/t/how-can-a-safe-hold-asset-on-multiple-chains/2242">This thread on the Safe forums</a> describes how a similar architecture might work.</p>
 <p><strong>To add <em>privacy</em> to such a scheme, then we just encrypt the pointer, and we do all of our proving inside ZK-SNARKs</strong>:</p>
-<p><img alt="" src="/images/three_transitions/zk_keystore.png"/></p>
+<p><img alt="" src="../images/three_transitions/zk_keystore.png"/></p>
 <p>With more work (eg. using <a href="https://notes.ethereum.org/@vbuterin/non_index_revealing_proof">this work</a> as a starting point), we could also strip out most of the complexity of ZK-SNARKs and make a more bare-bones KZG-based scheme.</p>
 <p>These schemes can get complex. On the plus side, there are many potential synergies between them. For example, the concept of "keystore contracts" could also be a solution to the challenge of "addresses" mentioned in the previous section: if we want users to have persistent addresses, that do not change every time the user updates a key, we could put stealth meta-addresses, encryption keys, and other information into the keystore contract, and use the address of the keystore contract as a user's "address".</p>
 <h2>Lots of secondary infrastructure needs to update</h2>
@@ -84,7 +86,7 @@
 <p>Fortunately, the ENS team has stepped up, and ENS on L2 is actually happening! <a href="https://eips.ethereum.org/EIPS/eip-3668">ERC-3668</a> (aka "the CCIP standard"), together with <a href="https://github.com/ensdomains/docs/blob/master/ens-improvement-proposals/ensip-10-wildcard-resolution.md">ENSIP-10</a>, provide a way to have ENS subdomains on <em>any</em> L2 automatically be verifiable. The CCIP standard requires setting up a smart contract that describes a method for verifying <em>proofs</em> of data on L2, and a domain (eg. <a href="https://optinames.xyz/">Optinames</a> uses <code>ecc.eth</code>) can be put under the control of such a contract. Once the CCIP contract controls <code>ecc.eth</code> on L1, accessing some <code>subdomain.ecc.eth</code> will automatically involve finding and verifying a proof (eg. Merkle branch) of the state in L2 that actually stores that particular subdomain.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/three_transitions/ccip.png"/></p>
+<p><img alt="" src="../images/three_transitions/ccip.png"/></p>
 </div>
 <p><br/></p>
 <p>Actually fetching the proofs involves going to a list of URLs stored in the contract, which admittedly <em>feels</em> like centralization, though I would argue it really isn't: it's a <a href="../index.html#trust">1-of-N trust model</a> (invalid proofs get caught by the verification logic in the CCIP contract's callback function, and as long as even <em>one</em> of the URLs returns a valid proof, you're good). The list of URLs could contain dozens of them.</p>
@@ -100,7 +102,7 @@
 <p>We saw the first signs of such a world with <a href="https://zupass.org/">Zupass</a>, the ZK-SNARK-based identity system that was used at Zuzalu. Users had a private key that they used to authenticate to the system, which could be used to make basic proofs like "prove I'm a Zuzalu resident, without revealing which one". But the Zupass system also began to have other apps built on top, most notably <em>stamps</em> (Zupass's version of POAPs).</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/three_transitions/zupass.png"/></p>
+<p><img alt="" src="../images/three_transitions/zupass.png"/></p>
 <p><em>One of my many Zupass stamps, confirming that I am a proud member of Team Cat.</em></p>
 </div>
 <p><br/></p>
@@ -121,8 +123,8 @@
 <p>Another category of solutions has to do with abandoning the concept of user-facing addresses altogether, in a similar spirit to <a href="https://github.com/bitcoin/bips/blob/master/bip-0070.mediawiki">the Bitcoin payment protocol</a>. One idea is to rely more heavily on direct communication channels between the sender and the recipient; for example, the sender could send a claim link (either as an explicit URL or a QR code) which the recipient could use to accept the payment however they wish. </p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/three_transitions/claim.png"/></p>
+<p><img alt="" src="../images/three_transitions/claim.png"/></p>
 </div>
 <p><br/></p>
 <p>Regardless of whether the sender or the recipient acts first, greater reliance on wallets directly generating up-to-date payment information in real time could reduce friction. That said, persistent identifiers are convenient (especially with ENS), and the assumption of direct communication between sender and recipient is a really tricky one in practice, and so we may end up seeing a combination of different techniques.</p>
-<p>In all of these designs, keeping things both decentralized and understandable to users is paramount. We need to make sure that users have easy access to an up-to-date view of what their current assets are and what messages have been published that are intended for them. These views should depend on open tools, not proprietary solutions. It will take hard work to avoid the greater complexity of payment infrastructure from turning into an opaque "tower of abstraction" where developers have a hard time making sense of what's going on and adapting it to new contexts. Despite the challenges, achieving scalability, wallet security, and privacy for regular users is crucial for Ethereum's future. It is not just about technical feasibility but about actual accessibility for regular users. We need to rise to meet this challenge.</p></article></div></body></html>
+<p>In all of these designs, keeping things both decentralized and understandable to users is paramount. We need to make sure that users have easy access to an up-to-date view of what their current assets are and what messages have been published that are intended for them. These views should depend on open tools, not proprietary solutions. It will take hard work to avoid the greater complexity of payment infrastructure from turning into an opaque "tower of abstraction" where developers have a hard time making sense of what's going on and adapting it to new contexts. Despite the challenges, achieving scalability, wallet security, and privacy for regular users is crucial for Ethereum's future. It is not just about technical feasibility but about actual accessibility for regular users. We need to rise to meet this challenge.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

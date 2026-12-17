@@ -1,4 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Plinko PIR tutorial — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Plinko PIR tutorial</h1><div class="meta-row"><span class="pill">2025-11-25</span><span class="pill">2736 words</span><a class="pill" href="https://vitalik.eth.limo/general/2025/11/25/plinko.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/plinko.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Math</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Alex Hoover, Keewoo Lee and Ali for feedback and review</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Plinko PIR tutorial — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/plinko" rel="canonical"/><meta content="_Special thanks to Alex Hoover, Keewoo Lee and Ali for feedback and review_ One underrated form of privacy, that is not well satisfied by ZK-SNARKs, traditional versions of FHE or other commonly talked about methods, is " name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Plinko PIR tutorial — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Alex Hoover, Keewoo Lee and Ali for feedback and review_ One underrated form of privacy, that is not well satisfied by ZK-SNARKs, traditional versions of FHE or other commonly talked about methods, is " property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/plinko" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2025/11/25/plinko.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Plinko PIR tutorial</h1><div class="meta-row"><span class="pill">2025-11-25</span><span class="pill">2736 words</span><a class="pill" href="https://vitalik.eth.limo/general/2025/11/25/plinko.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/plinko.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Math</span><span class="tag theme">Cryptography</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Alex Hoover, Keewoo Lee and Ali for feedback and review</em></p>
 <p>One underrated form of privacy, that is not well satisfied by <a href="https://vitalik.eth.limo/general/2022/06/15/using_snarks.html">ZK-SNARKs</a>, traditional versions of <a href="https://vitalik.eth.limo/general/2020/07/20/homomorphic.html">FHE</a> or other commonly talked about methods, is <strong>private reads</strong>. Users want to learn things from a large database, without revealing what they’re reading. Some use cases of this include:</p>
 <ul>
 <li>Privacy-preserving Wikipedia (so you can learn things without even the server knowing what you’re reading)</li>
@@ -10,7 +12,7 @@
 <p>To understand more complicated PIR protocols, it’s best to start with “classic two-server PIR”. Classic two-server PIR assumes that a client is making queries to two servers, and it <a href="https://vitalik.eth.limo/general/2020/08/20/trust.html">trusts</a> that at least one of the two is honest. Here’s how the protocol works:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/369d4a2d0140a35ff5e27a327c3985cb875e68000d1f93b5bd7e4959d3d374b7.png"/></p>
+<p><img alt="" src="../images/_embedded/369d4a2d0140a35ff5e27a327c3985cb875e68000d1f93b5bd7e4959d3d374b7.png"/></p>
 </div>
 <p><br/></p>
 <ul>
@@ -42,7 +44,7 @@
 <p>Treat the database as being a square, with $\sqrt{N}$ rows and $\sqrt{N}$ columns:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/b61328142e7afbf9c9f9b8e66e475fae3eb849a553f90430cd62d9822e658fff.png"/></p>
+<p><img alt="" src="../images/_embedded/b61328142e7afbf9c9f9b8e66e475fae3eb849a553f90430cd62d9822e658fff.png"/></p>
 </div>
 <p><br/></p>
 <p>The client generates a random master seed $S$. For each row $i$, the client uses the master seed to generate a row seed $S_i$. The client generates roughly $128 * \sqrt{N}$ <strong>hints</strong>. Each hint is generated as follows:</p>
@@ -53,14 +55,14 @@
 </ul>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/dcb1012846690c0b79598eea9a3318a878943396af8a461d59aadc466be1b2ce.png"/></p>
+<p><img alt="" src="../images/_embedded/dcb1012846690c0b79598eea9a3318a878943396af8a461d59aadc466be1b2ce.png"/></p>
 </div>
 <p><br/></p>
 <p>The “hash” that is used to compute the $c_i$ values <em>could</em> be a regular hash, but that leads to (tolerable but significant) inefficiency during the query phase. So instead, Plinko prefers special type of hash called an “invertible PRF”. The core property that it achieves is that given $S_i$ and $c_i$, you can easily recover all $j$ values that lead to that $c_i$. In practical terms, this means that for any cell $(r_i, c_i)$, you can easily find all hints that “include” that cell.</p>
 <p>Additionally, the setup phase generates some “backup hints”. These are constructed like regular hints, except for each index $j$, you choose $\frac{\sqrt{N}}{2}$ rows, and compute a pair of hints: one over the chosen subset of rows, and the other for its <em>complement</em> (ie. the $\frac{\sqrt{N}}{2}$ rows that were <em>not</em> chosen):</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/394fded2ccd2a14f49c6ff5a3a0b7e2f4a61b1432f0c8bd9b1aee86d2376ebaf.png"/></p>
+<p><img alt="" src="../images/_embedded/394fded2ccd2a14f49c6ff5a3a0b7e2f4a61b1432f0c8bd9b1aee86d2376ebaf.png"/></p>
 </div>
 <p><br/></p>
 <p>This whole process can be done “streaming”, without requiring the client to store any data at any point in time other than the hints themselves. In total, the client needs to download the whole data set and store data equal to roughly $64 * \sqrt{N}$ cells, plus $\sqrt{N}$ cells per backup hint (the client will need one backup hint for each query that the client will make).</p>
@@ -76,7 +78,7 @@
 <p>The client then locally takes its hint, XORs it with the (non-junk) value returned by the server, and it has its answer.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/f52ff5591d463cc1c46941292c44801eb8654debb064ca4b2a56529d54a11dd3.png"/></p>
+<p><img alt="" src="../images/_embedded/f52ff5591d463cc1c46941292c44801eb8654debb064ca4b2a56529d54a11dd3.png"/></p>
 </div>
 <p><br/></p>
 <p>The server does a computation based on $\sqrt{N}$ cells, and returns that data to the client. The server knows nothing about which cell the client wants (provided the client does not reuse hints), because the client gave the server every point in the set in its hint <em>except</em> the point it actually wants. And without knowing the hash that generated these subsets, to the server, all the row and column choices look completely random.</p>
@@ -89,14 +91,14 @@
 <p>Now, you have a set of $\frac{\sqrt{N}}{2} + 1$ rows with an XOR of one randomly-chosen column from each row: exactly the same format as a regular hint.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/742544100325c94a478b570ebbf0e6af3b89dbc7f3c7fbffc226cb1e162ed7ab.png"/></p>
+<p><img alt="" src="../images/_embedded/742544100325c94a478b570ebbf0e6af3b89dbc7f3c7fbffc226cb1e162ed7ab.png"/></p>
 </div>
 <p><br/></p>
 <h2>Updating the dataset</h2>
 <p>Suppose a value in the data updates. Then, you can find all hints that contain that value, and simply do a direct update: mix in the XOR of the old value and the new value.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/1d4b2526ebd6113b78b4d468e843dd99b8bf17cb383161e09b4f0552c6e1edfd.png"/></p>
+<p><img alt="" src="../images/_embedded/1d4b2526ebd6113b78b4d468e843dd99b8bf17cb383161e09b4f0552c6e1edfd.png"/></p>
 </div>
 <p><br/></p>
 <p>And that’s the whole protocol!</p>
@@ -106,7 +108,7 @@
 <p>To include Merkle branches, one simple way (though not the optimal way) is to treat them separately as queries into smaller databases; if it’s a <a href="https://eips.ethereum.org/EIPS/eip-7864">binary tree</a>, then the first level is full-sized, the second level is half-sized, the third level is quarter-sized, etc; because PIR costs are all proportional to sqrt, this means that our total costs will all be multiplied by $1 + 1 + \frac{1}{\sqrt{2}} + \frac{1}{2} + \frac{1}{2\sqrt{2}} + … = 3 + \sqrt{2} \approx 4.414$. Ethereum’s state tree is (for now) a <a href="https://ethereum.org/developers/docs/data-structures-and-encoding/patricia-merkle-trie/">less-efficient <em>hexary</em> tree</a>, but you can ZK-prove equivalence to a binary tree to get the efficiencies of a binary tree today.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/3e1b3774109c895ba0d02963a379c77af1fdcb95bca17b1a4c1813479439654e.png"/></p>
+<p><img alt="" src="../images/_embedded/3e1b3774109c895ba0d02963a379c77af1fdcb95bca17b1a4c1813479439654e.png"/></p>
 </div>
 <p><br/></p>
 <p>But first, let’s provide raw costs without the Merkle branches. This implies a 100000×100000 grid, where each cell is 32 bytes (256 bits). The client would need to store 100000×128 hints, which is 100000 × 128 × 32 bytes ~= <strong>390 MB</strong>, plus some extra backup hints.</p>
@@ -119,10 +121,10 @@
 <p>One already-existing alternative to Plinko is <a href="https://eprint.iacr.org/2023/204">TreePIR</a>. TreePIR works by using a “puncturable PRF”: a hash function where you can provide a key that allows evaluating it at all points <em>except</em> for one chosen point. This allows you to generate a representation of the query columns (“values generated from a seed $S$ <em>except</em> the $j$’th value”) that is logarithmic-sized - much more compact than providing the whole list directly:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/0dc24f1358aef0ed8a721134f8c4f0c1059743561f777adc41156e67c76a88ec.png"/></p>
+<p><img alt="" src="../images/_embedded/0dc24f1358aef0ed8a721134f8c4f0c1059743561f777adc41156e67c76a88ec.png"/></p>
 </div>
 <p><br/></p>
 <p>The full approach is somewhat more clever than the above diagram. The idea in this diagram reveals the excluded index 01100, violating privacy. TreePIR works by providing the yellow values <em>without</em> revealing their (horizontal) position in the tree. There are $2^{log_2(\sqrt{N})} = \sqrt{N}$ possible sets of leaf values, and thus $\sqrt{N}$ possible sets of columns, that can be generated by taking the left and right choice of position for each yellow value. The server has an $O(\sqrt{N} * log(N))$ time algorithm to compute the XOR sum of chosen cells for every possible arrangement simultaneously. The client knows which of these sums corresponds to the set that it actually needs. It uses single-server PIR to ask for it.</p>
 <p>This reduces communication complexity to logarithmic, at the cost of increased server work, and at the cost of removing the “invertible PRF” mechanism, forcing the client to “grind” through many possible hints until they find a matching hint.</p>
 <p>There are various <a href="https://cris.technion.ac.il/en/publications/pir-withclient-side-preprocessing-information-theoretic-construct/"><strong>theoretical</strong></a> <strong>lower</strong> <a href="https://dl.acm.org/doi/10.1007/978-3-031-30545-0_18"><strong>bounds</strong></a> for how much overhead a PIR protocol needs to have. In reality, however, most of these bounds come with caveats, and so the “real” lower bounds are far fewer. For example, if you have obfuscation, you can make any of these protocols require only a constant real-time communication overhead - but of course, today, such protocols are still quite far away from practicality. The harder thing to reduce is server-side computation. Because it’s “just” XOR, the workload in Plinko is already not a big deal. But if we want to remove the client-side $O(N)$ download requirement, then we need the server side to do much heavier computation.</p>
-<p>With Plinko, PIR is much further along than it was a decade ago, but there is still theoretically much further that these protocols could go.</p></article></div></body></html>
+<p>With Plinko, PIR is much further along than it was a decade ago, but there is still theoretically much further that these protocols could go.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

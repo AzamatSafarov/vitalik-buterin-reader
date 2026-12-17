@@ -9,6 +9,7 @@ post and to its GitHub source file, and the texts are unmodified copies.
 
 ## Corpus
 
+- 180 articles, last upstream sync `2ecdc174` (7 December 2026).
 - Source: `posts/` of `vbuterin/blog`. The exact upstream commit of the last sync is recorded in
   `data/upstream-commit.txt`; post metadata (titles, dates, categories, word counts) is in
   `data/posts.json`.
@@ -25,11 +26,14 @@ post and to its GitHub source file, and the texts are unmodified copies.
 
 `.github/workflows/sync-upstream.yml` runs daily (and on manual dispatch):
 
-1. shallow-clones `vbuterin/blog` and records its head commit;
-2. replaces `source_posts/` with upstream `posts/*.md` and copies upstream `images/`;
-3. rebuilds the reader (`build_reader.py`, then `fix_images.py`);
-4. fails if any page references a local image that does not exist (`check_images.py`);
-5. commits and pushes when something changed, which triggers the Vercel production deploy.
+1. compares the upstream head (`git ls-remote`) with `data/upstream-commit.txt` and stops there
+   when they match, so an unchanged upstream costs one API-free request instead of a rebuild;
+2. shallow sparse-clones `vbuterin/blog` (`posts/` and `images/` only) and records its head commit;
+3. replaces `source_posts/` with upstream `posts/*.md` and copies upstream `images/`;
+4. rebuilds the reader (`build_reader.py`, then `fix_images.py`);
+5. fails if the page count does not match the post count, or if any page references a local image
+   that does not exist (`check_images.py`);
+6. commits and pushes, which triggers the Vercel production deploy.
 
 A new post on GitHub therefore reaches the live site without manual work, within a day. To sync
 immediately after a post you care about: `gh workflow run sync-upstream.yml` (or the Actions tab).
@@ -46,7 +50,8 @@ python check_images.py        # verifies no local image reference is broken
 Optional environment variables:
 
 - `VB_SRC` — directory with upstream `posts/*.md` (default: `source_posts/`);
-- `VB_UPSTREAM` — checkout of `vbuterin/blog` whose `images/` tree is copied in;
+- `VB_UPSTREAM` — checkout of `vbuterin/blog` whose `images/` tree is copied in (default: local
+  mirror `.upstream/`, else the original `C:/Users/akuta/vbuterin-blog-source` clone);
 - `VB_UPSTREAM_IMAGES` — the images directory, if not `$VB_UPSTREAM/images`.
 
 The social card, favicons and page screenshots are only regenerated where the Windows fonts used

@@ -1,8 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Possible futures of the Ethereum protocol, part 6: The Splurge — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Possible futures of the Ethereum protocol, part 6: The Splurge</h1><div class="meta-row"><span class="pill">2024-10-29</span><span class="pill">5862 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/10/29/futures6.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/futures6.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Justin Drake, Tim Beiko and Yoav Weiss for feedback and review</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Possible futures of the Ethereum protocol, part 6: The Splurge — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/futures6" rel="canonical"/><meta content="_Special thanks to Justin Drake, Tim Beiko and Yoav Weiss for feedback and review_ Some things are just not easy to put into a single category. There are lots of “little things” in Ethereum protocol design that are very " name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Possible futures of the Ethereum protocol, part 6: The Splurge — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Justin Drake, Tim Beiko and Yoav Weiss for feedback and review_ Some things are just not easy to put into a single category. There are lots of “little things” in Ethereum protocol design that are very " property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/futures6" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2024/10/29/futures6.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Possible futures of the Ethereum protocol, part 6: The Splurge</h1><div class="meta-row"><span class="pill">2024-10-29</span><span class="pill">5862 words</span><a class="pill" href="https://vitalik.eth.limo/general/2024/10/29/futures6.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/futures6.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Justin Drake, Tim Beiko and Yoav Weiss for feedback and review</em></p>
 <p>Some things are just not easy to put into a single category. There are lots of “little things” in Ethereum protocol design that are very valuable for Ethereum’s success, but don’t fit nicely into a larger sub-category. In practice, about half of which has ended up being about EVM improvements of various kinds, and the rest is made up of various niche topics. This is what “the Splurge” is for.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/623161d8006277ca7c72c5ddb0470f09a61b52e18663c9358ebb16cf6a716d7b.png"/></p>
+<p><img alt="" src="../images/_embedded/623161d8006277ca7c72c5ddb0470f09a61b52e18663c9358ebb16cf6a716d7b.png"/></p>
 <p><small> <em>The Splurge, 2023 roadmap</em> </small></p>
 </div>
 <p><br/></p>
@@ -14,7 +16,6 @@
 <li>Optimize transaction fee economics, increasing scalability while reducing risks</li>
 <li>Explore advanced cryptography that could make Ethereum far better in the long run</li>
 </ul>
-
 <h2>In this chapter</h2>
 <ul>
 <li><a href="#1">EVM improvements</a></li>
@@ -37,7 +38,7 @@
 </ul>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/f25bfde025291a0a34c9d97d2b22ecc39467f3e4a70dd1ec5c877900dbf1266b.png"/></p>
+<p><img alt="" src="../images/_embedded/f25bfde025291a0a34c9d97d2b22ecc39467f3e4a70dd1ec5c877900dbf1266b.png"/></p>
 <p><small> <em>Structure of EOF code</em> </small></p>
 </div>
 <p><br/></p>
@@ -88,7 +89,7 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p>Since account abstraction began in 2015, the goals have expanded to also include a large set of “convenience goals”, such as an account that has no ETH but has some ERC20 being able to pay gas in that ERC20. Instead of the account abstraction roadmap just abstracting validation, it aims to abstract everyghing: authentication (who can perform an action), authorization (what can they do), replay protection, gas payment and execution. One summary of these goals is the following chart:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/94294636f2616f9a1a14c17ea478a362706bf0abfc269d3a486314b5f614934e.png"/></p>
+<p><img alt="" src="../images/_embedded/94294636f2616f9a1a14c17ea478a362706bf0abfc269d3a486314b5f614934e.png"/></p>
 </div>
 <p><br/></p>
 <p>MPC here is <strong>multi-party computation</strong>: a <a href="https://research.cs.wisc.edu/areas/sec/yao1982-ocr.pdf">40-year-old technique</a> to split a key into multiple pieces that are stored on multiple devices, and use cryptographic techniques to generate a signature without combining the pieces of the key directly.</p>
@@ -99,14 +100,14 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p>One illustrative example of a key challenge is the multi-invalidation problem:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/5249072cc84d07f39878b948a65be2ec0c1f5298d6c79ea766e6b202ca98e11e.png"/></p>
+<p><img alt="" src="../images/_embedded/5249072cc84d07f39878b948a65be2ec0c1f5298d6c79ea766e6b202ca98e11e.png"/></p>
 </div>
 <p><br/></p>
 <p>If there are 1000 accounts whose validation function all depends on some single value <code>S</code> , and there are transactions in the mempool that are valid given the current value of <code>S</code> , then one single transaction flipping the value of <code>S</code> could invalidate all of the other transactions in the mempool. This allows for an attacker to spam the mempool, clogging up the resources of nodes on the network, at a very low cost.</p>
 <p>Years of effort trying to expand functionality while limiting DoS risks have led to convergence on one solution for how to implement “ideal account abstraction”: ERC-4337.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/6f21afcf3edfb502fbdaa9b002bc298d4451880916ce71a527ccbc4845c6a073.svg"/></p>
+<p><img alt="" src="../images/_embedded/6f21afcf3edfb502fbdaa9b002bc298d4451880916ce71a527ccbc4845c6a073.svg"/></p>
 </div>
 <p><br/></p>
 <p>ERC-4337 works by dividing processing of user operations into two phases: <strong>validation</strong> and <strong>execution</strong>. All validations are processed first, and all executions are processed second. In the mempool, a user operation is only accepted if its validation phase only touches its own account (plus a few special-case extensions, see "associated storage" in <a href="https://eips.ethereum.org/EIPS/eip-7562">ERC-7562</a>), and does not read environmental variables. This prevents multi-invalidation attacks. A strict gas limit on the validation step is also enforced.</p>
@@ -133,7 +134,7 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p>The main remaining thing to figure out is how to fully bring account abstraction into the protocol. A recently popular enshrined account abstraction EIP is <a href="https://eips.ethereum.org/EIPS/eip-7701">EIP-7701</a>, which implements account abstraction on top of EOF. An account can have a separate code section for validation, and if an account has that code section set, that is the code gets executed during the validation step of a transaction from that account.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/14e12eb16ee531dc8bd7e3ee24a21b0e30db14467adb24d19ffca1ee3d4572dc.png"/></p>
+<p><img alt="" src="../images/_embedded/14e12eb16ee531dc8bd7e3ee24a21b0e30db14467adb24d19ffca1ee3d4572dc.png"/></p>
 <p><small> <em>EOF code structure for an EIP-7701 account</em> </small></p>
 </div>
 <p><br/></p>
@@ -153,7 +154,7 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p><a href="https://notes.ethereum.org/@vbuterin/eip-1559-faq">EIP-1559</a> activated on Ethereum in 2021, and led to significant improvements in average block inclusion time.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/1a76fbacf2d3bc359f0ecee1d8b8388ea39b4bfeb7bfd8579da63c40b566155f.jpg"/></p>
+<p><img alt="" src="../images/_embedded/1a76fbacf2d3bc359f0ecee1d8b8388ea39b4bfeb7bfd8579da63c40b566155f.jpg"/></p>
 </div>
 <p><br/></p>
 <p>However, the current implementation of EIP-1559 is imperfect in several ways:</p>
@@ -165,7 +166,7 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p>In addition to this, there are other weaknesses of Ethereum resource pricing that are independent of EIP-1559, but which could be solved by tweaks to EIP-1559. A major one is <strong>average case vs worst case discrepancies</strong>: resource prices in Ethereum have to be set to be able to handle the worst case, where a block’s entire gas consumption takes up one resource, but average-case use is much less than this, leading to inefficiencies.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/bc2d7de76a078cdae02ec66e70a1861a53360ee50201c79189949c0d7a627eb8.png"/></p>
+<p><img alt="" src="../images/_embedded/bc2d7de76a078cdae02ec66e70a1861a53360ee50201c79189949c0d7a627eb8.png"/></p>
 </div>
 <p><br/></p>
 <h3>What is it, and how does it work?</h3>
@@ -225,7 +226,7 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p>One of Nick Szabo’s most famous posts is a 1997 essay on “<a href="https://nakamotoinstitute.org/library/the-god-protocols/">God protocols</a>”. In this essay, he points out that often, multi-party applications depend on a “trusted third party” to manage the interaction. The role of cryptography, in his view, is to create a simulated trusted third party that does the same job, without actually requiring any trust in any specific actor.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/b13610d1da06c80f67d58036967eca69839225cfcd86693b9b773f769a5e53a1.png"/></p>
+<p><img alt="" src="../images/_embedded/b13610d1da06c80f67d58036967eca69839225cfcd86693b9b773f769a5e53a1.png"/></p>
 <p><small> <em>”Mathematically trustworthy protocol”, diagram by Nick Szabo</em> </small></p>
 </div>
 <p><br/></p>
@@ -234,7 +235,7 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p>But ZK-SNARKs are only the first in a trio of similar extremely powerful general-purpose primitives. These protocols are so powerful that when I think of them, they remind me of a set of extremely powerful cards in Yu-Gi-Oh, a card game and a TV show that I used to play and watch when I was a young child: the <a href="https://yugioh.fandom.com/wiki/Egyptian_God">Egyptian god cards</a>. The Egyptian god cards are a trio of extremely powerful cards, which according to legend are potentially deadly to manufacture, and are so powerful that they are not allowed in duels. Similarly, in cryptography, we have the trio of Egyptian god protocols:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/968dad444ea793c14905ac2a97ac576cf0ec6aeb234b156d183b5edb75bc064e.png"/></p>
+<p><img alt="" src="../images/_embedded/968dad444ea793c14905ac2a97ac576cf0ec6aeb234b156d183b5edb75bc064e.png"/></p>
 </div>
 <p><br/></p>
 <h3>What is it, and how does it work?</h3>
@@ -242,7 +243,7 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p>The second protocol, which does not have this limitation, is <a href="https://vitalik.eth.limo/general/2020/07/20/homomorphic.html"><strong>fully homomorphic encryption</strong></a> <strong>(FHE).</strong> FHE lets you <strong>do any computation on encrypted data without seeing the data</strong>. This lets you do computations on a user’s data for the user’s benefit while keeping the data and the algorithm private. It also lets you extend voting systems <a href="https://maci.pse.dev/">such as MACI</a> to have almost-perfect security and privacy guarantees. FHE was for a long time considered too inefficient for practical use, but now it’s finally becoming efficient enough that we are starting to see applications.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/021d11e52cff2a36385397b1ee7fd186408a455d7f4c27bee71ab4212468b31c.png"/></p>
+<p><img alt="" src="../images/_embedded/021d11e52cff2a36385397b1ee7fd186408a455d7f4c27bee71ab4212468b31c.png"/></p>
 <p><small> <em><a href="https://www.cursive.team/">Cursive</a>, an application that uses two-party computation and FHE to do privacy-preserving discovery of common interests.</em> </small></p>
 </div>
 <p><br/></p>
@@ -251,7 +252,7 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <p>The only thing that an obfuscated program can’t do, is prevent itself from being copied. But for that, there is something even more powerful on the horizon, though it depends on everyone having quantum computers: <a href="https://eprint.iacr.org/2020/107.pdf">quantum one-shot signatures</a>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/_embedded/afaa1299fc8ff98202b7fbfdc92d9506d8fa66ea97111d708bc8b60167429180.png"/></p>
+<p><img alt="" src="../images/_embedded/afaa1299fc8ff98202b7fbfdc92d9506d8fa66ea97111d708bc8b60167429180.png"/></p>
 </div>
 <p><br/></p>
 <p>With obfuscation and one-shot signatures together, we can build almost perfect trustless third parties. The only thing we can’t do with cryptography alone, and that we would still need a blockchain for, is guaranteeing censorship resistance. These technologies would allow us to not only make Ethereum itself much more secure, but also build much more powerful applications on top of it.</p>
@@ -293,4 +294,4 @@ Except in an actual implementation, it would be processed in parallel.</li>
 <li>Many complicated privacy protocols could be replaced with "just" having a privacy-preserving EVM.</li>
 <li>Encrypted mempools become much easier to implement.</li>
 </ul>
-<p>At first, the benefits will come on the application layer, because the Ethereum L1 inherently needs to be conservative on security assumptions. However, even application-layer use alone could be game-changing, by as much as the advent of ZK-SNARKs has been.</p></article></div></body></html>
+<p>At first, the benefits will come on the application layer, because the Ethereum L1 inherently needs to be conservative on security assumptions. However, even application-layer use alone could be game-changing, by as much as the advent of ZK-SNARKs has been.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>

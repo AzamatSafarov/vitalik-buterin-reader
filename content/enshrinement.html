@@ -1,11 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Should Ethereum be okay with enshrining more things in the protocol? — Vitalik Reader</title><link rel="stylesheet" href="../styles.css"></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><h1>Should Ethereum be okay with enshrining more things in the protocol?</h1><div class="meta-row"><span class="pill">2023-09-30</span><span class="pill">6149 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/09/30/enshrinement.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/enshrinement.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Justin Drake, Tina Zhen and Yoav Weiss for feedback and review.</em></p>
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Should Ethereum be okay with enshrining more things in the protocol? — Vitalik Reader</title><link href="../styles.css" rel="stylesheet"/><link href="/favicon.svg" rel="icon"/><link href="/favicon.ico" rel="alternate icon"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/product.css" rel="stylesheet"/><link href="https://vitalik-buterin-reader.vercel.app/content/enshrinement" rel="canonical"/><meta content="_Special thanks to Justin Drake, Tina Zhen and Yoav Weiss for feedback and review._ From the start of the Ethereum project, there was a strong philosophy of trying to make the core Ethereum as simple as possible, and do " name="description"/><meta content="#3d5048" name="theme-color"/><meta content="summary_large_image" name="twitter:card"/><meta content="website" property="og:type"/><meta content="Vitalik Reader" property="og:site_name"/><meta content="Should Ethereum be okay with enshrining more things in the protocol? — Vitalik Reader" property="og:title"/><meta content="_Special thanks to Justin Drake, Tina Zhen and Yoav Weiss for feedback and review._ From the start of the Ethereum project, there was a strong philosophy of trying to make the core Ethereum as simple as possible, and do " property="og:description"/><meta content="https://vitalik-buterin-reader.vercel.app/content/enshrinement" property="og:url"/><meta content="https://vitalik-buterin-reader.vercel.app/social-card.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Vitalik Buterin Reader — independent project curated by Azamat Safarov" property="og:image:alt"/><script defer="True" src="/product.js"></script></head><body><div class="main" style="height:auto;overflow:visible"><article class="reader"><nav aria-label="Article navigation" class="article-utility"><a class="utility-button" href="/">← Catalog</a><a class="utility-button" href="https://vitalik.eth.limo/general/2023/09/30/enshrinement.html">Original ↗</a><button class="utility-button share-article" type="button">Copy link</button><span class="share-status" role="status"></span></nav><h1>Should Ethereum be okay with enshrining more things in the protocol?</h1><div class="meta-row"><span class="pill">2023-09-30</span><span class="pill">6149 words</span><a class="pill" href="https://vitalik.eth.limo/general/2023/09/30/enshrinement.html">original</a><a class="pill" href="https://github.com/vbuterin/blog/blob/main/posts/enshrinement.md">GitHub source</a></div><div><span class="tag theme">General</span><span class="tag theme">Blockchains</span></div><div class="notice">Reading copy generated from the official GitHub repository. Use original/GitHub links for citation verification.</div><p><em>Special thanks to Justin Drake, Tina Zhen and Yoav Weiss for feedback and review.</em></p>
 <p>From the start of the Ethereum project, there was a strong philosophy of trying to make the core Ethereum as simple as possible, and do as much as possible by building protocols on top. In the blockchain space, the "do it on L1" vs "focus on L2s" debate is typically thought of <a href="../index.html#mvb">as being primarily about scaling</a>, but in reality, similar issues exist for serving many kinds of Ethereum users' needs: digital asset exchange, privacy, usernames, advanced cryptography, account safety, censorship resistance, frontrunning protection, and the list goes on. More recently, however, there has been some cautious interest in being willing to enshrine more of these features into the core Ethereum protocol.</p>
 <p>This post will go into some of the philosophical reasoning behind the original minimal-enshrinement philosophy, as well as some more recent ways of thinking about some of these ideas. The goal will be to start to build toward a framework for better identifying possible targets where enshrining certain features in the protocol might be worth considering.</p>
 <h2>Early philosophy on protocol minimalism</h2>
 <p>Early on in the history of what was then called "Ethereum 2.0", there was a strong desire to create a clean, simple and beautiful protocol that tried to do as little as possible itself, and left almost everything up to users to build on top. Ideally, the protocol would <em>just</em> be a virtual machine, and verifying a block would <em>just</em> be a single virtual machine call.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/enshrinement/whiteboard.png"/></p>
+<p><img alt="" src="../images/enshrinement/whiteboard.png"/></p>
 <p><em>A very approximate reconstruction-from-memory of a whiteboard drawing Gavin Wood and I made back in early 2015, talking about what Ethereum 2.0 would look like.</em></p>
 </div>
 <p><br/></p>
@@ -14,7 +16,7 @@
 <p>This line of thinking was explored briefly, but soon abandoned, because we were too preoccupied with verifying that any kind of blockchain scaling <a href="https://github.com/vbuterin/scalability_paper">was possible at all</a>. Though as we will see later, the combination of <a href="https://hackmd.io/@vbuterin/sharding_proposal">data availability sampling</a> and <a href="../index.html#zkmulticlient">ZK-EVMs</a> means that one possible future for Ethereum scaling might actually look surprisingly close to that vision! For account abstraction, on the other hand, we knew from the start that <em>some</em> kind of implementation was possible, and so research immediately began to try to make something as close as possible to the purist starting point of "a transaction is just a call" into reality.</p>
 <div class="source-center">
 <p><br/></p>
-<p><a href="https://github.com/ethereum/pyethereum/blob/develop-snapshot/ethereum/messages.py"><img alt="" src="/images/enshrinement/pyethereum_code.png"/></a></p>
+<p><a href="https://github.com/ethereum/pyethereum/blob/develop-snapshot/ethereum/messages.py"><img alt="" src="../images/enshrinement/pyethereum_code.png"/></a></p>
 <p><em>There is a lot of boilerplate code that occurs in between processing a transaction and making the actual underlying EVM call out of the sender address, and a lot more boilerplate that comes after. How do we reduce this code to as close to nothing as possible?</em></p>
 </div>
 <p><br/></p>
@@ -37,7 +39,7 @@
 <p>If EIP-86 had been included as-is, it would have reduced the complexity of the EVM, at the cost of massively increasing the complexity of other parts of the Ethereum stack, requiring essentially the exact same code to be written in other places, in addition to introducing entirely new classes of weirdness such as the possibility that the same transaction with the same hash might appear multiple times in the chain, not to mention the multi-invalidation problem.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/enshrinement/multi_invalidation.png"/></p>
+<p><img alt="" src="../images/enshrinement/multi_invalidation.png"/></p>
 <p><em>The multi-invalidation problem in account abstraction. One transaction getting included on chain could invalidate thousands of other transactions in the mempool, making the mempool easy to cheaply flood.</em> </p>
 </div>
 <p><br/></p>
@@ -52,7 +54,7 @@
 <p>In order to get account abstraction off the ground without involving Ethereum core developers who were busy on heroic efforts optimizing the Ethereum clients and implementing the merge, EIP-2938 eventually was rearchitected into the entirely <a href="https://eips.ethereum.org/EIPS/eip-4337">extra-protocol ERC-4337</a>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/enshrinement/erc4337.png"/></p>
+<p><img alt="" src="../images/enshrinement/erc4337.png"/></p>
 <p><em>ERC-4337. It really does rely entirely on EVM calls for everything!</em></p>
 </div>
 <p><br/></p>
@@ -97,7 +99,7 @@
 <p>But it is important to remember that <strong>even enshrined in-protocol account abstraction is still a massive "de-enshrinement" compared to the status quo.</strong> Today, top-level Ethereum transactions can only be initiated from <a href="https://ethereum.org/en/developers/docs/accounts/">externally owned accounts (EOAs)</a> which use a single secp256k1 elliptic curve signature for verification. Account abstraction de-enshrines this, and leaves verification conditions open for users to define. And so, in this story about account abstraction, we also saw the biggest argument <em>against</em> enshrinement: <strong>being flexible to diverse users' needs</strong>.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/enshrinement/enshrinement1.drawio.png"/></p>
+<p><img alt="" src="../images/enshrinement/enshrinement1.drawio.png"/></p>
 </div>
 <p><br/></p>
 <p>Let us try to fill in the story further, by looking at a few other examples of features that have recently been considered for enshrinement. We'll particularly focus on: <strong>ZK-EVMs</strong>, <strong>proposer-builder separation</strong>, <strong>private mempools</strong>, <strong>liquid staking</strong> and <strong>new precompiles</strong>.</p>
@@ -106,7 +108,7 @@
 <p>One of the recent controversies in the EVM ZK-rollup space has to do with how to deal with the possibility of bugs in the ZK-code. Currently, all of these systems that are live have some form of "security council" mechanism that can override the proving system in case of a bug. In <a href="https://ethereum-magicians.org/t/proposed-milestones-for-rollups-taking-off-training-wheels/11571">this post last year</a>, I tried to create a standardized framework to encourage projects to be clear about what level of trust they put in the proving system and what level in the security council, and move toward giving less and less powers to the security council over time.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/enshrinement/multiprovers.png"/></p>
+<p><img alt="" src="../images/enshrinement/multiprovers.png"/></p>
 <p><em>In the medium term, rollups could rely on <a href="https://www.youtube.com/watch?v=6hfVzCWT6YI">multiple proving systems</a>, and the security council would only have any power at all in the extreme case where two different proving systems disagree with each other.</em></p>
 </div>
 <p><br/></p>
@@ -122,7 +124,7 @@
 <p>One likely topic of contention with data availability in a native ZK-EVM is <strong>statefulness</strong>. ZK-EVMs are much more data-efficient if they do not have to carry "witness" data. That is, if a particular piece of data was already read or written in some previous block, we can simply assume that provers have access to it, and we don't have to make it available again. This goes beyond not re-loading storage and code; it turns out that if a rollup properly <em>compresses</em> data, the compression being <em>stateful</em> allows for up to 3x data savings compared to the compression being stateless.</p>
 <div class="source-center">
 <p><br/></p>
-<p><a href="https://pbs.twimg.com/media/FZRpiqVakAAquDa?format=jpg&amp;name=medium"><img alt="" src="/images/enshrinement/compression.png"/></a></p>
+<p><a href="https://pbs.twimg.com/media/FZRpiqVakAAquDa?format=jpg&amp;name=medium"><img alt="" src="../images/enshrinement/compression.png"/></a></p>
 </div>
 <p><br/></p>
 <p>This means that for a ZK-EVM precompile, we have two options:</p>
@@ -153,7 +155,7 @@
 <p>Each version of staked ETH needs to have some mechanism determining who can be the underlying node operators. It can't be unrestricted, because then attackers would join and amplify their attacks with users' funds. Currently, the top two are Lido, which has a DAO whitelisting node operators, and Rocket Pool, which allows anyone to run a node if they <a href="https://docs.rocketpool.net/overview/faq.html">put down 8 ETH</a> (ie. 1/4 of the capital) as a deposit. These two approaches have different risks: the Rocket Pool approach allows attackers to 51% attack the network, and force users to pay most of the costs. With the DAO approach, if a single such staking token dominates, that leads to a single, <a href="../index.html#limits">potentially</a> <a href="../index.html#voting3">attackable</a> governance gadget controlling a very large portion of all Ethereum validators. To the credit of protocols like Lido, they have <a href="https://lido.fi/governance">implemented safeguards against this</a>, but one layer of defense may not be enough.</p>
 <div class="source-center">
 <p><br/></p>
-<p><a href="https://dune.com/hildobby/eth2-staking"><img alt="" src="/images/enshrinement/eth2_staking.png"/></a></p>
+<p><a href="https://dune.com/hildobby/eth2-staking"><img alt="" src="../images/enshrinement/eth2_staking.png"/></a></p>
 </div>
 <p><br/></p>
 <p>In the short term, one option is to socially encourage ecosystem participants to use a diversity of liquid staking providers, to reduce the chance that any single one becomes too large to be a systemic risk. In the longer term, however, this is an unstable equilibrium, and there is peril in relying too much on moralistic pressure to solve problems. One natural question arises: <strong>might it make sense to enshrine some kind of in-protocol functionality to make liquid staking less centralizing</strong>?</p>
@@ -161,7 +163,7 @@
 <p>One interesting idea is <a href="https://notes.ethereum.org/bW2PeHdwRWmeYjCgCJJdVA">Dankrad Feist's writings on liquid staking maximalism</a>. First, we bite the bullet that if Ethereum gets 51% attacked, only perhaps 5% of the attacking ETH gets slashed. This is a reasonable tradeoff; right now there is <a href="https://beaconcha.in/">over 26 million ETH being staked</a>, and a cost of attack of 1/3 of that (~8 million ETH) is way overkill, especially considering how many kinds of "outside-the-model" attacks can be pulled off for much less. Indeed, a similar tradeoff has already been explored in the <a href="https://notes.ethereum.org/@vbuterin/single_slot_finality#Idea-1-super-committees">"super-committee" proposal</a> for implementing single-slot finality.</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/enshrinement/deposit_piechart.png"/></p>
+<p><img alt="" src="../images/enshrinement/deposit_piechart.png"/></p>
 </div>
 <p><br/></p>
 <p>If we accept that only 5% of attacking ETH gets slashed, then over 90% of staked ETH would be invulnerable to slashing, and so 90% of staked ETH could be put into an in-protocol fungible liquid staking token that can then be used by other applications.</p>
@@ -189,8 +191,8 @@
 <p>We can extend our diagram from earlier in the post as follows:</p>
 <div class="source-center">
 <p><br/></p>
-<p><img alt="" src="/images/enshrinement/enshrinement2.drawio.png"/></p>
+<p><img alt="" src="../images/enshrinement/enshrinement2.drawio.png"/></p>
 </div>
 <p><br/></p>
 <p>Sometimes, it may even make sense to <em>de-enshrine</em> a few things. De-enshrining little-used precompiles is one example. Account abstraction as a whole, as mentioned earlier, is also a significant form of de-enshrinement. If we want to support backwards-compatibility for existing users, then the mechanism may actually be surprisingly similar to that for de-enshrining precompiles: one of the proposals is <a href="https://eips.ethereum.org/EIPS/eip-5003">EIP-5003</a>, which would allow EOAs to convert their account in-place into a contract that has the same (or better) functionality.</p>
-<p>What features should be brought into the protocol and what features should be left to other layers of the ecosystem is a complicated tradeoff, and we should expect the tradeoff to continue to evolve over time as our understanding of users' needs and our suite of available ideas and technologies continues to improve.</p></article></div></body></html>
+<p>What features should be brought into the protocol and what features should be left to other layers of the ecosystem is a complicated tradeoff, and we should expect the tradeoff to continue to evolve over time as our understanding of users' needs and our suite of available ideas and technologies continues to improve.</p><footer aria-label="Credits and contact" class="site-footer"><div class="footer-top"><div><span class="footer-name">Azamat Safarov</span><div class="footer-role">Creator and curator of this reading project.<br/>Interface design, site build and corpus organization.</div></div><div class="footer-contact"><a href="mailto:akutagavasora777@gmail.com">akutagavasora777@gmail.com</a><br/><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram · @Kelebrimbor</a></div></div><nav aria-label="Curator links" class="footer-links"><a href="https://t.me/Kelebrimbor" rel="noopener noreferrer">Telegram</a><a href="https://github.com/AzamatSafarov" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/azamat-safarov" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/Azamat__Safarov" rel="noopener noreferrer">X</a><a href="https://habr.com/ru/users/Azamat_Safarov/" rel="noopener noreferrer">Habr</a></nav><nav aria-label="Site information" class="footer-links"><a href="/about.html">About</a><a href="/rights.html">Credits and licensing</a><a href="/privacy.html">Privacy</a><a href="/catalog.html">Full catalog</a></nav><div class="footer-bottom">Independent reading project. Not an official Vitalik Buterin website or an Ethereum Foundation product.<br/>Texts by Vitalik Buterin and the co-authors and translators credited in the sources. Interface credits do not imply authorship or exclusive rights to the articles.</div></footer></article></div></body></html>
